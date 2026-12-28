@@ -18,7 +18,7 @@ export const SPELLING_LOCALE: SpellingLocale = rawLocale;
 const isUS = SPELLING_LOCALE === 'en-US';
 const w = {
   enquiries: isUS ? 'inquiries' : 'enquiries',
-  programme: isUS ? 'program' : 'programme',
+  programme: 'program',
 } as const;
 
 export const SITE_META = {
@@ -28,7 +28,7 @@ export const SITE_META = {
   founderName: 'Manish Singh Chouhan & Yash Gupta',
   title: 'SignToScale | Client Sign-Up & Funnel Systems for Online Coaches',
   description:
-    'SignToScale (Sign to Scale), co-founded by Manish Singh Chouhan and Yash Gupta, builds offer pages, booking funnels, programme checkouts and follow-up systems that help online coaches scale.',
+    'SignToScale (Sign to Scale), co-founded by Manish Singh Chouhan and Yash Gupta, builds offer pages, booking funnels, program checkouts and follow-up systems that help online coaches scale.',
   privacyTitle: 'Privacy | SignToScale',
   privacyDescription:
     'How SignToScale collects, stores, uses and deletes coaching review requests.',
@@ -281,28 +281,6 @@ export const RECEIPTS = {
       alt: 'Redacted Skydo dashboard showing USD 600.00 total paid by Ronald S Jones',
     },
     {
-      id: 'ron-paypal-300',
-      amount: '$300.00',
-      currency: 'USD',
-      client: 'Big Ron Jones LLC',
-      method: 'PayPal Receipt',
-      date: 'Oct 2026',
-      status: 'ID redacted',
-      image: '/media/receipt-ron-300.webp',
-      alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
-    },
-    {
-      id: 'ron-paypal-610',
-      amount: '$610.00',
-      currency: 'USD',
-      client: 'Big Ron Jones LLC',
-      method: 'PayPal Activity',
-      date: '01 Aug 2026',
-      status: 'Completed',
-      image: '/media/receipt-ron-610.webp',
-      alt: 'Real PayPal USD completed payment from Big Ron Jones LLC ($610.00 USD gross, $577.97 USD net)',
-    },
-    {
       id: 'diego-20',
       amount: '$20.00',
       currency: 'USD',
@@ -314,6 +292,17 @@ export const RECEIPTS = {
       alt: 'Redacted PayPal receipt for $20.00 USD from Diego Espinoza',
     },
     {
+      id: 'ron-paypal-300',
+      amount: '$300.00',
+      currency: 'USD',
+      client: 'Big Ron Jones LLC',
+      method: 'PayPal Receipt',
+      date: 'Oct 2026',
+      status: 'ID redacted',
+      image: '/media/receipt-ron-300.webp',
+      alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
+    },
+    {
       id: 'dave-15',
       amount: '$15.00',
       currency: 'USD',
@@ -323,6 +312,17 @@ export const RECEIPTS = {
       status: 'ID redacted',
       image: '/media/receipt-dave-15.webp',
       alt: 'Redacted PayPal receipt for $15.00 USD from Dave Lamer',
+    },
+    {
+      id: 'ron-paypal-610',
+      amount: '$610.00',
+      currency: 'USD',
+      client: 'Big Ron Jones LLC',
+      method: 'PayPal Activity',
+      date: '01 Aug 2026',
+      status: 'Completed',
+      image: '/media/receipt-ron-610.webp',
+      alt: 'Real PayPal USD completed payment from Big Ron Jones LLC ($610.00 USD gross, $577.97 USD net)',
     },
   ] as readonly VerifiedReceipt[],
 } as const;

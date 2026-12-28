@@ -66,7 +66,7 @@ test('interactive example toggle, disclosures, CTA focus handoff, and keyboard s
   await page.goto('/', { waitUntil: 'load' });
 
   const oneToOneBtn = page.getByRole('button', { name: '1:1 coaching' });
-  const paidBtn = page.getByRole('button', { name: 'Paid programme' });
+  const paidBtn = page.getByRole('button', { name: 'Paid program' });
 
   await expect(oneToOneBtn).toHaveAttribute('aria-pressed', 'true');
   await expect(paidBtn).toHaveAttribute('aria-pressed', 'false');
@@ -74,7 +74,7 @@ test('interactive example toggle, disclosures, CTA focus handoff, and keyboard s
 
   await paidBtn.click();
   await expect(paidBtn).toHaveAttribute('aria-pressed', 'true');
-  await expect(page.getByText('View the programme', { exact: true })).toBeVisible();
+  await expect(page.getByText('View the program', { exact: true })).toBeVisible();
   await expect(page.getByText('See the offer', { exact: true })).toBeHidden();
 
   // ArrowLeft switches back via keyboard
@@ -120,7 +120,7 @@ test('works cleanly with JavaScript disabled (both example paths visible + form 
   await page.goto('http://127.0.0.1:8792/', { waitUntil: 'domcontentloaded' });
 
   await expect(page.getByText('1:1 coaching path')).toBeVisible();
-  await expect(page.getByText('Paid programme path')).toBeVisible();
+  await expect(page.getByText('Paid program path')).toBeVisible();
   await expect(page.locator('[data-example-toggle]')).toBeHidden();
   await expect(page.locator('form[action="/api/review"]')).toBeVisible();
 
