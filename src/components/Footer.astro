@@ -6,7 +6,6 @@ interface Props {
 }
 
 const { contactEmail = '' } = Astro.props;
-const currentYear = new Date().getFullYear();
 ---
 
 <footer class="site-footer">
@@ -25,7 +24,7 @@ const currentYear = new Date().getFullYear();
     </a>
 
     <p class="site-footer__meta">
-      {FOOTER.founderLine} · © {currentYear}
+      {FOOTER.founderLine}
     </p>
 
     <nav aria-label="Footer">

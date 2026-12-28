@@ -2107,6 +2107,13 @@ select.field__control {
 .site-footer__meta {
   font-size: 0.76rem;
   color: var(--text-tertiary);
+  text-wrap: balance;
+}
+
+@media (min-width: 640px) {
+  .site-footer__meta {
+    white-space: nowrap;
+  }
 }
 
 .site-footer__links {

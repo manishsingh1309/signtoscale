@@ -435,7 +435,7 @@ export const FAQ = {
 } as const;
 
 export const FOOTER = {
-  founderLine: 'Co-founded by Manish Singh Chouhan & Yash Gupta',
+  founderLine: 'Built by Manish Singh Chauhan · © 2026 SignToScale. All rights reserved.',
   privacyLabel: 'Privacy',
   termsLabel: 'Terms',
   disclaimer:
