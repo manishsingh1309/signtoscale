@@ -2105,14 +2105,30 @@ select.field__control {
 }
 
 .site-footer__meta {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.15rem;
   font-size: 0.76rem;
   color: var(--text-tertiary);
   text-wrap: balance;
 }
 
+.site-footer__sep {
+  display: none;
+}
+
 @media (min-width: 640px) {
   .site-footer__meta {
+    flex-direction: row;
+    justify-content: center;
+    gap: 0;
     white-space: nowrap;
+  }
+
+  .site-footer__sep {
+    display: inline;
+    white-space: pre;
   }
 }
 

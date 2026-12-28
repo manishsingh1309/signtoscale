@@ -24,7 +24,9 @@ const { contactEmail = '' } = Astro.props;
     </a>
 
     <p class="site-footer__meta">
-      {FOOTER.founderLine}
+      <span class="site-footer__credit">{FOOTER.founderCredit}</span>
+      <span class="site-footer__sep" aria-hidden="true"> · </span>
+      <span class="site-footer__copy">{FOOTER.copyrightLine}</span>
     </p>
 
     <nav aria-label="Footer">
