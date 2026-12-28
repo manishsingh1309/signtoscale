@@ -98,10 +98,10 @@ export const MARQUEE_ITEMS: readonly MarqueeItem[] = [
     subtitle: 'Smooth online payments',
   },
   {
-    avatar: '/media/founder-manish.webp',
-    avatarAlt: 'Manish Singh Chouhan',
+    avatar: '/media/client-ron-strength.webp',
+    avatarAlt: 'Big Ron Jones — Online Strength Coach',
     title: '559k+ audience',
-    subtitle: 'Strength coach system',
+    subtitle: 'Online Strength Coach',
   },
   {
     icon: 'calendar',
