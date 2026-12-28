@@ -59,10 +59,10 @@ export const HERO = {
   headlineAccent: 'simpler sign-up system.',
   supportPrefix: 'We help coaches turn Instagram interest into ',
   supportBold: 'booked calls and paid clients',
-  supportSuffix: ' — using the tools you already have.',
+  supportSuffix: ' with the tools you already use.',
   step1: 'Watch the video',
   step2: 'Book your call',
-  videoLabel: 'My journey — how SignToScale helps online coaches',
+  videoLabel: 'My journey: how we help online coaches scale',
   videoCaption: 'Watch the short video first, then book your free funnel audit below.',
   unmuteLabel: 'Turn sound on',
   muteLabel: 'Mute',
@@ -99,7 +99,7 @@ export const MARQUEE_ITEMS: readonly MarqueeItem[] = [
   },
   {
     avatar: '/media/client-ron-strength.webp',
-    avatarAlt: 'Big Ron Jones — Online Strength Coach',
+    avatarAlt: 'Big Ron Jones, Online Strength Coach',
     title: '559k+ audience',
     subtitle: 'Online Strength Coach',
   },
@@ -131,18 +131,18 @@ export const WALKAWAY = {
   items: [
     {
       index: '01 · Bottleneck',
-      title: 'Bottleneck Analysis',
-      body: 'We pinpoint the exact step between Instagram and payment where leads drop off.',
+      title: 'Where leads drop off',
+      body: 'We show you the exact spot between Instagram and payment where people leave.',
     },
     {
       index: '02 · Audit',
-      title: 'Funnel & Offer Audit',
-      body: 'Clear feedback on your offer page, booking calendar or checkout flow.',
+      title: 'Your offer & funnel fix',
+      body: 'We review your page, booking flow, and checkout so more people actually join.',
     },
     {
       index: '03 · Plan',
-      title: 'Your Action Plan',
-      body: 'Practical next steps you can ship first — using the tools you already have.',
+      title: 'Your next steps',
+      body: 'We give you a simple list of fixes to do first with the tools you already use.',
     },
   ],
 } as const;
@@ -211,8 +211,8 @@ export const WORK = {
   clientRole: 'Online Strength Coach · 559k followers',
   clientAvatar: '/media/client-ron-jones.webp',
   clientPhoto: '/media/client-ron-gym.webp',
-  cardHeading: `4x revenue with a complete high- & low-ticket funnel`,
-  paragraph1: `We built Ron’s end-to-end sign-up system for both his low-ticket offers and high-ticket coaching ${w.programme}s — paid trial checkout, booking, follow-ups and instant coach alerts.`,
+  cardHeading: `4x revenue with a complete high and low ticket funnel`,
+  paragraph1: `We built Ron’s full sign-up system for his low ticket offers and high ticket coaching ${w.programme}s. That included paid trial checkout, call booking, follow ups, and instant alerts when someone took action.`,
   disclosureLabel: 'See the breakdown',
   details: [
     {
@@ -228,8 +228,8 @@ export const WORK = {
       text: 'real-time notifications whenever someone bought or booked.',
     },
   ],
-  resultLabel: 'Outcome:',
-  resultText: '4x revenue (reported from our funnel build) — clear paths to try, book and buy.',
+  resultLabel: 'Result:',
+  resultText: '4x revenue from the system we built, giving people a clear way to try, book, and buy.',
   receiptsEyebrow: 'Payment Receipts & Results',
 } as const;
 
@@ -254,14 +254,14 @@ export const RECEIPTS = {
   eyebrow: 'Payment receipts',
   headingStart: 'Verified ',
   headingAccent: 'client payouts',
-  sub: 'Real USD payments received from coaching clients — transaction IDs and private details redacted.',
+  sub: 'Real USD payments from our coaching clients. We redacted transaction IDs and private details.',
   featured: {
     id: 'ron-activity',
     amount: '$610.00',
     currency: 'USD',
     client: 'Big Ron Jones LLC',
     method: 'PayPal Activity',
-    date: 'Jun – Aug 2026',
+    date: 'Jun to Aug 2026',
     status: 'Completed',
     image: '/media/receipt-ron-usd-rows.webp',
     alt: 'Redacted PayPal USD completed payments from Big Ron Jones LLC ($610, $310, $310, $25, $24)',
@@ -351,7 +351,7 @@ export const REVIEW_FORM = {
   headingStart: 'Book Your ',
   headingAccent: 'Free Funnel Audit',
   heading: 'Book Your Free Funnel Audit',
-  support: 'Enter your details below — we’ll follow up with your audit and booking link.',
+  support: 'Share your details below and we’ll reply with your audit and booking link.',
   fields: {
     firstName: { label: 'First name', requiredMark: 'required' },
     email: { label: 'Email', requiredMark: 'required' },
@@ -405,19 +405,19 @@ export const FAQ = {
   items: [
     {
       question: 'Will I need to change my tools?',
-      answer: 'No — I keep what already works first.',
+      answer: 'No. We look at what you already use and keep everything that works.',
     },
     {
       question: 'Do you build it for me?',
-      answer: 'Yes. We agree scope, build, test and hand everything over.',
+      answer: 'Yes. We agree on the plan, build it for you, test everything, and hand it over.',
     },
     {
       question: 'What does the review cost?',
-      answer: 'Nothing — it’s free. Paid builds are quoted separately.',
+      answer: 'It’s free. If you want us to build the changes, we quote the work separately.',
     },
     {
       question: 'Do you guarantee sales?',
-      answer: 'No. Results depend on your offer, traffic and sales calls.',
+      answer: 'No. We fix how people sign up, and results also depend on your offer and traffic.',
     },
   ],
 } as const;
