@@ -435,9 +435,9 @@ export const FAQ = {
 } as const;
 
 export const FOOTER = {
-  founderCredit: 'Built by Manish Singh Chauhan',
+  founderCredit: 'Built by Manish Singh Chouhan',
   copyrightLine: '©\u00a02026 SignToScale. All rights reserved.',
-  founderLine: 'Built by Manish Singh Chauhan · © 2026 SignToScale. All rights reserved.',
+  founderLine: 'Built by Manish Singh Chouhan · © 2026 SignToScale. All rights reserved.',
   privacyLabel: 'Privacy',
   termsLabel: 'Terms',
   disclaimer:
