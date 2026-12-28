@@ -407,7 +407,7 @@ try {
     assert.equal(confirmRes.status, 200);
     const confirmHtml = await confirmRes.text();
     assert.match(confirmHtml, /Thanks, we&#39;ve received your request\./);
-    assert.match(confirmHtml, /Choose a time for your review/);
+    assert.match(confirmHtml, /Book your call on Calendly/);
     console.log('PASS 11: No-JS POST redirects 303 with signed HttpOnly cookie to confirmation');
   }
 

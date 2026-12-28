@@ -374,7 +374,99 @@ function initReviewForm(): void {
     if (submitLabelEl) submitLabelEl.textContent = REVIEW_FORM.savingLabel;
     else submitBtn.textContent = REVIEW_FORM.savingLabel;
 
+    const showSuccess = (calUrl: string): void => {
+      form.hidden = true;
+      if (successBox) {
+        if (calendarBlock && calendarLink && calUrl) {
+          calendarLink.href = calUrl;
+          calendarBlock.hidden = false;
+        }
+        successBox.hidden = false;
+        successHeading?.focus();
+      }
+    };
+
+    const isLocalHost =
+      window.location.hostname === '127.0.0.1' || window.location.hostname === 'localhost';
+    const externalEndpoint = (form.dataset.formEndpoint ?? '').trim();
+    const useExternalEndpoint = !isLocalHost && /^https:\/\//.test(externalEndpoint);
+    const defaultCalendarUrl = (form.dataset.calendarUrl ?? '').trim();
+
+    // Silently succeed on bot honeypot hits when posting directly to an external inbox endpoint.
+    if (useExternalEndpoint && (honeypotInput?.value ?? '').trim().length > 0) {
+      showSuccess(defaultCalendarUrl);
+      return;
+    }
+
     try {
+      if (useExternalEndpoint) {
+        const isFormSubmit = externalEndpoint.includes('formsubmit.co');
+        const firstName = firstNameInput.value.trim();
+        const email = emailInput.value.trim();
+        const profile = profileInput.value.trim();
+        const selectedOption = stuckSelect?.options[stuckSelect.selectedIndex];
+        const stuckLabel = stuckSelect?.value
+          ? selectedOption?.textContent?.trim() || stuckSelect.value
+          : 'Not specified';
+
+        const body = isFormSubmit
+          ? {
+              'First Name': firstName,
+              Email: email,
+              'Instagram or Website': profile,
+              'Biggest Bottleneck': stuckLabel,
+              'Campaign Source': campaignInput?.value || 'direct',
+              'Page URL': window.location.href,
+              _subject: `New SignToScale Funnel Audit Request from ${firstName}`,
+              _replyto: email,
+              _template: 'table',
+              _captcha: 'false',
+              _honey: '',
+            }
+          : {
+              first_name: firstName,
+              email,
+              profile_or_url: profile,
+              stuck_reason: stuckSelect?.value ?? '',
+              stuck_label: stuckLabel,
+              campaign_source: campaignInput?.value ?? '',
+              submission_key: submissionKey,
+              page_url: window.location.href,
+            };
+
+        const response = await fetch(externalEndpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify(body),
+        });
+
+        const payload = (await response.json().catch(() => null)) as
+          | { ok?: boolean; success?: boolean | string; message?: string }
+          | null;
+
+        const isSucceeded = isFormSubmit
+          ? response.ok && (payload?.success === true || payload?.success === 'true')
+          : response.ok && payload?.ok !== false && payload?.success !== false;
+
+        if (isSucceeded) {
+          trackEvent('review_saved', { duplicate: false });
+          showSuccess(defaultCalendarUrl);
+          return;
+        }
+
+        const msg = typeof payload?.message === 'string' ? payload.message : '';
+        if (msg.toLowerCase().includes('activation')) {
+          showAlert('Form activation is pending (check your inbox for the link).');
+          return;
+        }
+
+        showAlert(REVIEW_FORM.errors.saveFailure);
+        return;
+      }
+
       const response = await fetch(form.action, {
         method: 'POST',
         headers: {
@@ -407,15 +499,7 @@ function initReviewForm(): void {
         if (!payload.duplicate) {
           trackEvent('review_saved', { duplicate: false });
         }
-        form.hidden = true;
-        if (successBox) {
-          if (calendarBlock && calendarLink && payload.calendarUrl) {
-            calendarLink.href = payload.calendarUrl;
-            calendarBlock.hidden = false;
-          }
-          successBox.hidden = false;
-          successHeading?.focus();
-        }
+        showSuccess(payload.calendarUrl || defaultCalendarUrl);
         return;
       }
 

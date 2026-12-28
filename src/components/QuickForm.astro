@@ -21,6 +21,8 @@ const config = getPublicConfig();
         method="POST"
         novalidate
         data-review-form
+        data-form-endpoint={config.formEndpoint}
+        data-calendar-url={config.calendarUrl}
       >
         <div class="hp-field" aria-hidden="true">
           <label for="website">{REVIEW_FORM.honeypotLabel}</label>

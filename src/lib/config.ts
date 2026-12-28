@@ -14,6 +14,7 @@ export interface PublicConfig {
   siteUrl: string;
   contactEmail: string;
   calendarUrl: string;
+  formEndpoint: string;
   analyticsEndpoint: string;
   caseClientName: string;
   founderPortraitUrl: string;
@@ -91,12 +92,16 @@ export function getPublicConfig(): PublicConfig {
   const rawSiteUrl = readEnv('PUBLIC_SITE_URL') || 'https://signtoscale.in';
   const siteUrl = safeHttpsUrl(rawSiteUrl) || 'https://signtoscale.in';
 
+  const contactEmail = safeEmail(readEnv('PUBLIC_CONTACT_EMAIL')) || 'signtoscale@gmail.com';
+  const defaultFormEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+
   return {
     siteUrl: siteUrl.replace(/\/+$/, ''),
-    contactEmail: safeEmail(readEnv('PUBLIC_CONTACT_EMAIL')) || 'signtoscale@gmail.com',
+    contactEmail,
     calendarUrl:
       safeHttpsUrl(readEnv('PUBLIC_CALENDAR_URL')) ||
       'https://calendly.com/signtoscale/1-1-consultation',
+    formEndpoint: safeHttpsUrl(readEnv('PUBLIC_FORM_ENDPOINT')) || defaultFormEndpoint,
     analyticsEndpoint: safeMediaPath(readEnv('PUBLIC_ANALYTICS_ENDPOINT')),
     // Only populated at build time when written naming permission is granted.
     caseClientName: readEnv('CASE_CLIENT_NAME'),
