@@ -55,11 +55,12 @@ export const NAV = {
 
 export const HERO = {
   eyebrow: 'For online coaches',
-  headlineStart: 'Scale your coaching with a ',
-  headlineAccent: 'simpler sign-up system.',
-  supportPrefix: 'We help coaches turn Instagram interest into ',
-  supportBold: 'booked calls and paid clients',
-  supportSuffix: ' with the tools you already use.',
+  headlineStart: 'We Help Coaches ',
+  headlineAccent: 'Sign More Clients',
+  headlineEnd: ' and Scale Their Business.',
+  supportPrefix: 'Our ',
+  supportBold: '100 Day Consulting Program',
+  supportSuffix: ' helps founders and coaches consistently attract, convert and sign clients through organic content, sales funnels and automation.',
   step1: 'Watch the video',
   step2: 'Book your call',
   videoLabel: 'My journey: how we help online coaches scale',
