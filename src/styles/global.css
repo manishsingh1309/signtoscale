@@ -2660,3 +2660,28 @@ mark.hl {
 .video-progress__fill {
   box-shadow: 0 0 10px rgba(150, 255, 26, 0.55);
 }
+
+/* Official SignToScale S logo mark alignment */
+.wordmark {
+  gap: 0.42rem;
+}
+
+.wordmark__logo {
+  inline-size: 22px;
+  block-size: 22px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.site-footer__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.site-footer__logo {
+  inline-size: 18px;
+  block-size: 18px;
+  object-fit: contain;
+  flex-shrink: 0;
+}

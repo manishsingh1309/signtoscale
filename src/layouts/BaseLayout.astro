@@ -50,7 +50,7 @@ const structuredData =
             name: 'SignToScale',
             alternateName: ['Sign to Scale', 'signtoscale.in'],
             url: `${config.siteUrl}/`,
-            logo: new URL('/apple-touch-icon.png', `${config.siteUrl}/`).toString(),
+            logo: new URL('/icon-512.png', `${config.siteUrl}/`).toString(),
             image: ogImageUrl,
             email: config.contactEmail || 'signtoscale@gmail.com',
             description: SITE_META.description,
@@ -108,8 +108,8 @@ const structuredData =
     <link rel="canonical" href={canonicalUrl} />
     {noindex && <meta name="robots" content="noindex, nofollow" />}
 
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE_META.brandFull} />

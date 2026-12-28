@@ -11,6 +11,15 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 
 <header class={`site-header${isHome ? '' : ' site-header--sub'}${showNav ? '' : ' site-header--minimal'}`}>
   <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
-    {SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span>
+    <img
+      class="wordmark__logo"
+      src="/media/logo-mark.webp"
+      alt=""
+      width="22"
+      height="22"
+      loading="eager"
+      decoding="async"
+    />
+    <span>{SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span></span>
   </a>
 </header>
