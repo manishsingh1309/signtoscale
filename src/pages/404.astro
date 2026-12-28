@@ -1,0 +1,17 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { NOT_FOUND, SITE_META } from '../content/site';
+---
+
+<BaseLayout
+  title={SITE_META.notFoundTitle}
+  description={NOT_FOUND.body}
+  noindex={true}
+  canonicalPath="/404"
+>
+  <section class="container not-found">
+    <h1>{NOT_FOUND.heading}</h1>
+    <p>{NOT_FOUND.body}</p>
+    <a class="btn btn--primary" href="/">{NOT_FOUND.ctaLabel}</a>
+  </section>
+</BaseLayout>

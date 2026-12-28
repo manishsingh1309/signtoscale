@@ -1,0 +1,58 @@
+{
+  "name": "signtoscale-website",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npm run assets && npm run build && npx wrangler dev --local --persist-to .wrangler/state",
+    "dev:astro": "astro dev",
+    "dev:mail-sink": "node scripts/mail-sink.mjs",
+    "assets": "node scripts/generate-assets.mjs",
+    "build": "astro build",
+    "build:all": "npm run assets && astro build && node scripts/verify-build.mjs",
+    "preview": "npm run build && npx wrangler dev --local --persist-to .wrangler/state --port 8788",
+    "db:migrate:local": "CI=true npx wrangler d1 migrations apply DB --local --persist-to .wrangler/state",
+    "db:migrate:remote": "npx wrangler d1 migrations apply DB --remote",
+    "typecheck": "astro check && tsc --noEmit -p tsconfig.worker.json",
+    "lint": "eslint src worker scripts tests",
+    "test:unit": "vitest run tests/unit",
+    "test:integration": "node scripts/run-integration-tests.mjs",
+    "test:e2e": "node scripts/run-e2e-tests.mjs",
+    "test": "npm run typecheck && npm run lint && npm run test:unit && npm run build:all && npm run test:integration",
+    "verify:build": "node scripts/verify-build.mjs",
+    "check:launch": "node scripts/launch-check.mjs",
+    "leads:list": "node scripts/leads.mjs list",
+    "leads:contacted": "node scripts/leads.mjs contacted",
+    "leads:delete": "node scripts/leads.mjs delete",
+    "leads:purge": "node scripts/leads.mjs purge",
+    "leads:failures": "node scripts/leads.mjs failures",
+    "leads:retry": "node scripts/leads.mjs retry",
+    "deploy": "npm run check:launch && npm run build:all && npx wrangler deploy"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.8",
+    "@fontsource-variable/bricolage-grotesque": "^6.0.2",
+    "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/onest": "^6.0.1",
+    "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
+    "@fontsource-variable/space-grotesk": "^6.0.1",
+    "astro": "^6.4.8",
+    "gsap": "^3.15.1",
+    "lenis": "^1.3.32"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@cloudflare/workers-types": "^5.20261223.1",
+    "@types/node": "^22.15.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^9.39.0",
+    "playwright": "^1.66.1",
+    "sharp": "^0.35.6",
+    "typescript": "^5.9.3",
+    "vitest": "^3.2.4",
+    "wrangler": "~4.110.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

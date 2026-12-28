@@ -1,0 +1,35 @@
+---
+import { CLOSING_CTA, FAQ } from '../content/site';
+---
+
+<section class="section" aria-labelledby="closing-heading">
+  <div class="col col--narrow">
+    <div class="closing">
+      <h2 id="closing-heading" class="closing__heading">{CLOSING_CTA.heading}</h2>
+      <p class="closing__sub">{CLOSING_CTA.sub}</p>
+      <a class="btn btn--primary" href="#review" data-review-cta="closing">
+        <span>{CLOSING_CTA.buttonLabel}</span>
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M3.25 8h9.5M8.75 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
+    </div>
+
+    <div class="faq">
+      <h3 class="faq__heading">{FAQ.heading}</h3>
+      <div class="faq__list">
+        {FAQ.items.map((item) => (
+          <details class="faq__item">
+            <summary class="faq__summary">
+              <span>{item.question}</span>
+              <svg class="faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </summary>
+            <p class="faq__answer">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

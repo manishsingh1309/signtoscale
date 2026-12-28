@@ -1,0 +1,16 @@
+---
+import { SITE_META } from '../content/site';
+
+interface Props {
+  showNav?: boolean;
+}
+
+const { showNav = true } = Astro.props;
+const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+---
+
+<header class={`site-header${isHome ? '' : ' site-header--sub'}${showNav ? '' : ' site-header--minimal'}`}>
+  <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
+    {SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span>
+  </a>
+</header>

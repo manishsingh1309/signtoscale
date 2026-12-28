@@ -1,0 +1,107 @@
+---
+import { WORK } from '../content/site';
+import { getPublicConfig } from '../lib/config';
+
+const config = getPublicConfig();
+const hasReceipts = config.proofReceipts.length > 0;
+---
+
+<section id="work" class="section" aria-labelledby="work-heading">
+  <div class="col col--narrow">
+    <div class="sec-head">
+      <p class="eyebrow">{WORK.eyebrow}</p>
+      <h2 id="work-heading">
+        {WORK.headingStart}<span class="accent-green">{WORK.headingAccent}</span>
+      </h2>
+    </div>
+
+    <article class="case-card" data-reveal>
+      <div class="case-card__media">
+        <img
+          src={WORK.clientPhoto}
+          alt={`${WORK.clientName} — online strength coach`}
+          loading="eager"
+          decoding="async"
+          width="760"
+          height="440"
+        />
+        <span class="case-badge">{WORK.cardBadge}</span>
+      </div>
+
+      <div class="case-card__body-wrap">
+        <div class="case-client">
+          <img
+            class="case-client__avatar"
+            src={WORK.clientAvatar}
+            alt={WORK.clientName}
+            width="36"
+            height="36"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="case-client__meta">
+            <div class="case-client__name-row">
+              <strong class="case-client__name">{WORK.clientName}</strong>
+              <a
+                class="case-client__handle"
+                href={WORK.clientProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {WORK.clientHandle}
+              </a>
+            </div>
+            <span class="case-client__role">{WORK.clientRole}</span>
+          </div>
+        </div>
+
+        <h3 class="case-card__title">{WORK.cardHeading}</h3>
+        <p class="case-card__body">{WORK.paragraph1}</p>
+
+        <div class="case-win">
+          <strong>{WORK.resultLabel}</strong> {WORK.resultText}
+        </div>
+
+        <details class="case-disclosure" data-case-disclosure>
+          <summary>
+            <span>{WORK.disclosureLabel}</span>
+            <svg class="case-disclosure__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+            </svg>
+          </summary>
+          <ul class="case-disclosure__list">
+            {WORK.details.map((item) => (
+              <li>
+                <strong>{item.label}:</strong> {item.text}
+              </li>
+            ))}
+          </ul>
+        </details>
+      </div>
+    </article>
+
+    {hasReceipts && (
+      <div class="receipts">
+        <p class="eyebrow receipts__label">{WORK.receiptsEyebrow}</p>
+        <div class="receipts__grid">
+          {config.proofReceipts.map((receipt) => (
+            <figure class="receipt-card">
+              <img
+                src={receipt.imageUrl}
+                alt={receipt.alt}
+                loading="lazy"
+                decoding="async"
+                width="720"
+                height="900"
+              />
+              <figcaption>
+                <strong>{receipt.title}</strong>
+                {receipt.subtitle && <span>{receipt.subtitle}</span>}
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+    )}
+  </div>
+</section>

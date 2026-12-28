@@ -1,0 +1,665 @@
+/**
+ * Minimal progressive-enhancement client script for SignToScale.
+ * Zero framework runtime, zero inline script dependency (CSP script-src 'self').
+ */
+
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import Lenis from 'lenis';
+import { REVIEW_FORM } from '../content/site';
+import { trackEvent } from '../lib/analytics';
+import {
+  sanitizeCampaignSource,
+  validateEmail,
+  validateFirstName,
+  validateProfileOrUrl,
+  type FieldErrorKey,
+} from '../lib/validation';
+
+function generateSubmissionKey(): string {
+  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
+    return `sub_${crypto.randomUUID().replace(/-/g, '')}`;
+  }
+  const bytes = new Uint8Array(16);
+  crypto.getRandomValues(bytes);
+  return `sub_${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
+}
+
+function initCtaFocusHandoff(): void {
+  const ctas = document.querySelectorAll<HTMLAnchorElement>('a[data-review-cta]');
+  const reviewHeading = document.getElementById('review-heading');
+
+  for (const link of ctas) {
+    link.addEventListener('click', (event) => {
+      const placementRaw = link.dataset.reviewCta ?? 'other';
+      const placement =
+        placementRaw === 'header' || placementRaw === 'hero' || placementRaw === 'closing'
+          ? placementRaw
+          : 'other';
+      trackEvent('review_cta_click', { placement });
+
+      if (!reviewHeading) return;
+      const reviewSection = document.getElementById('review');
+      if (!reviewSection) return;
+
+      event.preventDefault();
+      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      reviewSection.scrollIntoView({
+        behavior: prefersReduced ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      if (history.replaceState) {
+        history.replaceState(null, '', '#review');
+      }
+      // Move focus to heading cleanly after triggering scroll.
+      reviewHeading.focus({ preventScroll: true });
+    });
+  }
+}
+
+function initInteractiveExample(): void {
+  const container = document.querySelector<HTMLElement>('[data-example]');
+  if (!container) return;
+
+  const toggleGroup = container.querySelector<HTMLElement>('[data-example-toggle]');
+  const buttons = Array.from(
+    container.querySelectorAll<HTMLButtonElement>('[data-example-path]'),
+  );
+  const panels = Array.from(
+    container.querySelectorAll<HTMLElement>('[data-example-panel]'),
+  );
+  const liveRegion = container.querySelector<HTMLElement>('[data-example-live]');
+
+  if (!toggleGroup || buttons.length < 2 || panels.length < 2) return;
+
+  container.classList.add('is-enhanced');
+  toggleGroup.hidden = false;
+
+  const selectPath = (pathId: string, announce: boolean): void => {
+    const activeIndex = buttons.findIndex((b) => b.dataset.examplePath === pathId);
+    if (activeIndex !== -1) {
+      toggleGroup.dataset.activeIndex = String(activeIndex);
+    }
+    for (const btn of buttons) {
+      const active = btn.dataset.examplePath === pathId;
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    }
+    for (const panel of panels) {
+      const active = panel.dataset.examplePanel === pathId;
+      panel.hidden = !active;
+      if (active && announce) {
+        panel.classList.remove('is-switching');
+        void panel.offsetWidth;
+        panel.classList.add('is-switching');
+        if (liveRegion) {
+          liveRegion.textContent = panel.dataset.announcement ?? '';
+        }
+      }
+    }
+    if (announce && (pathId === 'one-to-one' || pathId === 'paid-programme')) {
+      trackEvent('example_path_select', { path: pathId });
+    }
+  };
+
+  // Default to 1:1 path on initial load without speaking immediately.
+  selectPath('one-to-one', false);
+
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const target = btn.dataset.examplePath;
+      if (target) selectPath(target, true);
+    });
+
+    btn.addEventListener('keydown', (event) => {
+      const currentIndex = buttons.indexOf(btn);
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') {
+        event.preventDefault();
+        const next = buttons[(currentIndex + 1) % buttons.length];
+        if (next?.dataset.examplePath) {
+          next.focus();
+          selectPath(next.dataset.examplePath, true);
+        }
+      } else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        const prev = buttons[(currentIndex - 1 + buttons.length) % buttons.length];
+        if (prev?.dataset.examplePath) {
+          prev.focus();
+          selectPath(prev.dataset.examplePath, true);
+        }
+      } else if (event.key === 'Home') {
+        event.preventDefault();
+        const first = buttons[0];
+        if (first?.dataset.examplePath) {
+          first.focus();
+          selectPath(first.dataset.examplePath, true);
+        }
+      } else if (event.key === 'End') {
+        event.preventDefault();
+        const last = buttons[buttons.length - 1];
+        if (last?.dataset.examplePath) {
+          last.focus();
+          selectPath(last.dataset.examplePath, true);
+        }
+      }
+    });
+  }
+}
+
+function initOptionalWalkthrough(): void {
+  const trigger = document.querySelector<HTMLButtonElement>('[data-walkthrough-trigger]');
+  const container = document.querySelector<HTMLElement>('[data-walkthrough-container]');
+  if (!trigger || !container) return;
+
+  const videoUrl = trigger.dataset.videoUrl ?? '';
+  const posterUrl = trigger.dataset.posterUrl ?? '';
+  const captionsUrl = trigger.dataset.captionsUrl ?? '';
+  if (!videoUrl || !posterUrl || !captionsUrl) return;
+
+  trigger.addEventListener('click', () => {
+    const isHidden = container.hidden;
+    if (!isHidden) {
+      container.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      return;
+    }
+
+    if (!container.querySelector('video')) {
+      const video = document.createElement('video');
+      video.controls = true;
+      video.preload = 'metadata';
+      video.poster = posterUrl;
+      video.src = videoUrl;
+      video.style.width = '100%';
+      video.style.borderRadius = '10px';
+      const track = document.createElement('track');
+      track.kind = 'captions';
+      track.srclang = 'en';
+      track.label = 'English';
+      track.src = captionsUrl;
+      track.default = true;
+      video.appendChild(track);
+      container.prepend(video);
+    }
+
+    container.hidden = false;
+    trigger.setAttribute('aria-expanded', 'true');
+  });
+}
+
+function initCaseDisclosureTracking(): void {
+  const details = document.querySelector<HTMLDetailsElement>('[data-case-disclosure]');
+  if (!details) return;
+  details.addEventListener('toggle', () => {
+    trackEvent('case_expand', { state: details.open ? 'open' : 'closed' });
+  });
+}
+
+function initReviewForm(): void {
+  const form = document.querySelector<HTMLFormElement>('[data-review-form]');
+  if (!form) return;
+
+  const firstNameInput = form.querySelector<HTMLInputElement>('#first_name');
+  const emailInput = form.querySelector<HTMLInputElement>('#email');
+  const profileInput = form.querySelector<HTMLInputElement>('#profile_or_url');
+  const stuckSelect = form.querySelector<HTMLSelectElement>('#stuck_reason');
+  const campaignInput = form.querySelector<HTMLInputElement>('#campaign_source');
+  const submissionKeyInput = form.querySelector<HTMLInputElement>('#submission_key');
+  const honeypotInput = form.querySelector<HTMLInputElement>('#website');
+  const submitBtn = form.querySelector<HTMLButtonElement>('[data-submit-btn]');
+  const alertBox = form.querySelector<HTMLElement>('[data-form-alert]');
+  const alertText = form.querySelector<HTMLElement>('[data-form-alert-text]');
+  const successBox = document.getElementById('review-success');
+  const successHeading = document.getElementById('review-success-heading');
+  const calendarBlock = document.getElementById('review-calendar');
+  const calendarLink = document.getElementById('review-calendar-link') as HTMLAnchorElement | null;
+
+  if (!firstNameInput || !emailInput || !profileInput || !submitBtn || !alertBox || !alertText) {
+    return;
+  }
+
+  // Safely read optional allowlisted ?src=... campaign parameter.
+  if (campaignInput) {
+    const params = new URLSearchParams(window.location.search);
+    const safeSrc = sanitizeCampaignSource(params.get('src') ?? params.get('utm_source') ?? '');
+    if (safeSrc) campaignInput.value = safeSrc;
+  }
+
+  let hasTrackedStart = false;
+  const markStarted = (): void => {
+    if (hasTrackedStart) return;
+    hasTrackedStart = true;
+    trackEvent('review_start', {});
+  };
+
+  // Submission key persistence: reuse key on retry/timeout for identical values,
+  // issue a fresh key whenever form values change.
+  let currentSubmissionKey = submissionKeyInput?.value || generateSubmissionKey();
+  let lastPayloadSignature = '';
+  let isSubmitting = false;
+
+  const getSignature = (): string =>
+    [
+      firstNameInput.value.trim(),
+      emailInput.value.trim().toLowerCase(),
+      profileInput.value.trim(),
+      stuckSelect?.value ?? '',
+    ].join('|');
+
+  const syncSubmissionKey = (): string => {
+    const sig = getSignature();
+    if (lastPayloadSignature && sig !== lastPayloadSignature) {
+      currentSubmissionKey = generateSubmissionKey();
+    }
+    lastPayloadSignature = sig;
+    if (submissionKeyInput) {
+      submissionKeyInput.value = currentSubmissionKey;
+    }
+    return currentSubmissionKey;
+  };
+
+  if (submissionKeyInput && !submissionKeyInput.value) {
+    submissionKeyInput.value = currentSubmissionKey;
+  }
+
+  const fieldMap: Record<
+    FieldErrorKey,
+    { input: HTMLInputElement; errorEl: HTMLElement | null; validate: (v: string) => string | null }
+  > = {
+    firstName: {
+      input: firstNameInput,
+      errorEl: document.getElementById('first_name_err'),
+      validate: validateFirstName,
+    },
+    email: {
+      input: emailInput,
+      errorEl: document.getElementById('email_err'),
+      validate: validateEmail,
+    },
+    profileOrUrl: {
+      input: profileInput,
+      errorEl: document.getElementById('profile_or_url_err'),
+      validate: validateProfileOrUrl,
+    },
+  };
+
+  const setFieldError = (key: FieldErrorKey, message: string | null): void => {
+    const { input, errorEl } = fieldMap[key];
+    if (message) {
+      input.setAttribute('aria-invalid', 'true');
+      if (errorEl) {
+        const msgSpan = errorEl.querySelector<HTMLElement>('[data-err-text]');
+        if (msgSpan) msgSpan.textContent = message;
+        errorEl.hidden = false;
+      }
+    } else {
+      input.removeAttribute('aria-invalid');
+      if (errorEl) {
+        const msgSpan = errorEl.querySelector<HTMLElement>('[data-err-text]');
+        if (msgSpan) msgSpan.textContent = '';
+        errorEl.hidden = true;
+      }
+    }
+  };
+
+  const hideAlert = (): void => {
+    alertBox.hidden = true;
+    alertText.textContent = '';
+  };
+
+  const showAlert = (message: string): void => {
+    alertText.textContent = message;
+    alertBox.hidden = false;
+  };
+
+  // Validate on blur (only after user edits), clear immediately on input once fixed.
+  const touched = new Set<FieldErrorKey>();
+
+  (Object.keys(fieldMap) as FieldErrorKey[]).forEach((key) => {
+    const { input, validate } = fieldMap[key];
+    input.addEventListener('focus', markStarted, { once: true });
+    input.addEventListener('input', () => {
+      markStarted();
+      if (input.getAttribute('aria-invalid') === 'true') {
+        const err = validate(input.value);
+        if (!err) setFieldError(key, null);
+      }
+    });
+    input.addEventListener('blur', () => {
+      if (input.value.trim().length > 0) {
+        touched.add(key);
+        setFieldError(key, validate(input.value));
+      } else if (touched.has(key)) {
+        setFieldError(key, validate(input.value));
+      }
+    });
+  });
+
+  if (stuckSelect) {
+    stuckSelect.addEventListener('change', markStarted, { once: true });
+  }
+
+  if (calendarLink) {
+    calendarLink.addEventListener('click', () => {
+      trackEvent('calendar_open', {});
+    });
+  }
+
+  form.addEventListener('submit', async (event) => {
+    event.preventDefault();
+    if (isSubmitting) return;
+
+    hideAlert();
+    const order: FieldErrorKey[] = ['firstName', 'email', 'profileOrUrl'];
+    let firstInvalid: HTMLInputElement | null = null;
+
+    for (const key of order) {
+      touched.add(key);
+      const { input, validate } = fieldMap[key];
+      const err = validate(input.value);
+      setFieldError(key, err);
+      if (err && !firstInvalid) firstInvalid = input;
+    }
+
+    if (firstInvalid) {
+      firstInvalid.focus();
+      return;
+    }
+
+    const submissionKey = syncSubmissionKey();
+    isSubmitting = true;
+    submitBtn.disabled = true;
+    submitBtn.setAttribute('aria-busy', 'true');
+    const submitLabelEl = submitBtn.querySelector<HTMLElement>('[data-submit-label]');
+    const originalLabel = submitLabelEl?.textContent ?? REVIEW_FORM.submitLabel;
+    if (submitLabelEl) submitLabelEl.textContent = REVIEW_FORM.savingLabel;
+    else submitBtn.textContent = REVIEW_FORM.savingLabel;
+
+    try {
+      const response = await fetch(form.action, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+          'X-Requested-With': 'fetch',
+        },
+        body: JSON.stringify({
+          first_name: firstNameInput.value,
+          email: emailInput.value,
+          profile_or_url: profileInput.value,
+          stuck_reason: stuckSelect?.value ?? '',
+          campaign_source: campaignInput?.value ?? '',
+          submission_key: submissionKey,
+          website: honeypotInput?.value ?? '',
+        }),
+      });
+
+      const payload = (await response.json().catch(() => null)) as
+        | {
+            ok?: boolean;
+            duplicate?: boolean;
+            message?: string;
+            calendarUrl?: string;
+            errors?: Partial<Record<FieldErrorKey, string>>;
+          }
+        | null;
+
+      if (response.ok && payload?.ok) {
+        if (!payload.duplicate) {
+          trackEvent('review_saved', { duplicate: false });
+        }
+        form.hidden = true;
+        if (successBox) {
+          if (calendarBlock && calendarLink && payload.calendarUrl) {
+            calendarLink.href = payload.calendarUrl;
+            calendarBlock.hidden = false;
+          }
+          successBox.hidden = false;
+          successHeading?.focus();
+        }
+        return;
+      }
+
+      if (response.status === 422 && payload?.errors) {
+        let focusTarget: HTMLInputElement | null = null;
+        for (const key of order) {
+          const msg = payload.errors[key];
+          if (msg) {
+            setFieldError(key, msg);
+            if (!focusTarget) focusTarget = fieldMap[key].input;
+          }
+        }
+        if (focusTarget) focusTarget.focus();
+        else showAlert(payload.message || REVIEW_FORM.errors.saveFailure);
+        return;
+      }
+
+      if (response.status === 429) {
+        showAlert(REVIEW_FORM.errors.rateLimit);
+        return;
+      }
+
+      showAlert(REVIEW_FORM.errors.saveFailure);
+    } catch {
+      // Preserve entered values and submission key so retry is idempotent.
+      showAlert(REVIEW_FORM.errors.saveFailure);
+    } finally {
+      if (!form.hidden) {
+        isSubmitting = false;
+        submitBtn.disabled = false;
+        submitBtn.removeAttribute('aria-busy');
+        if (submitLabelEl) submitLabelEl.textContent = originalLabel;
+        else submitBtn.textContent = originalLabel;
+      }
+    }
+  });
+}
+
+function initHeroVideo(): void {
+  const video = document.querySelector<HTMLVideoElement>('[data-hero-video]');
+  const controlsBar = document.querySelector<HTMLElement>('[data-video-controls]');
+  const soundBtn = document.querySelector<HTMLButtonElement>('[data-video-sound]');
+  const playBtn = document.querySelector<HTMLButtonElement>('[data-video-play]');
+  if (!video || !controlsBar || !soundBtn || !playBtn) return;
+
+  const iconMuted = soundBtn.querySelector<HTMLElement>('[data-icon-muted]');
+  const iconUnmuted = soundBtn.querySelector<HTMLElement>('[data-icon-unmuted]');
+  const soundLabel = soundBtn.querySelector<HTMLElement>('[data-sound-label]');
+
+  const iconPause = playBtn.querySelector<HTMLElement>('[data-icon-pause]');
+  const iconPlay = playBtn.querySelector<HTMLElement>('[data-icon-play]');
+  const playLabel = playBtn.querySelector<HTMLElement>('[data-play-label]');
+
+  controlsBar.hidden = false;
+
+  const syncPlayUI = (): void => {
+    const isPlaying = !video.paused && !video.ended;
+    playBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
+    playBtn.setAttribute('aria-label', isPlaying ? 'Pause video' : 'Play video');
+    if (iconPause) iconPause.hidden = !isPlaying;
+    if (iconPlay) iconPlay.hidden = isPlaying;
+    if (playLabel) playLabel.textContent = isPlaying ? 'Pause video' : 'Play video';
+  };
+
+  const syncSoundUI = (): void => {
+    const isMuted = video.muted;
+    soundBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
+    soundBtn.setAttribute('aria-label', isMuted ? 'Turn sound on' : 'Mute video');
+    if (iconMuted) iconMuted.hidden = !isMuted;
+    if (iconUnmuted) iconUnmuted.hidden = isMuted;
+    if (soundLabel) soundLabel.textContent = isMuted ? 'Turn sound on' : 'Sound on';
+  };
+
+  // Honor reduced motion preference: do not force autoplay if user opted out.
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) {
+    video.pause();
+    video.removeAttribute('autoplay');
+  } else {
+    video.muted = true;
+    video.playsInline = true;
+    const playPromise = video.play();
+    if (playPromise && typeof playPromise.catch === 'function') {
+      playPromise.catch(() => {
+        // Browser blocked autoplay — user can tap Play.
+        syncPlayUI();
+      });
+    }
+  }
+
+  soundBtn.addEventListener('click', () => {
+    if (video.muted) {
+      video.muted = false;
+      video.controls = true;
+      controlsBar.hidden = true;
+      void video.play().catch(() => {});
+    } else {
+      video.muted = true;
+    }
+    syncSoundUI();
+    syncPlayUI();
+  });
+
+  playBtn.addEventListener('click', () => {
+    if (video.paused || video.ended) {
+      void video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+    syncPlayUI();
+  });
+
+  video.addEventListener('play', syncPlayUI);
+  video.addEventListener('pause', syncPlayUI);
+  video.addEventListener('volumechange', syncSoundUI);
+
+  syncSoundUI();
+  syncPlayUI();
+}
+
+function initParallaxAndMotion(): void {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  gsap.registerPlugin(ScrollTrigger);
+
+  // Smooth scroll (Osmo-style feel) synced cleanly to ScrollTrigger.
+  const lenis = new Lenis({
+    duration: 1.05,
+    smoothWheel: true,
+  });
+  lenis.on('scroll', ScrollTrigger.update);
+  const raf = (time: number): void => {
+    lenis.raf(time * 1000);
+  };
+  gsap.ticker.add(raf);
+  gsap.ticker.lagSmoothing(0);
+
+  // Top hairline scroll progress bar.
+  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
+  if (progressBar) {
+    gsap.to(progressBar, {
+      scaleX: 1,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: document.documentElement,
+        start: 'top top',
+        end: 'bottom bottom',
+        scrub: 0.15,
+      },
+    });
+  }
+
+  // Hero video subtle scale settle on scroll (no downward drift onto caption below).
+  const videoStage = document.querySelector<HTMLElement>('[data-parallax-video]');
+  if (videoStage) {
+    gsap.to(videoStage, {
+      scale: 0.975,
+      ease: 'none',
+      scrollTrigger: {
+        trigger: videoStage,
+        start: 'top 18%',
+        end: 'bottom top',
+        scrub: 0.5,
+      },
+    });
+  }
+
+  // Subtle opposing depth parallax on desktop only (keeps mobile row aligned).
+  const founderLayer1 = document.querySelector<HTMLElement>('[data-parallax-depth="1"]');
+  const founderLayer2 = document.querySelector<HTMLElement>('[data-parallax-depth="2"]');
+  const isDesktop = window.matchMedia('(min-width: 741px)').matches;
+  if (isDesktop && founderLayer1 && founderLayer2) {
+    const founderSection = founderLayer1.closest('section');
+    if (founderSection) {
+      gsap.fromTo(
+        founderLayer1,
+        { y: 6 },
+        {
+          y: -6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: founderSection,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        },
+      );
+      gsap.fromTo(
+        founderLayer2,
+        { y: -6 },
+        {
+          y: 6,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: founderSection,
+            start: 'top bottom',
+            end: 'bottom top',
+            scrub: 0.6,
+          },
+        },
+      );
+    }
+  }
+
+  // Gentle Family-style parallax settle on sections — NEVER hides content at opacity 0.
+  const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
+  for (const el of revealItems) {
+    gsap.fromTo(
+      el,
+      { y: 24 },
+      {
+        y: 0,
+        ease: 'none',
+        scrollTrigger: {
+          trigger: el,
+          start: 'top bottom',
+          end: 'top 62%',
+          scrub: 0.45,
+        },
+      },
+    );
+  }
+
+  // Hook anchor smooth scrolls to Lenis when active.
+  window.addEventListener('beforeunload', () => {
+    gsap.ticker.remove(raf);
+    lenis.destroy();
+  });
+}
+
+function init(): void {
+  initHeroVideo();
+  initParallaxAndMotion();
+  initCtaFocusHandoff();
+  initInteractiveExample();
+  initOptionalWalkthrough();
+  initCaseDisclosureTracking();
+  initReviewForm();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

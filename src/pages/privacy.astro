@@ -1,0 +1,95 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../content/site';
+import { getPublicConfig } from '../lib/config';
+
+const config = getPublicConfig();
+---
+
+<BaseLayout
+  title={SITE_META.privacyTitle}
+  description={SITE_META.privacyDescription}
+  canonicalPath="/privacy"
+>
+  <article class="container prose-page">
+    <h1>Privacy</h1>
+    <p class="prose-page__meta">Last updated: {SITE_META.lastUpdated}</p>
+
+    <p>
+      This page explains how {SITE_META.brandFull}, operated by {SITE_META.founderName},
+      handles information submitted through this website.
+    </p>
+
+    <h2>What we collect</h2>
+    <p>When you request a free funnel review, we collect only the details you enter:</p>
+    <ul>
+      <li>First name</li>
+      <li>Email address</li>
+      <li>Instagram handle or website address</li>
+      <li>Your optional answer to “Where do you get stuck?”</li>
+      <li>An optional campaign source tag from a small fixed list (when present in the link you opened), plus the UTC timestamp of your request</li>
+    </ul>
+    <p>
+      We do not ask for your phone number, payment details, income or full business records on this form.
+      We do not run advertising pixels, tracking cookies, third-party analytics scripts or session replay tools by default.
+    </p>
+
+    <h2>Why we use it</h2>
+    <p>
+      We use these details solely to review the client sign-up path you shared, respond to your request by email,
+      and keep basic protection against duplicate or automated submissions. We do not add you to a newsletter or
+      sell your details to third parties.
+    </p>
+
+    <h2>Where it is stored and who processes it</h2>
+    <ul>
+      <li>
+        <strong>Hosting and database:</strong> Requests are received and stored on Cloudflare infrastructure
+        (Cloudflare Workers and Cloudflare D1 database).
+      </li>
+      <li>
+        <strong>Email notifications:</strong> When owner email alerts are enabled, a single internal alert containing
+        your request details is sent to the site owner through Resend so we can reply. Email alerts do not send
+        marketing messages or automated follow-up sequences to you.
+      </li>
+      <li>
+        <strong>External scheduling:</strong> If you choose to click an optional scheduling link after submitting
+        your request, that link opens a separate third-party scheduling service with its own privacy terms.
+      </li>
+    </ul>
+
+    <h2>Abuse protection and cookies</h2>
+    <p>
+      To prevent spam and repeated automated requests, we maintain short-lived rate-limit counters keyed by a
+      cryptographically hashed version of the requesting IP address. Raw IP addresses are not stored in our database.
+      We also store a one-way fingerprint to suppress accidental identical submissions sent within 10 minutes.
+    </p>
+    <p>
+      If you submit the form without JavaScript enabled, we set a short-lived, strictly necessary HttpOnly cookie
+      (valid for up to 10 minutes) only to display the confirmation page after redirecting your browser. It is not
+      used for advertising or cross-site tracking.
+    </p>
+
+    <h2>How long we keep enquiries</h2>
+    <p>
+      Our default retention period is to delete funnel review enquiries {SITE_META.retentionDefaultMonths} months
+      after our last contact with you, unless we begin paid work covered by a separate written agreement.
+    </p>
+
+    <h2>Access, correction or deletion</h2>
+    <p>
+      You can ask to see, correct or delete the details you sent us at any time.
+      {config.contactEmail ? (
+        <>
+          {' '}
+          Email us at <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a> from the address you submitted.
+        </>
+      ) : (
+        <>
+          {' '}
+          Reply directly to the email conversation or direct message where we contacted you, and we will remove your enquiry from our database.
+        </>
+      )}
+    </p>
+  </article>
+</BaseLayout>

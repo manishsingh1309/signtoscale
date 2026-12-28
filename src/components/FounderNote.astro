@@ -1,0 +1,29 @@
+---
+import { FOUNDER } from '../content/site';
+---
+
+<section class="section section--tight" aria-label={FOUNDER.label}>
+  <div class="col col--narrow">
+    <div class="cofounders-bar" data-reveal>
+      <div class="cofounders-bar__avatars">
+        {FOUNDER.people.map((person) => (
+          <img
+            class="cofounders-bar__img"
+            src={person.avatar}
+            alt={person.alt}
+            width="44"
+            height="44"
+            loading="eager"
+            decoding="async"
+          />
+        ))}
+      </div>
+      <div class="cofounders-bar__text">
+        <blockquote class="cofounders-bar__quote">“{FOUNDER.quote}”</blockquote>
+        <p class="cofounders-bar__names">
+          <strong>Manish Singh Chouhan</strong> &amp; <strong>Yash</strong> · Co-founders
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

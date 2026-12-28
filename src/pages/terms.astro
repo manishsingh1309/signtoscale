@@ -1,0 +1,71 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { SITE_META } from '../content/site';
+import { getPublicConfig } from '../lib/config';
+
+const config = getPublicConfig();
+---
+
+<BaseLayout
+  title={SITE_META.termsTitle}
+  description={SITE_META.termsDescription}
+  canonicalPath="/terms"
+>
+  <article class="container prose-page">
+    <h1>Terms</h1>
+    <p class="prose-page__meta">Last updated: {SITE_META.lastUpdated}</p>
+
+    <p>
+      These terms apply to your use of the {SITE_META.brandFull} website, operated by {SITE_META.founderName}.
+    </p>
+
+    <h2>About this website</h2>
+    <p>
+      This website describes client sign-up system implementation services for online coaches and provides a way
+      to request a free review of one existing client journey.
+    </p>
+
+    <h2>Free funnel review</h2>
+    <p>
+      The free funnel review is informal, practical feedback based on what we can see from the public link or
+      profile you share. Submitting a request does not create a client relationship, does not require you to buy
+      anything, and carries no guaranteed revenue, booking, attendance or sales outcome.
+    </p>
+
+    <h2>Paid implementation work</h2>
+    <p>
+      Any paid work requires a separate written agreement setting out the agreed scope, deliverables, price,
+      timeline and responsibilities before work begins.
+    </p>
+
+    <h2>Acceptable use</h2>
+    <p>
+      Please only submit accurate details for a profile or website you own or are authorised to share. Do not
+      attempt to disrupt the website, bypass rate limits, submit automated spam or inject malicious content
+      through the form.
+    </p>
+
+    <h2>Site content</h2>
+    <p>
+      Unless stated otherwise, the text, design and visual assets on this website belong to {SITE_META.brandFull}.
+      You may view and share links to this website for normal personal or business evaluation, but you may not
+      copy or republish its content as your own.
+    </p>
+
+    <h2>Contact</h2>
+    <p>
+      If you have questions about these terms or want to follow up on a review request,
+      {config.contactEmail ? (
+        <>
+          {' '}
+          email <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>.
+        </>
+      ) : (
+        <>
+          {' '}
+          reply directly to the email or direct message thread where we connected with you.
+        </>
+      )}
+    </p>
+  </article>
+</BaseLayout>

@@ -1,0 +1,91 @@
+---
+import { HERO } from '../content/site';
+---
+
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="col col--narrow hero__inner">
+    <h1 id="hero-heading" class="hero__title">
+      {HERO.headlineStart}<span class="accent-green">{HERO.headlineAccent}</span>
+    </h1>
+
+    <p class="hero__support">
+      {HERO.supportPrefix}<strong>{HERO.supportBold}</strong>{HERO.supportSuffix}
+    </p>
+
+    <div class="step-cue" aria-label="How to get started">
+      <span class="step-cue__item step-cue__item--active">
+        <span class="step-cue__num" aria-hidden="true">1</span>
+        <span>{HERO.step1}</span>
+      </span>
+      <span class="step-cue__sep" aria-hidden="true">→</span>
+      <a class="step-cue__item step-cue__link" href="#review" data-review-cta="hero">
+        <span class="step-cue__num" aria-hidden="true">2</span>
+        <span>{HERO.step2}</span>
+      </a>
+    </div>
+
+    <div class="video-stage" data-parallax-video>
+      <div class="video-frame" data-hero-video-wrap>
+        <video
+          id="hero-video"
+          class="video-frame__el"
+          src="/media/my-journey.mp4"
+          poster="/media/my-journey-poster.jpg"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="auto"
+          aria-label={HERO.videoLabel}
+          data-hero-video
+        ></video>
+
+        <div class="video-frame__controls" data-video-controls hidden>
+          <button
+            type="button"
+            class="video-btn video-btn--sound"
+            data-video-sound
+            aria-pressed="false"
+            aria-label={HERO.unmuteLabel}
+          >
+            <span data-icon-muted aria-hidden="true">
+              <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5v-3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M10.75 6.25 14 9.75M14 6.25l-3.25 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span data-icon-unmuted aria-hidden="true" hidden>
+              <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5v-3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.25 3.75a6 6 0 0 1 0 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span data-sound-label>{HERO.unmuteLabel}</span>
+          </button>
+
+          <button
+            type="button"
+            class="video-btn video-btn--subtle"
+            data-video-play
+            aria-pressed="true"
+            aria-label={HERO.pauseLabel}
+          >
+            <span data-icon-pause aria-hidden="true">
+              <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M5.5 3.75v8.5M10.5 3.75v8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span data-icon-play aria-hidden="true" hidden>
+              <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
+                <path d="M5 3.5 12.5 8 5 12.5v-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+              </svg>
+            </span>
+            <span data-play-label>{HERO.pauseLabel}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <p class="hero__vsl-note">{HERO.videoCaption}</p>
+  </div>
+</section>

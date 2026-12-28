@@ -1,0 +1,16 @@
+# Local development secrets for `wrangler dev` (copy to .dev.vars, never commit)
+SITE_ORIGIN=http://127.0.0.1:8787
+ALLOW_LOCAL_ORIGIN=true
+EMAIL_ENABLED=false
+EMAIL_PROVIDER=sink
+DEV_MAIL_SINK_URL=http://127.0.0.1:8799/send
+EMAIL_FROM=noreply@signtoscale.local
+EMAIL_TO=owner@signtoscale.local
+IP_HASH_SECRET=replace-with-local-random-hex-secret-at-least-32-chars
+SESSION_COOKIE_SECRET=replace-with-another-local-random-hex-secret-at-least-32-chars
+RESEND_API_KEY=
+RATE_LIMIT_MAX_ATTEMPTS=5
+RATE_LIMIT_WINDOW_SECONDS=600
+RETENTION_DAYS=365
+PUBLIC_CALENDAR_URL=
+PUBLIC_CONTACT_EMAIL=

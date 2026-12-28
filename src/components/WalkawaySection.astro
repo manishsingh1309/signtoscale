@@ -1,0 +1,22 @@
+---
+import { WALKAWAY } from '../content/site';
+---
+
+<section class="section" aria-labelledby="walkaway-heading">
+  <div class="col col--wide">
+    <div class="sec-head">
+      <p class="eyebrow">{WALKAWAY.eyebrow}</p>
+      <h2 id="walkaway-heading">{WALKAWAY.heading}</h2>
+    </div>
+
+    <div class="walkaway-grid" data-reveal>
+      {WALKAWAY.items.map((item) => (
+        <article class="walkaway-item">
+          <p class="walkaway-item__index">{item.index}</p>
+          <h3 class="walkaway-item__title">{item.title}</h3>
+          <p class="walkaway-item__body">{item.body}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
