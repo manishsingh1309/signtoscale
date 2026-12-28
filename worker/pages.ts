@@ -16,7 +16,10 @@ function renderShell(title: string, bodyContent: string): string {
   <meta name="robots" content="noindex, nofollow">
   <meta name="color-scheme" content="dark">
   <title>${escapeHtml(title)}</title>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=3">
+  <link rel="icon" type="image/png" sizes="64x64" href="/favicon.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
   <style>
     :root {
       color-scheme: dark;
