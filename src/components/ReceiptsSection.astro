@@ -1,0 +1,120 @@
+---
+import { RECEIPTS } from '../content/site';
+
+interface Props {
+  showAllLink?: boolean;
+  asH1?: boolean;
+  mode?: 'reel' | 'grid';
+}
+
+const { showAllLink = true, asH1 = false, mode = 'reel' } = Astro.props;
+const allReceipts = [RECEIPTS.featured, ...RECEIPTS.items];
+---
+
+<section id="receipts" class="section section--tight" aria-labelledby="receipts-heading">
+  <div class="col col--reel">
+    <div class="sec-head sec-head--tight">
+      <p class="eyebrow">{RECEIPTS.eyebrow}</p>
+      {asH1 ? (
+        <h1 id="receipts-heading" class="book-page__title">
+          {RECEIPTS.headingStart}<mark class="hl">{RECEIPTS.headingAccent}</mark>
+        </h1>
+      ) : (
+        <h2 id="receipts-heading">
+          {RECEIPTS.headingStart}<mark class="hl">{RECEIPTS.headingAccent}</mark>
+        </h2>
+      )}
+      <p class="sec-head__sub">Real USD payouts — transaction IDs redacted.</p>
+    </div>
+
+    {mode === 'reel' ? (
+      <div class="receipt-reel" aria-label="Redacted client payment receipts">
+        <div class="receipt-reel__track">
+          <div class="receipt-reel__group">
+            {allReceipts.map((item) => (
+              <article class="reel-card">
+                <div class="reel-card__top">
+                  <span class="reel-card__amount">{item.amount}</span>
+                  <span class="reel-card__pill">{item.status}</span>
+                </div>
+                <div class="reel-card__img">
+                  <img
+                    src={item.image}
+                    alt={item.alt}
+                    width="360"
+                    height="240"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div class="reel-card__foot">
+                  <strong>{item.client}</strong>
+                  <span>{item.date}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          <div class="receipt-reel__group" aria-hidden="true">
+            {allReceipts.map((item) => (
+              <article class="reel-card">
+                <div class="reel-card__top">
+                  <span class="reel-card__amount">{item.amount}</span>
+                  <span class="reel-card__pill">{item.status}</span>
+                </div>
+                <div class="reel-card__img">
+                  <img
+                    src={item.image}
+                    alt=""
+                    width="360"
+                    height="240"
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+                <div class="reel-card__foot">
+                  <strong>{item.client}</strong>
+                  <span>{item.date}</span>
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <div class="receipt-grid">
+        {allReceipts.map((item) => (
+          <article class="receipt-tile" data-scroll-focus>
+            <div class="receipt-tile__head">
+              <div>
+                <p class="receipt-tile__amount">
+                  <span class="accent-green">{item.amount}</span>{' '}
+                  <span class="receipt-currency">{item.currency}</span>
+                </p>
+                <p class="receipt-tile__client">{item.client}</p>
+              </div>
+              <span class="receipt-pill">{item.status}</span>
+            </div>
+            <div class="receipt-img-wrap">
+              <img
+                src={item.image}
+                alt={item.alt}
+                width="720"
+                height="484"
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <p class="receipt-tile__meta">{item.method} · {item.date}</p>
+          </article>
+        ))}
+      </div>
+    )}
+
+    {showAllLink && (
+      <p class="receipts-link-wrap">
+        <a class="receipts-link" href="/receipts">Open all redacted receipts →</a>
+      </p>
+    )}
+  </div>
+</section>

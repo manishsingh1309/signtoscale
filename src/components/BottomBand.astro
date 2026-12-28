@@ -1,0 +1,57 @@
+---
+import { CLOSING_CTA, FAQ, FOUNDER } from '../content/site';
+---
+
+<section class="section section--tight" aria-labelledby="closing-heading">
+  <div class="col col--deck">
+    <div class="founder-cta-strip">
+      <div class="founder-cta-strip__left">
+        <div class="cofounders-bar__avatars">
+          {FOUNDER.people.map((person) => (
+            <img
+              class="cofounders-bar__img"
+              src={person.avatar}
+              alt={person.alt}
+              width="36"
+              height="36"
+              loading="eager"
+              decoding="async"
+            />
+          ))}
+        </div>
+        <div>
+          <p class="founder-cta-strip__quote">“{FOUNDER.quote}”</p>
+          <p class="founder-cta-strip__names">
+            <strong>Manish Singh Chouhan</strong> &amp; <strong>Yash</strong> · Co-founders
+          </p>
+        </div>
+      </div>
+
+      <div class="founder-cta-strip__right">
+        <h2 id="closing-heading" class="founder-cta-strip__heading">{CLOSING_CTA.heading}</h2>
+        <a class="btn btn--primary btn--sm btn--glow" href="#book-call">
+          <span>{CLOSING_CTA.buttonLabel}</span>
+          <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M3.25 8h9.5M8.75 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      </div>
+    </div>
+
+    <div class="faq-compact">
+      <div class="faq-grid">
+        {FAQ.items.map((item) => (
+          <details class="faq-card">
+            <summary class="faq-card__summary">
+              <span>{item.question}</span>
+              <svg class="faq__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+            </summary>
+            <p class="faq-card__answer">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

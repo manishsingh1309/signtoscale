@@ -459,6 +459,8 @@ function initHeroVideo(): void {
   const controlsBar = document.querySelector<HTMLElement>('[data-video-controls]');
   const soundBtn = document.querySelector<HTMLButtonElement>('[data-video-sound]');
   const playBtn = document.querySelector<HTMLButtonElement>('[data-video-play]');
+  const progressBar = document.querySelector<HTMLElement>('[data-video-progress-bar]');
+  const progressFill = document.querySelector<HTMLElement>('[data-video-progress-fill]');
   if (!video || !controlsBar || !soundBtn || !playBtn) return;
 
   const iconMuted = soundBtn.querySelector<HTMLElement>('[data-icon-muted]');
@@ -469,24 +471,67 @@ function initHeroVideo(): void {
   const iconPlay = playBtn.querySelector<HTMLElement>('[data-icon-play]');
   const playLabel = playBtn.querySelector<HTMLElement>('[data-play-label]');
 
+  // Never show the native browser controls / duration timestamps.
+  video.controls = false;
   controlsBar.hidden = false;
+
+  let rafId = 0;
+
+  const updateProgress = (): void => {
+    if (!progressFill || !progressBar) return;
+    const duration = video.duration;
+    const ratio =
+      Number.isFinite(duration) && duration > 0
+        ? Math.min(1, Math.max(0, video.currentTime / duration))
+        : 0;
+    progressFill.style.transform = `scaleX(${ratio})`;
+    progressBar.setAttribute('aria-valuenow', String(Math.round(ratio * 100)));
+  };
+
+  const stopRaf = (): void => {
+    if (rafId) {
+      window.cancelAnimationFrame(rafId);
+      rafId = 0;
+    }
+  };
+
+  const tick = (): void => {
+    updateProgress();
+    if (!video.paused && !video.ended) {
+      rafId = window.requestAnimationFrame(tick);
+    } else {
+      rafId = 0;
+    }
+  };
+
+  const startRaf = (): void => {
+    if (!rafId && !video.paused && !video.ended) {
+      rafId = window.requestAnimationFrame(tick);
+    }
+  };
 
   const syncPlayUI = (): void => {
     const isPlaying = !video.paused && !video.ended;
     playBtn.setAttribute('aria-pressed', isPlaying ? 'true' : 'false');
-    playBtn.setAttribute('aria-label', isPlaying ? 'Pause video' : 'Play video');
+    playBtn.setAttribute('aria-label', isPlaying ? 'Pause' : 'Play');
     if (iconPause) iconPause.hidden = !isPlaying;
     if (iconPlay) iconPlay.hidden = isPlaying;
-    if (playLabel) playLabel.textContent = isPlaying ? 'Pause video' : 'Play video';
+    if (playLabel) playLabel.textContent = isPlaying ? 'Pause' : 'Play';
+    if (isPlaying) startRaf();
+    else {
+      stopRaf();
+      updateProgress();
+    }
   };
 
   const syncSoundUI = (): void => {
     const isMuted = video.muted;
     soundBtn.setAttribute('aria-pressed', isMuted ? 'false' : 'true');
-    soundBtn.setAttribute('aria-label', isMuted ? 'Turn sound on' : 'Mute video');
+    soundBtn.setAttribute('aria-label', isMuted ? 'Turn sound on' : 'Mute');
+    soundBtn.classList.toggle('is-unmuted', !isMuted);
     if (iconMuted) iconMuted.hidden = !isMuted;
     if (iconUnmuted) iconUnmuted.hidden = isMuted;
-    if (soundLabel) soundLabel.textContent = isMuted ? 'Turn sound on' : 'Sound on';
+    if (soundLabel) soundLabel.textContent = isMuted ? 'Turn sound on' : 'Mute';
   };
 
   // Honor reduced motion preference: do not force autoplay if user opted out.
@@ -500,20 +545,15 @@ function initHeroVideo(): void {
     const playPromise = video.play();
     if (playPromise && typeof playPromise.catch === 'function') {
       playPromise.catch(() => {
-        // Browser blocked autoplay — user can tap Play.
         syncPlayUI();
       });
     }
   }
 
   soundBtn.addEventListener('click', () => {
-    if (video.muted) {
-      video.muted = false;
-      video.controls = true;
-      controlsBar.hidden = true;
+    video.muted = !video.muted;
+    if (!video.muted && video.paused) {
       void video.play().catch(() => {});
-    } else {
-      video.muted = true;
     }
     syncSoundUI();
     syncPlayUI();
@@ -528,12 +568,37 @@ function initHeroVideo(): void {
     syncPlayUI();
   });
 
+  // Clicking the video surface toggles play/pause smoothly.
+  video.addEventListener('click', () => {
+    if (video.paused || video.ended) {
+      void video.play().catch(() => {});
+    } else {
+      video.pause();
+    }
+  });
+
+  // Clicking the top green bar scrubs smoothly with zero visible timestamps.
+  if (progressBar) {
+    progressBar.addEventListener('click', (event) => {
+      const duration = video.duration;
+      if (!Number.isFinite(duration) || duration <= 0) return;
+      const rect = progressBar.getBoundingClientRect();
+      const ratio = Math.min(1, Math.max(0, (event.clientX - rect.left) / rect.width));
+      video.currentTime = ratio * duration;
+      updateProgress();
+    });
+  }
+
   video.addEventListener('play', syncPlayUI);
   video.addEventListener('pause', syncPlayUI);
+  video.addEventListener('timeupdate', updateProgress);
+  video.addEventListener('loadedmetadata', updateProgress);
   video.addEventListener('volumechange', syncSoundUI);
+  window.addEventListener('beforeunload', stopRaf);
 
   syncSoundUI();
   syncPlayUI();
+  updateProgress();
 }
 
 function initParallaxAndMotion(): void {
@@ -648,8 +713,79 @@ function initParallaxAndMotion(): void {
   });
 }
 
+function initReceiptScrollFocus(): void {
+  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-focus]'));
+  if (!cards.length) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || typeof IntersectionObserver === 'undefined') {
+    cards[0]?.classList.add('is-focused');
+    return;
+  }
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        entry.target.classList.toggle('is-focused', entry.isIntersecting);
+      }
+    },
+    {
+      rootMargin: '-20% 0px -20% 0px',
+      threshold: 0.25,
+    },
+  );
+  for (const card of cards) {
+    observer.observe(card);
+  }
+}
+
+function initGlowStepCycle(): void {
+  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-glow-steps]'));
+  if (!groups.length) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  for (const group of groups) {
+    const steps = Array.from(group.querySelectorAll<HTMLElement>('[data-glow-step]'));
+    if (steps.length < 2) continue;
+
+    let active = 0;
+    let paused = false;
+
+    const setLit = (index: number): void => {
+      active = index;
+      steps.forEach((el, i) => {
+        el.classList.toggle('is-lit', i === index);
+      });
+    };
+
+    steps.forEach((step, idx) => {
+      step.addEventListener('mouseenter', () => {
+        paused = true;
+        setLit(idx);
+      });
+      step.addEventListener('mouseleave', () => {
+        paused = false;
+      });
+      step.addEventListener('click', () => {
+        paused = true;
+        setLit(idx);
+      });
+    });
+
+    if (!prefersReduced) {
+      const timer = window.setInterval(() => {
+        if (paused) return;
+        const panel = group.closest<HTMLElement>('[data-example-panel]');
+        if (panel?.hidden) return;
+        setLit((active + 1) % steps.length);
+      }, 2400);
+      window.addEventListener('beforeunload', () => window.clearInterval(timer));
+    }
+  }
+}
+
 function init(): void {
   initHeroVideo();
+  initGlowStepCycle();
+  initReceiptScrollFocus();
   initParallaxAndMotion();
   initCtaFocusHandoff();
   initInteractiveExample();

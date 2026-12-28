@@ -1,18 +1,16 @@
 ---
 import { EXAMPLE } from '../content/site';
-import { getPublicConfig, hasCompleteWalkthrough } from '../lib/config';
-
-const config = getPublicConfig();
-const showWalkthrough = hasCompleteWalkthrough(config);
 ---
 
 <section id="example" class="section section--tight" aria-labelledby="example-heading">
-  <div class="col col--wide">
-    <div class="example" data-example data-reveal>
-      <div class="example__top">
-        <div class="example__heading-wrap">
-          <h2 id="example-heading" class="example__heading">{EXAMPLE.heading}</h2>
-          <p class="example__caption">{EXAMPLE.label}</p>
+  <div class="col col--centered">
+    <div class="glow-flow" data-example>
+      <div class="glow-flow__ambient" aria-hidden="true"></div>
+
+      <div class="glow-flow__top">
+        <div>
+          <h2 id="example-heading" class="glow-flow__heading">{EXAMPLE.heading}</h2>
+          <p class="glow-flow__caption">Hover or tap a path to trace the journey.</p>
         </div>
 
         <div
@@ -37,16 +35,6 @@ const showWalkthrough = hasCompleteWalkthrough(config);
         </div>
       </div>
 
-      <div class="example__message">
-        <svg class="example__message-icon" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-          <path d="M3 4.5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v6a2 2 0 0 1-2 2H7.5L4 15.5V12.5H5a2 2 0 0 1-2-2v-6Z" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" />
-        </svg>
-        <div>
-          <p class="example__message-text">{EXAMPLE.messageBubble}</p>
-          <span class="example__message-meta">{EXAMPLE.messageSenderLabel}</span>
-        </div>
-      </div>
-
       <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-example-live></div>
 
       {EXAMPLE.paths.map((path) => (
@@ -58,44 +46,19 @@ const showWalkthrough = hasCompleteWalkthrough(config);
         >
           <h3 class="example__panel-heading">{path.staticHeading}</h3>
 
-          <ol class="flow-steps">
-            {path.steps.map((step) => (
-              <li class="flow-step">
-                <div class="flow-step__rail" aria-hidden="true">
-                  <span class="flow-step__node">{step.number}</span>
-                  <span class="flow-step__line"></span>
-                </div>
-                <p class="flow-step__title">{step.title}</p>
-                <p class="flow-step__detail">{step.detail}</p>
+          <ol class="glow-steps" data-glow-steps>
+            {path.steps.map((step, i) => (
+              <li class={`glow-step${i === 0 ? ' is-lit' : ''}`} data-glow-step>
+                <span class="glow-step__dot" aria-hidden="true">{step.number}</span>
+                <p class="glow-step__title">{step.title}</p>
+                <p class="glow-step__detail">{step.detail}</p>
               </li>
             ))}
           </ol>
 
-          <p class="example__closing">{path.closing}</p>
+          <p class="glow-flow__closing">{path.closing}</p>
         </div>
       ))}
-
-      {showWalkthrough && (
-        <div class="example__walkthrough">
-          <button
-            type="button"
-            class="example__walkthrough-trigger"
-            data-walkthrough-trigger
-            aria-expanded="false"
-            aria-controls="walkthrough-player"
-            data-video-url={config.walkthroughVideoUrl}
-            data-poster-url={config.walkthroughPosterUrl}
-            data-captions-url={config.walkthroughCaptionsUrl}
-          >
-            {EXAMPLE.walkthroughLinkLabel}
-          </button>
-          <div id="walkthrough-player" data-walkthrough-container hidden>
-            <p class="text-secondary">
-              <a href={config.walkthroughTranscriptUrl}>{EXAMPLE.walkthroughTranscriptLabel}</a>
-            </p>
-          </div>
-        </div>
-      )}
     </div>
   </div>
 </section>

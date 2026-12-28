@@ -155,7 +155,9 @@ test('hero video autoplays muted with playsinline and sound toggle reveals nativ
   await expect(video).toHaveAttribute('muted', '');
 
   const soundBtn = page.locator('[data-video-sound]');
+  const progressBar = page.locator('[data-video-progress-bar]');
   await expect(soundBtn).toBeVisible();
+  await expect(progressBar).toBeVisible();
   await soundBtn.click();
 
   const state = await video.evaluate((el: HTMLVideoElement) => ({
@@ -163,7 +165,8 @@ test('hero video autoplays muted with playsinline and sound toggle reveals nativ
     controls: el.controls,
   }));
   expect(state.muted).toBe(false);
-  expect(state.controls).toBe(true);
+  // Keep native duration scrubber permanently off so the top green bar leads.
+  expect(state.controls).toBe(false);
 
   // Verify co-founder and client portraits load cleanly
   const proofImgs = page.locator('img[src*="founder-"], img[src*="client-ron-"]');

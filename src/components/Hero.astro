@@ -9,7 +9,7 @@ import { HERO } from '../content/site';
     </h1>
 
     <p class="hero__support">
-      {HERO.supportPrefix}<strong>{HERO.supportBold}</strong>{HERO.supportSuffix}
+      {HERO.supportPrefix}<mark class="hl">{HERO.supportBold}</mark>{HERO.supportSuffix}
     </p>
 
     <div class="step-cue" aria-label="How to get started">
@@ -26,6 +26,19 @@ import { HERO } from '../content/site';
 
     <div class="video-stage" data-parallax-video>
       <div class="video-frame" data-hero-video-wrap>
+        <!-- Top-edge green live progress bar (OneSense-style, zero timestamps) -->
+        <div
+          class="video-progress"
+          role="progressbar"
+          aria-label="Video progress"
+          aria-valuemin="0"
+          aria-valuemax="100"
+          aria-valuenow="0"
+          data-video-progress-bar
+        >
+          <span class="video-progress__fill" data-video-progress-fill></span>
+        </div>
+
         <video
           id="hero-video"
           class="video-frame__el"

@@ -93,8 +93,10 @@ export function getPublicConfig(): PublicConfig {
 
   return {
     siteUrl: siteUrl.replace(/\/+$/, ''),
-    contactEmail: safeEmail(readEnv('PUBLIC_CONTACT_EMAIL')),
-    calendarUrl: safeHttpsUrl(readEnv('PUBLIC_CALENDAR_URL')),
+    contactEmail: safeEmail(readEnv('PUBLIC_CONTACT_EMAIL')) || 'signtoscale@gmail.com',
+    calendarUrl:
+      safeHttpsUrl(readEnv('PUBLIC_CALENDAR_URL')) ||
+      'https://calendly.com/signtoscale/1-1-consultation',
     analyticsEndpoint: safeMediaPath(readEnv('PUBLIC_ANALYTICS_ENDPOINT')),
     // Only populated at build time when written naming permission is granted.
     caseClientName: readEnv('CASE_CLIENT_NAME'),

@@ -61,15 +61,15 @@ export const HERO = {
   supportBold: 'booked calls and paid clients',
   supportSuffix: ' — using the tools you already have.',
   step1: 'Watch the video',
-  step2: 'Request your review',
+  step2: 'Book your call',
   videoLabel: 'My journey — how SignToScale helps online coaches',
-  videoCaption: 'Watch the short video first, then request your review below.',
+  videoCaption: 'Watch the short video first, then book your free funnel audit below.',
   unmuteLabel: 'Turn sound on',
   muteLabel: 'Mute',
   playLabel: 'Play',
   pauseLabel: 'Pause',
-  ctaLabel: 'Request your review',
-  microcopy: 'Free review. We reply by email.',
+  ctaLabel: 'Book your call',
+  microcopy: 'Free funnel audit. We reply by email.',
 } as const;
 
 export interface MarqueeItem {
@@ -127,22 +127,22 @@ export const MARQUEE_ITEMS: readonly MarqueeItem[] = [
 
 export const WALKAWAY = {
   eyebrow: 'On the call',
-  heading: 'What you walk away with',
+  heading: 'What You Walk Away With',
   items: [
     {
       index: '01 · Bottleneck',
-      title: 'Where leads drop off',
-      body: 'The exact step between Instagram and payment where people stop.',
+      title: 'Bottleneck Analysis',
+      body: 'We pinpoint the exact step between Instagram and payment where leads drop off.',
     },
     {
-      index: '02 · Fix',
-      title: 'Your sign-up tweak',
-      body: 'The simplest page, booking or checkout change to ship first.',
+      index: '02 · Audit',
+      title: 'Funnel & Offer Audit',
+      body: 'Clear feedback on your offer page, booking calendar or checkout flow.',
     },
     {
       index: '03 · Plan',
-      title: 'Clear next steps',
-      body: 'Actionable fixes using the tools you already pay for.',
+      title: 'Your Action Plan',
+      body: 'Practical next steps you can ship first — using the tools you already have.',
     },
   ],
 } as const;
@@ -230,7 +230,89 @@ export const WORK = {
   ],
   resultLabel: 'Outcome:',
   resultText: '4x revenue (reported from our funnel build) — clear paths to try, book and buy.',
-  receiptsEyebrow: 'Screenshots',
+  receiptsEyebrow: 'Payment Receipts & Results',
+} as const;
+
+export interface VerifiedReceipt {
+  id: string;
+  amount: string;
+  currency: string;
+  client: string;
+  method: string;
+  date: string;
+  status: string;
+  image: string;
+  alt: string;
+  wide?: boolean;
+}
+
+/**
+ * Permanently redacted USD payment screenshots (transaction IDs, emails,
+ * addresses, invoice refs, and bank details stripped before export).
+ */
+export const RECEIPTS = {
+  eyebrow: 'Payment receipts',
+  headingStart: 'Verified ',
+  headingAccent: 'client payouts',
+  sub: 'Real USD payments received from coaching clients — transaction IDs and private details redacted.',
+  featured: {
+    id: 'ron-activity',
+    amount: '$610.00',
+    currency: 'USD',
+    client: 'Big Ron Jones LLC',
+    method: 'PayPal Activity',
+    date: 'Jun – Aug 2026',
+    status: 'Completed',
+    image: '/media/receipt-ron-usd-rows.webp',
+    alt: 'Redacted PayPal USD completed payments from Big Ron Jones LLC ($610, $310, $310, $25, $24)',
+    wide: true,
+  } as VerifiedReceipt,
+  items: [
+    {
+      id: 'ron-skydo',
+      amount: '$600.00',
+      currency: 'USD',
+      client: 'Ronald S Jones',
+      method: 'Skydo Paid Total',
+      date: '2026',
+      status: 'Paid in full',
+      image: '/media/receipt-skydo-600.webp',
+      alt: 'Redacted Skydo dashboard showing USD 600.00 total paid by Ronald S Jones',
+    },
+    {
+      id: 'ron-paypal-300',
+      amount: '$300.00',
+      currency: 'USD',
+      client: 'Big Ron Jones LLC',
+      method: 'PayPal Receipt',
+      date: 'Oct 2026',
+      status: 'ID redacted',
+      image: '/media/receipt-ron-300.webp',
+      alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
+    },
+    {
+      id: 'diego-20',
+      amount: '$20.00',
+      currency: 'USD',
+      client: 'Diego Espinoza',
+      method: 'PayPal Receipt',
+      date: 'Nov 2026',
+      status: 'ID redacted',
+      image: '/media/receipt-diego-20.webp',
+      alt: 'Redacted PayPal receipt for $20.00 USD from Diego Espinoza',
+    },
+    {
+      id: 'dave-15',
+      amount: '$15.00',
+      currency: 'USD',
+      client: 'Dave Lamer',
+      method: 'PayPal Receipt',
+      date: 'Oct 2026',
+      status: 'ID redacted',
+      image: '/media/receipt-dave-15.webp',
+      alt: 'Redacted PayPal receipt for $15.00 USD from Dave Lamer',
+    },
+  ] as readonly VerifiedReceipt[],
 } as const;
 
 export const FOUNDER = {
@@ -266,10 +348,10 @@ export type StuckReasonValue = (typeof STUCK_OPTIONS)[number]['value'] | '';
 
 export const REVIEW_FORM = {
   eyebrow: 'Step 2',
-  headingStart: 'Book your free ',
-  headingAccent: 'coaching review',
-  heading: 'Book your free coaching review',
-  support: 'Drop your details — I’ll reply with the first fix.',
+  headingStart: 'Book Your ',
+  headingAccent: 'Free Funnel Audit',
+  heading: 'Book Your Free Funnel Audit',
+  support: 'Enter your details below — we’ll follow up with your audit and booking link.',
   fields: {
     firstName: { label: 'First name', requiredMark: 'required' },
     email: { label: 'Email', requiredMark: 'required' },
@@ -285,7 +367,7 @@ export const REVIEW_FORM = {
     },
   },
   honeypotLabel: 'Leave this field blank',
-  submitLabel: 'Request your review',
+  submitLabel: 'Book your free funnel audit',
   savingLabel: 'Saving…',
   privacyNote: 'Used only to reply to your request.',
   privacyLinkLabel: 'Privacy',
@@ -300,22 +382,22 @@ export const REVIEW_FORM = {
   success: {
     heading: "Thanks, we've received your request.",
     body: "We'll follow up by email.",
-    savedWithCalendar: 'Your request is saved. Pick a call time below if you like.',
-    calendarLinkLabel: 'Choose a time',
+    savedWithCalendar: 'Your request is saved. Choose a time on Calendly below.',
+    calendarLinkLabel: 'Book your call on Calendly',
     calendarNote: 'Opens in a new tab.',
     backHomeLabel: 'Back to the homepage',
   },
   directVisit: {
     heading: 'No recent request found',
     body: "If you haven't sent a review request yet, head back to the homepage form.",
-    ctaLabel: 'Go to the review form',
+    ctaLabel: 'Go to the audit form',
   },
 } as const;
 
 export const CLOSING_CTA = {
   heading: 'Ready to scale with our system?',
-  sub: 'Send your profile — let’s see if we’re a fit.',
-  buttonLabel: 'Request your review',
+  sub: 'Book a quick call to see if we’re a fit.',
+  buttonLabel: 'Book your call',
 } as const;
 
 export const FAQ = {

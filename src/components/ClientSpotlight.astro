@@ -1,0 +1,76 @@
+---
+import { WALKAWAY, WORK } from '../content/site';
+---
+
+<section id="work" class="section section--tight" aria-labelledby="work-heading">
+  <div class="col col--centered">
+    <!-- Quiet 3-step call preview — fades subtly, lights on hover -->
+    <div class="sec-head sec-head--tight">
+      <p class="eyebrow">On the call</p>
+      <h2>{WALKAWAY.heading}</h2>
+    </div>
+
+    <div class="walk-row" data-reveal>
+      {WALKAWAY.items.map((item) => (
+        <div class="walk-item">
+          <span class="walk-item__num">{item.index}</span>
+          <h3 class="walk-item__title">{item.title}</h3>
+          <p class="walk-item__body">{item.body}</p>
+        </div>
+      ))}
+    </div>
+
+    <!-- Centered Big Ron Jones spotlight card -->
+    <article class="spotlight-card" data-reveal aria-labelledby="work-heading">
+      <div class="spotlight-card__top">
+        <div class="case-client">
+          <img
+            class="case-client__avatar"
+            src={WORK.clientAvatar}
+            alt={WORK.clientName}
+            width="40"
+            height="40"
+            loading="eager"
+            decoding="async"
+          />
+          <div class="case-client__meta">
+            <div class="case-client__name-row">
+              <strong class="case-client__name">{WORK.clientName}</strong>
+              <a
+                class="case-client__handle"
+                href={WORK.clientProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {WORK.clientHandle}
+              </a>
+            </div>
+            <span class="case-client__role">{WORK.clientRole}</span>
+          </div>
+        </div>
+        <span class="spotlight-stat">4x revenue</span>
+      </div>
+
+      <h2 id="work-heading" class="spotlight-card__title">
+        High- &amp; low-ticket funnel built end to end
+      </h2>
+      <p class="spotlight-card__body">{WORK.paragraph1}</p>
+
+      <details class="case-disclosure" data-case-disclosure>
+        <summary>
+          <span>{WORK.disclosureLabel}</span>
+          <svg class="case-disclosure__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M8 3v10M3 8h10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+          </svg>
+        </summary>
+        <ul class="case-disclosure__list">
+          {WORK.details.map((item) => (
+            <li>
+              <strong>{item.label}:</strong> {item.text}
+            </li>
+          ))}
+        </ul>
+      </details>
+    </article>
+  </div>
+</section>

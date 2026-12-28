@@ -5,17 +5,16 @@ import { getPublicConfig } from '../lib/config';
 const config = getPublicConfig();
 ---
 
-<section id="review" class="section" aria-labelledby="review-heading">
-  <div class="col col--narrow">
-    <div class="sec-head">
-      <p class="eyebrow">{REVIEW_FORM.eyebrow}</p>
-      <h2 id="review-heading" tabindex="-1">
-        {REVIEW_FORM.headingStart}<span class="accent-green">{REVIEW_FORM.headingAccent}</span>
-      </h2>
-      <p class="sec-head__sub">{REVIEW_FORM.support}</p>
-    </div>
+<section id="review" class="section section--tight" aria-labelledby="review-heading">
+  <div class="col col--form-centered">
+    <div class="quick-form-card">
+      <div class="quick-form-card__head">
+        <h2 id="review-heading" class="quick-form-card__title" tabindex="-1">
+          Prefer email? <mark class="hl">Send your link</mark>
+        </h2>
+        <p class="quick-form-card__sub">No call needed first — we’ll reply with your first fix.</p>
+      </div>
 
-    <div class="review-card">
       <form
         class="review-form"
         action="/api/review"
@@ -25,13 +24,7 @@ const config = getPublicConfig();
       >
         <div class="hp-field" aria-hidden="true">
           <label for="website">{REVIEW_FORM.honeypotLabel}</label>
-          <input
-            id="website"
-            name="website"
-            type="text"
-            tabindex="-1"
-            autocomplete="off"
-          />
+          <input id="website" name="website" type="text" tabindex="-1" autocomplete="off" />
         </div>
 
         <input type="hidden" id="campaign_source" name="campaign_source" value="" />
@@ -56,9 +49,7 @@ const config = getPublicConfig();
 
         <div class="field-row">
           <div class="field">
-            <label class="field__label" for="first_name">
-              {REVIEW_FORM.fields.firstName.label}
-            </label>
+            <label class="field__label" for="first_name">{REVIEW_FORM.fields.firstName.label}</label>
             <input
               class="field__control"
               id="first_name"
@@ -80,9 +71,7 @@ const config = getPublicConfig();
           </div>
 
           <div class="field">
-            <label class="field__label" for="email">
-              {REVIEW_FORM.fields.email.label}
-            </label>
+            <label class="field__label" for="email">{REVIEW_FORM.fields.email.label}</label>
             <input
               class="field__control"
               id="email"
@@ -107,52 +96,52 @@ const config = getPublicConfig();
           </div>
         </div>
 
-        <div class="field">
-          <label class="field__label" for="profile_or_url">
-            {REVIEW_FORM.fields.profileOrUrl.label}
-          </label>
-          <span class="field__helper" id="profile_or_url_help">
-            {REVIEW_FORM.fields.profileOrUrl.helper}
-          </span>
-          <input
-            class="field__control"
-            id="profile_or_url"
-            name="profile_or_url"
-            type="text"
-            required
-            maxlength="200"
-            autocorrect="off"
-            autocapitalize="none"
-            spellcheck="false"
-            enterkeyhint="next"
-            aria-describedby="profile_or_url_help profile_or_url_err"
-          />
-          <p class="field__error" id="profile_or_url_err" role="alert" hidden>
-            <svg class="inline-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4" />
-              <path d="M8 4.75v3.75M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-            </svg>
-            <span data-err-text></span>
-          </p>
+        <div class="field-row">
+          <div class="field">
+            <label class="field__label" for="profile_or_url">
+              {REVIEW_FORM.fields.profileOrUrl.label}
+            </label>
+            <input
+              class="field__control"
+              id="profile_or_url"
+              name="profile_or_url"
+              type="text"
+              required
+              maxlength="200"
+              placeholder={REVIEW_FORM.fields.profileOrUrl.helper}
+              autocorrect="off"
+              autocapitalize="none"
+              spellcheck="false"
+              enterkeyhint="next"
+              aria-describedby="profile_or_url_err"
+            />
+            <p class="field__error" id="profile_or_url_err" role="alert" hidden>
+              <svg class="inline-icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.4" />
+                <path d="M8 4.75v3.75M8 11h.01" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
+              </svg>
+              <span data-err-text></span>
+            </p>
+          </div>
+
+          <div class="field">
+            <label class="field__label" for="stuck_reason">
+              <span>{REVIEW_FORM.fields.stuckReason.label}</span>
+              <span class="field__meta">(optional)</span>
+            </label>
+            <select class="field__control" id="stuck_reason" name="stuck_reason">
+              <option value="">{REVIEW_FORM.fields.stuckReason.placeholder}</option>
+              {STUCK_OPTIONS.map((option) => (
+                <option value={option.value}>{option.label}</option>
+              ))}
+            </select>
+          </div>
         </div>
 
-        <div class="field">
-          <label class="field__label" for="stuck_reason">
-            <span>{REVIEW_FORM.fields.stuckReason.label}</span>
-            <span class="field__meta">({REVIEW_FORM.fields.stuckReason.optionalMark})</span>
-          </label>
-          <select class="field__control" id="stuck_reason" name="stuck_reason">
-            <option value="">{REVIEW_FORM.fields.stuckReason.placeholder}</option>
-            {STUCK_OPTIONS.map((option) => (
-              <option value={option.value}>{option.label}</option>
-            ))}
-          </select>
-        </div>
-
-        <button class="btn btn--primary btn--block" type="submit" data-submit-btn>
+        <button class="btn btn--primary btn--block btn--glow" type="submit" data-submit-btn>
           <span data-submit-label>{REVIEW_FORM.submitLabel}</span>
           <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M3.25 8h9.5M8.75 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M3.25 8h9.5M8.75 4l4 4-4 4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
         </button>
 
@@ -171,14 +160,13 @@ const config = getPublicConfig();
           <p>{REVIEW_FORM.success.savedWithCalendar}</p>
           <a
             id="review-calendar-link"
-            class="btn btn--primary"
+            class="btn btn--primary btn--glow btn--sm"
             href={config.calendarUrl || '#'}
             target="_blank"
             rel="noopener noreferrer"
           >
             {REVIEW_FORM.success.calendarLinkLabel}
           </a>
-          <p class="review-success__calendar-note">{REVIEW_FORM.success.calendarNote}</p>
         </div>
       </div>
     </div>

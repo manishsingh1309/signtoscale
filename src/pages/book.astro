@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { REVIEW_FORM } from '../content/site';
+import { getPublicConfig } from '../lib/config';
+
+const config = getPublicConfig();
+const calendlyEmbedUrl = `${config.calendarUrl}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111513&text_color=f5f8f5&primary_color=96ff1a`;
+---
+
+<BaseLayout
+  title="Book Your Free Funnel Audit | SignToScale"
+  description="Pick a time on our Calendly for your free 1-on-1 coaching funnel audit."
+  canonicalPath="/book"
+>
+  <section class="section" aria-labelledby="book-heading">
+    <div class="col col--deck">
+      <div class="sec-head">
+        <p class="eyebrow">{REVIEW_FORM.eyebrow}</p>
+        <h1 id="book-heading" class="book-page__title">
+          {REVIEW_FORM.headingStart}<span class="accent-green">{REVIEW_FORM.headingAccent}</span>
+        </h1>
+        <p class="sec-head__sub">Pick a time that suits you — no obligation, direct 1:1 walkthrough.</p>
+      </div>
+
+      <div class="calendly-frame">
+        <iframe
+          src={calendlyEmbedUrl}
+          title="Book a Free Funnel Audit on Calendly"
+          loading="lazy"
+          allowtransparency="true"
+        ></iframe>
+      </div>
+
+      <p class="calendly-fallback">
+        Trouble loading the calendar?{' '}
+        <a href={config.calendarUrl} target="_blank" rel="noopener noreferrer">
+          Open Calendly directly ↗
+        </a>
+        {' · '}
+        <a href="/#review">Or send your link instead</a>
+      </p>
+    </div>
+  </section>
+</BaseLayout>
