@@ -15,6 +15,7 @@ export interface PublicConfig {
   contactEmail: string;
   calendarUrl: string;
   formEndpoint: string;
+  web3FormsKey: string;
   analyticsEndpoint: string;
   caseClientName: string;
   founderPortraitUrl: string;
@@ -93,7 +94,9 @@ export function getPublicConfig(): PublicConfig {
   const siteUrl = safeHttpsUrl(rawSiteUrl) || 'https://signtoscale.in';
 
   const contactEmail = safeEmail(readEnv('PUBLIC_CONTACT_EMAIL')) || 'signtoscale@gmail.com';
-  const defaultFormEndpoint = `https://formsubmit.co/ajax/${contactEmail}`;
+  const defaultFormEndpoint = 'https://api.web3forms.com/submit';
+  const web3FormsKey =
+    readEnv('PUBLIC_WEB3FORMS_KEY') || 'c09ab9e7-d053-43d9-9d83-634683688952';
 
   return {
     siteUrl: siteUrl.replace(/\/+$/, ''),
@@ -102,6 +105,7 @@ export function getPublicConfig(): PublicConfig {
       safeHttpsUrl(readEnv('PUBLIC_CALENDAR_URL')) ||
       'https://calendly.com/signtoscale/1-1-consultation',
     formEndpoint: safeHttpsUrl(readEnv('PUBLIC_FORM_ENDPOINT')) || defaultFormEndpoint,
+    web3FormsKey,
     analyticsEndpoint: safeMediaPath(readEnv('PUBLIC_ANALYTICS_ENDPOINT')),
     // Only populated at build time when written naming permission is granted.
     caseClientName: readEnv('CASE_CLIENT_NAME'),

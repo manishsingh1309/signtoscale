@@ -400,7 +400,7 @@ function initReviewForm(): void {
 
     try {
       if (useExternalEndpoint) {
-        const isFormSubmit = externalEndpoint.includes('formsubmit.co');
+        const isWeb3Forms = externalEndpoint.includes('api.web3forms.com');
         const firstName = firstNameInput.value.trim();
         const email = emailInput.value.trim();
         const profile = profileInput.value.trim();
@@ -408,20 +408,20 @@ function initReviewForm(): void {
         const stuckLabel = stuckSelect?.value
           ? selectedOption?.textContent?.trim() || stuckSelect.value
           : 'Not specified';
+        const web3FormsKey = (form.dataset.web3formsKey ?? '').trim();
 
-        const body = isFormSubmit
+        const body = isWeb3Forms
           ? {
-              'First Name': firstName,
-              Email: email,
-              'Instagram or Website': profile,
-              'Biggest Bottleneck': stuckLabel,
-              'Campaign Source': campaignInput?.value || 'direct',
-              'Page URL': window.location.href,
-              _subject: `New SignToScale Funnel Audit Request from ${firstName}`,
-              _replyto: email,
-              _template: 'table',
-              _captcha: 'false',
-              _honey: '',
+              access_key: web3FormsKey,
+              subject: `New SignToScale Funnel Audit Request from ${firstName}`,
+              from_name: 'SignToScale Website',
+              replyto: email,
+              name: firstName,
+              email,
+              instagram_or_website: profile,
+              biggest_bottleneck: stuckLabel,
+              campaign_source: campaignInput?.value || 'direct',
+              page_url: window.location.href,
             }
           : {
               first_name: firstName,
@@ -447,19 +447,13 @@ function initReviewForm(): void {
           | { ok?: boolean; success?: boolean | string; message?: string }
           | null;
 
-        const isSucceeded = isFormSubmit
-          ? response.ok && (payload?.success === true || payload?.success === 'true')
+        const isSucceeded = isWeb3Forms
+          ? response.ok && payload?.success === true
           : response.ok && payload?.ok !== false && payload?.success !== false;
 
         if (isSucceeded) {
           trackEvent('review_saved', { duplicate: false });
           showSuccess(defaultCalendarUrl);
-          return;
-        }
-
-        const msg = typeof payload?.message === 'string' ? payload.message : '';
-        if (msg.toLowerCase().includes('activation')) {
-          showAlert('Form activation is pending (check your inbox for the link).');
           return;
         }
 
