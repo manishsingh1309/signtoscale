@@ -3,4 +3,4 @@ Allow: /
 Disallow: /api/
 Disallow: /review/submitted
 
-Sitemap: https://signtoscale.com/sitemap-index.xml
+Sitemap: https://signtoscale.in/sitemap-index.xml

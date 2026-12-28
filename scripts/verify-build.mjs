@@ -96,7 +96,7 @@ for (const pageRel of ['index.html', 'privacy/index.html', 'terms/index.html', '
 }
 
 const indexHtml = fs.readFileSync(path.join(distDir, 'index.html'), 'utf8');
-if (!indexHtml.includes('SignToScale | Client sign-up systems for online coaches')) {
+if (!indexHtml.includes('SignToScale | Client Sign-Up &amp; Funnel Systems for Online Coaches')) {
   console.error('Homepage title mismatch in dist/index.html');
   process.exit(1);
 }

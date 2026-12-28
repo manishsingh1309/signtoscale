@@ -1,0 +1,28 @@
+# SignToScale
+
+> SignToScale ("Sign to Scale") helps online coaches scale their coaching businesses by building client sign-up systems, offer pages, call booking funnels, programme checkouts, and automated follow-up.
+
+## Overview
+- **Brand name:** SignToScale (also written "Sign to Scale")
+- **Official website:** https://signtoscale.in/
+- **Co-founders:** Manish Singh Chouhan and Yash Gupta
+- **Primary contact:** signtoscale@gmail.com
+- **Free funnel audit booking:** https://calendly.com/signtoscale/1-1-consultation
+- **Who we help:** Online fitness coaches, strength coaches, nutrition coaches, business coaches, and consultants serving English-speaking clients (US, UK, and worldwide).
+
+## What We Build
+- Mobile-first coaching offer pages linked from Instagram bios
+- High-ticket 1:1 coaching call booking funnels with fit questions and automated reminders
+- Low-ticket paid trial and online coaching programme checkouts
+- Automated DM-to-call follow-up flows and real-time coach lead alerts
+- Funnel bottleneck audits and conversion system implementation using existing tools where practical
+
+## Featured Client Work
+- **Big Ron Jones** (`@bigronjones`, online strength coach): End-to-end high-ticket and low-ticket coaching funnel system covering paid trial checkout, appointment booking, programme payments, automated follow-up, and instant coach alerts.
+
+## Key Pages
+- Home & overview: https://signtoscale.in/
+- Book a Free Funnel Audit: https://signtoscale.in/book
+- Redacted client payment receipts: https://signtoscale.in/receipts
+- Privacy: https://signtoscale.in/privacy
+- Terms: https://signtoscale.in/terms

@@ -25,10 +25,10 @@ export const SITE_META = {
   brandPrefix: 'SignTo',
   brandAccent: 'Scale',
   brandFull: 'SignToScale',
-  founderName: 'Manish Singh Chouhan & Yash',
-  title: 'SignToScale | Client sign-up systems for online coaches',
+  founderName: 'Manish Singh Chouhan & Yash Gupta',
+  title: 'SignToScale | Client Sign-Up & Funnel Systems for Online Coaches',
   description:
-    'We help online coaches turn Instagram interest into booked calls and paid programmes. Watch the short video and request a free coaching review.',
+    'SignToScale (Sign to Scale), co-founded by Manish Singh Chouhan and Yash Gupta, builds offer pages, booking funnels, programme checkouts and follow-up systems that help online coaches scale.',
   privacyTitle: 'Privacy | SignToScale',
   privacyDescription:
     'How SignToScale collects, stores, uses and deletes coaching review requests.',
@@ -327,10 +327,10 @@ export const FOUNDER = {
       alt: 'Manish Singh Chouhan, co-founder of SignToScale',
     },
     {
-      name: 'Yash',
+      name: 'Yash Gupta',
       role: 'Co-founder',
       avatar: '/media/founder-yash.webp',
-      alt: 'Yash, co-founder of SignToScale',
+      alt: 'Yash Gupta, co-founder of SignToScale',
     },
   ],
 } as const;
@@ -423,7 +423,7 @@ export const FAQ = {
 } as const;
 
 export const FOOTER = {
-  founderLine: 'Co-founded by Manish Singh Chouhan & Yash',
+  founderLine: 'Co-founded by Manish Singh Chouhan & Yash Gupta',
   privacyLabel: 'Privacy',
   termsLabel: 'Terms',
   disclaimer:

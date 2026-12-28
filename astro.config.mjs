@@ -1,7 +1,7 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
-const siteUrl = process.env.PUBLIC_SITE_URL?.trim() || 'https://signtoscale.com';
+const siteUrl = process.env.PUBLIC_SITE_URL?.trim() || 'https://signtoscale.in';
 
 export default defineConfig({
   site: siteUrl,

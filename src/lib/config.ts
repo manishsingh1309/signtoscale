@@ -88,8 +88,8 @@ function parseProofReceipts(raw: string): ProofReceipt[] {
 }
 
 export function getPublicConfig(): PublicConfig {
-  const rawSiteUrl = readEnv('PUBLIC_SITE_URL') || 'https://signtoscale.com';
-  const siteUrl = safeHttpsUrl(rawSiteUrl) || 'https://signtoscale.com';
+  const rawSiteUrl = readEnv('PUBLIC_SITE_URL') || 'https://signtoscale.in';
+  const siteUrl = safeHttpsUrl(rawSiteUrl) || 'https://signtoscale.in';
 
   return {
     siteUrl: siteUrl.replace(/\/+$/, ''),

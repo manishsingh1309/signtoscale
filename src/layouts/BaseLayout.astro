@@ -5,7 +5,7 @@ import '../styles/tokens.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { NAV, SITE_META } from '../content/site';
+import { FAQ, NAV, SITE_META } from '../content/site';
 import { getPublicConfig } from '../lib/config';
 
 interface Props {
@@ -34,16 +34,64 @@ const structuredData =
   canonicalPath === '/'
     ? JSON.stringify({
         '@context': 'https://schema.org',
-        '@type': 'ProfessionalService',
-        name: SITE_META.brandFull,
-        url: `${config.siteUrl}/`,
-        description: SITE_META.description,
-        founder: [
-          { '@type': 'Person', name: 'Manish Singh Chouhan' },
-          { '@type': 'Person', name: 'Yash' },
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': `${config.siteUrl}/#website`,
+            url: `${config.siteUrl}/`,
+            name: 'SignToScale',
+            alternateName: ['Sign to Scale', 'signtoscale.in'],
+            description: SITE_META.description,
+            inLanguage: 'en',
+          },
+          {
+            '@type': ['Organization', 'ProfessionalService'],
+            '@id': `${config.siteUrl}/#organization`,
+            name: 'SignToScale',
+            alternateName: ['Sign to Scale', 'signtoscale.in'],
+            url: `${config.siteUrl}/`,
+            logo: new URL('/apple-touch-icon.png', `${config.siteUrl}/`).toString(),
+            image: ogImageUrl,
+            email: config.contactEmail || 'signtoscale@gmail.com',
+            description: SITE_META.description,
+            foundingDate: '2026',
+            founder: [
+              {
+                '@type': 'Person',
+                name: 'Manish Singh Chouhan',
+                jobTitle: 'Co-founder',
+              },
+              {
+                '@type': 'Person',
+                name: 'Yash Gupta',
+                jobTitle: 'Co-founder',
+              },
+            ],
+            areaServed: ['US', 'GB', 'IN', 'Worldwide'],
+            serviceType:
+              'Client sign-up systems, funnel audits, offer pages, booking flows, programme checkouts and follow-up automation for online coaches',
+            knowsAbout: [
+              'Online coaching funnels',
+              'Fitness coaching client acquisition systems',
+              'High-ticket and low-ticket coaching checkout',
+              'Appointment booking and reminder automation',
+              'Conversion funnel audits',
+            ],
+            sameAs: [config.calendarUrl].filter(Boolean),
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${config.siteUrl}/#faq`,
+            mainEntity: FAQ.items.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer,
+              },
+            })),
+          },
         ],
-        areaServed: ['US', 'GB'],
-        serviceType: 'Client sign-up system implementation for online coaches',
       })
     : null;
 ---
