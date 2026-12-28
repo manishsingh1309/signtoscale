@@ -8,7 +8,7 @@ interface Props {
 }
 
 const { showAllLink = true, asH1 = false, mode = 'reel' } = Astro.props;
-const allReceipts = [RECEIPTS.featured, ...RECEIPTS.items];
+const allReceipts = RECEIPTS.items;
 ---
 
 <section id="receipts" class="section section--tight" aria-labelledby="receipts-heading">
