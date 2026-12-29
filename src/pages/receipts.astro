@@ -1,7 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ReceiptsSection from '../components/ReceiptsSection.astro';
-import { CLOSING_CTA } from '../content/site';
+import FinalCta from '../components/FinalCta.astro';
 ---
 
 <BaseLayout
@@ -9,14 +9,9 @@ import { CLOSING_CTA } from '../content/site';
   description="Redacted USD client payment receipts received by SignToScale."
   canonicalPath="/receipts"
 >
-  <div class="receipts-page-top">
-    <a class="receipts-link" href="/">← Back to SignToScale</a>
+  <div class="container page-back-row">
+    <a class="text-link" href="/">← Back to SignToScale</a>
   </div>
-  <ReceiptsSection showAllLink={false} asH1={true} mode="grid" />
-  <section class="section section--tight">
-    <div class="col col--narrow receipts-page-cta">
-      <p class="closing__sub">{CLOSING_CTA.heading}</p>
-      <a class="btn btn--primary btn--sm" href="/book">{CLOSING_CTA.buttonLabel} →</a>
-    </div>
-  </section>
+  <ReceiptsSection asH1={true} />
+  <FinalCta />
 </BaseLayout>

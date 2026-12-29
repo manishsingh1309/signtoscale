@@ -1,0 +1,26 @@
+---
+import { HOW_IT_WORKS } from '../content/site';
+---
+
+<section id="how-it-works" class="section" aria-labelledby="how-heading">
+  <div class="container">
+    <div class="section-head">
+      <p class="section-eyebrow">{HOW_IT_WORKS.eyebrow}</p>
+      <h2 id="how-heading" class="section-title">{HOW_IT_WORKS.heading}</h2>
+      <p class="section-sub">{HOW_IT_WORKS.sub}</p>
+    </div>
+
+    <ol class="timeline">
+      {HOW_IT_WORKS.steps.map((item) => (
+        <li class="timeline__item">
+          <div class="timeline__marker" aria-hidden="true">
+            <span class="timeline__num">{item.step}</span>
+          </div>
+          <p class="timeline__phase">{item.phase}</p>
+          <h3 class="timeline__title">{item.title}</h3>
+          <p class="timeline__body">{item.body}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

@@ -1,31 +1,46 @@
-/* SignToScale design tokens — Centered dark funnel, VEED.io #96FF1A + #083300 */
+/* SignToScale Design System — Minimal Dark Editorial (#090C0B + #96FF1A) */
 :root {
   color-scheme: dark;
 
-  /* Matte dark foundation */
-  --canvas: #090C0B;
+  /* Core dark matte palette */
+  --bg: #090C0B;
   --surface: #111513;
-  --surface-2: #171D19;
+  --surface-tint: #161C18;
+  --navy: #060807;
+  --navy-surface: #0E1210;
+  --navy-border: #222B24;
+
+  /* Typography colors */
   --text: #F5F8F5;
-  --text-secondary: #A6B2A6;
-  --text-tertiary: #7B877B;
-  --rule: #222B24;
+  --text-secondary: #B4C0B4;
+  --text-muted: #849284;
+  --text-on-navy: #F5F8F5;
+  --text-on-navy-muted: #A6B2A6;
+
+  /* Brand accents (earlier SignToScale green #96FF1A + #083300) */
+  --accent: #96FF1A;
+  --accent-hover: #A7FF3E;
+  --accent-active: #84EB0E;
+  --on-accent: #083300;
+  --accent-soft: rgba(150, 255, 26, 0.08);
+  --accent-border: rgba(150, 255, 26, 0.28);
+  --brand-gradient: linear-gradient(90deg, #96FF1A 0%, #6FE6A6 100%);
+
+  /* Structural borders */
+  --border: #222B24;
+  --border-strong: #324035;
   --input-border: #556658;
 
-  /* Approved VEED.io green palette */
-  --green: #96FF1A;
-  --green-hover: #A7FF3E;
-  --green-soft: rgba(150, 255, 26, 0.06);
-  --green-border: rgba(150, 255, 26, 0.22);
-  --on-green: #083300;
-
-  /* Errors only (paired with icon & text) */
+  /* Semantic feedback */
   --error: #FFA597;
   --error-surface: #211513;
+  --error-border: rgba(255, 165, 151, 0.4);
+  --success: #96FF1A;
+  --success-surface: rgba(150, 255, 26, 0.08);
 
-  /* Human-coded, non-cursive, clearly distinct pairing */
-  --font-display: "Space Grotesk Variable", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Typography */
+  --font-display: "Manrope Variable", "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 
   /* Spacing scale */
   --space-1: 0.25rem;
@@ -37,19 +52,27 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
-  /* Centered narrow column tiers (OneSense-style open dark sides) */
-  --col-narrow: 44rem;
-  --col-marquee: 52rem;
-  --col-wide: 48rem;
-  --col-form: 27rem;
-  --col-prose: 40rem;
+  /* Layout widths */
+  --container-max: 75rem;      /* 1200px */
+  --container-narrow: 48rem;   /* 768px */
+  --container-prose: 42rem;    /* 672px */
+  --header-height: 4.5rem;     /* 72px */
 
-  /* Clean flat radii */
+  /* Restrained editorial radii */
+  --radius-xs: 4px;
   --radius-sm: 6px;
-  --radius-md: 10px;
-  --radius-lg: 12px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
   --radius-pill: 999px;
+
+  /* Minimal flat elevation (hairlines lead) */
+  --shadow-xs: none;
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.28);
+  --shadow-media: 0 20px 44px -20px rgba(0, 0, 0, 0.55);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
@@ -59,17 +82,19 @@
 
 @media (forced-colors: active) {
   :root {
-    --canvas: Canvas;
+    --bg: Canvas;
     --surface: Canvas;
-    --surface-2: Canvas;
+    --surface-tint: Canvas;
+    --navy: Canvas;
     --text: CanvasText;
     --text-secondary: CanvasText;
-    --text-tertiary: CanvasText;
-    --rule: CanvasText;
+    --text-muted: CanvasText;
+    --text-on-navy: CanvasText;
+    --border: CanvasText;
     --input-border: CanvasText;
-    --green: Highlight;
-    --green-hover: Highlight;
-    --on-green: HighlightText;
+    --accent: Highlight;
+    --accent-hover: Highlight;
+    --on-accent: HighlightText;
     --error: CanvasText;
   }
 }

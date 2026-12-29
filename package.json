@@ -33,6 +33,8 @@
     "@astrojs/sitemap": "^3.7.8",
     "@fontsource-variable/bricolage-grotesque": "^6.0.2",
     "@fontsource-variable/geist": "^6.0.1",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource-variable/manrope": "^6.0.0",
     "@fontsource-variable/onest": "^6.0.1",
     "@fontsource-variable/plus-jakarta-sans": "^6.0.1",
     "@fontsource-variable/space-grotesk": "^6.0.1",

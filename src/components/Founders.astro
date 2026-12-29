@@ -1,0 +1,39 @@
+---
+import { FOUNDER } from '../content/site';
+---
+
+<section id="about" class="section section--white" aria-labelledby="about-heading">
+  <div class="container">
+    <div class="founders-layout">
+      <div class="founders-intro">
+        <p class="section-eyebrow">{FOUNDER.eyebrow}</p>
+        <h2 id="about-heading" class="section-title">{FOUNDER.heading}</h2>
+        <blockquote class="founders-quote">
+          “{FOUNDER.quote}”
+        </blockquote>
+      </div>
+
+      <div class="founders-grid">
+        {FOUNDER.people.map((person) => (
+          <article class="founder-card">
+            <div class="founder-card__photo">
+              <img
+                src={person.avatar}
+                alt={person.alt}
+                width="360"
+                height="360"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div class="founder-card__body">
+              <h3 class="founder-card__name">{person.name}</h3>
+              <p class="founder-card__role">{person.role}</p>
+              <p class="founder-card__bio">{person.bio}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

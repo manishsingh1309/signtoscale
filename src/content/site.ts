@@ -1,9 +1,8 @@
 /**
- * Single source of truth for public SignToScale copy, marquee chips,
- * offer wording, CTAs, proof, confirmation/error messages, FAQ, and legal metadata.
+ * Single source of truth for public SignToScale copy, navigation,
+ * services, case studies, verified payouts, founders, FAQ, and form text.
  *
- * Calm, plain, human first-person voice. Compact length.
- * Never place former brand names or private planning notes in this file.
+ * Strictly factual: no invented metrics, client quotes, pricing, or guarantees.
  */
 
 export type SpellingLocale = 'en-GB' | 'en-US';
@@ -25,6 +24,7 @@ export const SITE_META = {
   brandPrefix: 'SignTo',
   brandAccent: 'Scale',
   brandFull: 'SignToScale',
+  tagline: 'Acquire. Convert. Grow.',
   founderName: 'Manish Singh Chouhan & Yash Gupta',
   title: 'SignToScale | Client Sign-Up & Funnel Systems for Online Coaches',
   description:
@@ -46,106 +46,171 @@ export const SITE_META = {
 export const NAV = {
   skipLink: 'Skip to main content',
   links: [
-    { label: 'Results', href: '#work' },
-    { label: 'Review', href: '#review' },
+    { label: 'Services', href: '/#services' },
+    { label: 'Results', href: '/#results' },
+    { label: 'About', href: '/#about' },
+    { label: 'FAQ', href: '/#faq' },
   ],
-  mobileCta: 'Book review',
+  ctaLabel: 'Book a Call',
+  ctaHref: '/#book-call',
   ctaPlacementHeader: 'header',
 } as const;
 
 export const HERO = {
-  eyebrow: 'For online coaches',
-  headlineStart: 'We Help Coaches ',
-  headlineAccent: 'Sign More Clients',
-  headlineEnd: ' and Scale Their Business.',
-  supportPrefix: 'Our ',
-  supportBold: '100 Day Consulting Program',
-  supportSuffix: ' helps founders and coaches consistently attract, convert and sign clients through organic content, sales funnels and automation.',
-  step1: 'Watch the video',
-  step2: 'Book your call',
+  tagline: 'Acquire. Convert. Grow.',
+  headline: 'More clients. Less friction. A business built to scale.',
+  support:
+    'We build the funnels, automations and conversion systems that turn your audience into paying clients.',
+  primaryCta: 'Book Your Free Funnel Audit',
+  secondaryCta: 'See How It Works',
+  secondaryHref: '#how-it-works',
+  microcopy: 'Free funnel audit · Reply by email · Built around your existing tools',
   videoLabel: 'My journey: how we help online coaches scale',
-  videoCaption: 'Watch the short video first, then book your free funnel audit below.',
+  videoCaption: 'Watch a short introduction from co-founder Manish Singh Chouhan.',
   unmuteLabel: 'Turn sound on',
   muteLabel: 'Mute',
   playLabel: 'Play',
   pauseLabel: 'Pause',
-  ctaLabel: 'Book your call',
-  microcopy: 'Free funnel audit. We reply by email.',
 } as const;
 
-export interface MarqueeItem {
-  icon?: 'page' | 'checkout' | 'calendar' | 'message' | 'content' | 'funnel';
-  avatar?: string;
-  avatarAlt?: string;
-  title: string;
-  subtitle: string;
+export interface ProofMetric {
+  value: string;
+  label: string;
+  detail: string;
+  href?: string;
 }
 
-export const MARQUEE_ITEMS: readonly MarqueeItem[] = [
+export const SOCIAL_PROOF: readonly ProofMetric[] = [
   {
-    avatar: '/media/client-ron-jones.webp',
-    avatarAlt: 'Big Ron Jones',
-    title: '4x revenue',
-    subtitle: 'Big Ron Jones · @bigronjones',
+    value: '4x',
+    label: 'Revenue result',
+    detail: 'Big Ron Jones · @bigronjones',
+    href: '#results',
   },
   {
-    icon: 'funnel',
-    title: 'High + low ticket',
-    subtitle: 'Complete funnel systems',
+    value: '559k+',
+    label: 'Client audience',
+    detail: 'Online Strength Coach',
+    href: '#results',
   },
   {
-    icon: 'checkout',
-    title: 'Trial & checkout',
-    subtitle: 'Smooth online payments',
+    value: 'High + Low',
+    label: 'Ticket funnel systems',
+    detail: 'Trial checkout, calls & programs',
+    href: '#services',
   },
   {
-    avatar: '/media/client-ron-strength.webp',
-    avatarAlt: 'Big Ron Jones, Online Strength Coach',
-    title: '559k+ audience',
-    subtitle: 'Online Strength Coach',
-  },
-  {
-    icon: 'calendar',
-    title: 'Call booking',
-    subtitle: 'Calendar + reminders',
-  },
-  {
-    icon: 'message',
-    title: 'DM-to-call flows',
-    subtitle: 'Automated follow-up',
-  },
-  {
-    icon: 'content',
-    title: 'Organic content',
-    subtitle: 'Clear bio-to-offer path',
-  },
-  {
-    icon: 'page',
-    title: 'Offer pages',
-    subtitle: 'Built for mobile bios',
+    value: 'USD',
+    label: 'Verified payouts',
+    detail: 'Redacted client payment receipts',
+    href: '/receipts',
   },
 ] as const;
 
-export const WALKAWAY = {
-  eyebrow: 'On the call',
-  heading: 'What You Walk Away With',
-  items: [
+export interface ServicePillar {
+  number: string;
+  category: string;
+  summary: string;
+  items: readonly string[];
+}
+
+export const SERVICES = {
+  eyebrow: 'Services',
+  heading: 'Systems built around the three stages of client growth.',
+  sub: 'Every piece connects cleanly to the tools you already use, removing friction between discovering your content and becoming a paying client.',
+  pillars: [
     {
-      index: '01 · Bottleneck',
-      title: 'Where leads drop off',
-      body: 'We show you the exact spot between Instagram and payment where people leave.',
+      number: '01',
+      category: 'ACQUIRE',
+      summary: 'Turn organic attention into qualified conversations without manual chasing.',
+      items: [
+        'Lead generation',
+        'Audience acquisition',
+        'Instagram DM automation',
+      ],
     },
     {
-      index: '02 · Audit',
-      title: 'Your offer & funnel fix',
-      body: 'We review your page, booking flow, and checkout so more people actually join.',
+      number: '02',
+      category: 'CONVERT',
+      summary: 'Give interested prospects a clear, low-friction path to book or buy.',
+      items: [
+        'Sales funnels',
+        'Landing pages',
+        'Checkout systems',
+        'Booking workflows',
+      ],
     },
     {
-      index: '03 · Plan',
-      title: 'Your next steps',
-      body: 'We give you a simple list of fixes to do first with the tools you already use.',
+      number: '03',
+      category: 'SCALE',
+      summary: 'Replace repetitive handoffs with structured processes that run consistently.',
+      items: [
+        'CRM integrations',
+        'Automated follow-ups',
+        'Business process automation',
+      ],
     },
-  ],
+  ] as readonly ServicePillar[],
+} as const;
+
+export interface ArchitectureNode {
+  stage: string;
+  pillar: 'ACQUIRE' | 'CONVERT' | 'SCALE';
+  title: string;
+  detail: string;
+  tools: string;
+  highlight?: boolean;
+  icon: 'content' | 'page' | 'checkout' | 'crm' | 'alerts';
+}
+
+export const SYSTEM_ARCHITECTURE = {
+  eyebrow: 'Connected Architecture',
+  heading: 'How every piece plugs together',
+  sub: 'One connected flow from first DM to paying client—built on top of the tools you already use.',
+  nodes: [
+    {
+      stage: '01',
+      pillar: 'ACQUIRE',
+      title: 'Content & DMs',
+      detail: 'Organic reach, bio path and DM automation.',
+      tools: 'Instagram · DM flows',
+      icon: 'content',
+    },
+    {
+      stage: '02',
+      pillar: 'CONVERT',
+      title: 'Offer & Landing Page',
+      detail: 'Clear mobile-first offer and fit framing.',
+      tools: 'Landing page · Offer',
+      icon: 'page',
+    },
+    {
+      stage: '03',
+      pillar: 'CONVERT',
+      title: 'Booking or Checkout',
+      detail: 'Short qualifier, calendar slot or trial payment.',
+      tools: 'Calendar · Checkout',
+      highlight: true,
+      icon: 'checkout',
+    },
+    {
+      stage: '04',
+      pillar: 'SCALE',
+      title: 'CRM & Follow-Up',
+      detail: 'Connected records and automated reminders.',
+      tools: 'CRM · Reminders',
+      icon: 'crm',
+    },
+    {
+      stage: '05',
+      pillar: 'SCALE',
+      title: 'Alerts & Next Step',
+      detail: 'Instant coach notification and client handoff.',
+      tools: 'Lead alerts · Onboarding',
+      icon: 'alerts',
+    },
+  ] as readonly ArchitectureNode[],
+  loopLabel: 'Built around your existing stack · Fewer drop-offs between steps · Full visibility on bookings & payments',
 } as const;
 
 export interface ExampleStep {
@@ -165,7 +230,8 @@ export interface ExamplePath {
 
 export const EXAMPLE = {
   heading: 'How a DM turns into a client',
-  label: 'Example flow',
+  label: 'Interactive flow',
+  caption: 'Compare the two primary paths we build for coaches and consultants.',
   messageBubble: '“Hey, how does coaching work?”',
   messageSenderLabel: 'Instagram DM',
   switchGroupLabel: 'Choose a coaching path',
@@ -201,20 +267,24 @@ export const EXAMPLE = {
 } as const;
 
 export const WORK = {
-  eyebrow: 'Client result',
-  headingStart: 'How we helped ',
-  headingAccent: 'Big Ron Jones scale',
-  cardBadge: 'CASE 01',
+  eyebrow: 'Case Study 01',
+  heading: 'How we helped Big Ron Jones scale to 4x revenue',
   clientName: 'Big Ron Jones',
   clientHandle: '@bigronjones',
   clientProfileUrl: 'https://www.instagram.com/bigronjones/',
   clientSiteUrl: 'https://www.bigronjones.com/',
-  clientRole: 'Online Strength Coach · 559k followers',
+  clientRole: 'Online Strength Coach · 559k+ followers',
   clientAvatar: '/media/client-ron-jones.webp',
   clientPhoto: '/media/client-ron-gym.webp',
-  cardHeading: `4x revenue with a complete high and low ticket funnel`,
+  clientStrengthPhoto: '/media/client-ron-strength.webp',
+  metricValue: '4x',
+  metricLabel: 'Revenue result',
+  backgroundHeading: 'Client background & challenge',
+  backgroundBody:
+    'With an established audience of 559k+ followers, Ron needed a clear sign-up path connecting his organic content to both low-ticket offers and high-ticket coaching programs without manual drop-off between Instagram and payment.',
+  solutionHeading: 'System implemented',
   paragraph1: `We built Ron’s full sign-up system for his low ticket offers and high ticket coaching ${w.programme}s. That included paid trial checkout, call booking, follow ups, and instant alerts when someone took action.`,
-  disclosureLabel: 'See the breakdown',
+  disclosureLabel: 'See the full system breakdown',
   details: [
     {
       label: 'Payments',
@@ -229,9 +299,8 @@ export const WORK = {
       text: 'real-time notifications whenever someone bought or booked.',
     },
   ],
-  resultLabel: 'Result:',
+  resultHeading: 'Outcome',
   resultText: '4x revenue from the system we built, giving people a clear way to try, book, and buy.',
-  receiptsEyebrow: 'Payment Receipts & Results',
 } as const;
 
 export interface VerifiedReceipt {
@@ -252,22 +321,9 @@ export interface VerifiedReceipt {
  * addresses, invoice refs, and bank details stripped before export).
  */
 export const RECEIPTS = {
-  eyebrow: 'Payment receipts',
-  headingStart: 'Verified ',
-  headingAccent: 'client payouts',
-  sub: 'Real USD payments from our coaching clients. We redacted transaction IDs and private details.',
-  featured: {
-    id: 'ron-activity',
-    amount: '$610.00',
-    currency: 'USD',
-    client: 'Big Ron Jones LLC',
-    method: 'PayPal Activity',
-    date: '01 Aug 2026',
-    status: 'Completed',
-    image: '/media/receipt-ron-610.webp',
-    alt: 'Real PayPal USD completed payment from Big Ron Jones LLC ($610.00 USD gross, $577.97 USD net)',
-    wide: true,
-  } as VerifiedReceipt,
+  eyebrow: 'Verified Payouts',
+  heading: 'Redacted client payment receipts',
+  sub: 'Real USD payments from our coaching clients. Transaction IDs and private details are permanently redacted.',
   items: [
     {
       id: 'ron-skydo',
@@ -281,15 +337,15 @@ export const RECEIPTS = {
       alt: 'Redacted Skydo dashboard showing USD 600.00 total paid by Ronald S Jones',
     },
     {
-      id: 'diego-20',
-      amount: '$20.00',
+      id: 'ron-paypal-610',
+      amount: '$610.00',
       currency: 'USD',
-      client: 'Diego Espinoza',
-      method: 'PayPal Receipt',
-      date: 'Nov 2026',
-      status: 'ID redacted',
-      image: '/media/receipt-diego-20.webp',
-      alt: 'Redacted PayPal receipt for $20.00 USD from Diego Espinoza',
+      client: 'Big Ron Jones LLC',
+      method: 'PayPal Activity',
+      date: '01 Aug 2026',
+      status: 'Completed',
+      image: '/media/receipt-ron-610.webp',
+      alt: 'Real PayPal USD completed payment from Big Ron Jones LLC ($610.00 USD gross, $577.97 USD net)',
     },
     {
       id: 'ron-paypal-300',
@@ -303,15 +359,15 @@ export const RECEIPTS = {
       alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
     },
     {
-      id: 'ron-paypal-610',
-      amount: '$610.00',
+      id: 'diego-20',
+      amount: '$20.00',
       currency: 'USD',
-      client: 'Big Ron Jones LLC',
-      method: 'PayPal Activity',
-      date: '01 Aug 2026',
-      status: 'Completed',
-      image: '/media/receipt-ron-610.webp',
-      alt: 'Real PayPal USD completed payment from Big Ron Jones LLC ($610.00 USD gross, $577.97 USD net)',
+      client: 'Diego Espinoza',
+      method: 'PayPal Receipt',
+      date: 'Nov 2026',
+      status: 'ID redacted',
+      image: '/media/receipt-diego-20.webp',
+      alt: 'Redacted PayPal receipt for $20.00 USD from Diego Espinoza',
     },
     {
       id: 'dave-15',
@@ -327,20 +383,55 @@ export const RECEIPTS = {
   ] as readonly VerifiedReceipt[],
 } as const;
 
+export const HOW_IT_WORKS = {
+  eyebrow: '100-Day Consulting Program',
+  heading: 'How we take you from scattered links to a complete sign-up system.',
+  sub: 'We start with a free funnel audit, agree on the highest-impact fixes, build them using your existing tools, and hand everything over tested and ready.',
+  steps: [
+    {
+      step: '01',
+      phase: 'Bottleneck audit',
+      title: 'Where leads drop off',
+      body: 'We review your profile, offer page, booking flow and checkout to pinpoint the exact spot between Instagram and payment where people leave.',
+    },
+    {
+      step: '02',
+      phase: 'Offer & funnel plan',
+      title: 'Your offer & funnel fix',
+      body: 'We map the clearest sequence for your 1:1 coaching and paid programs so interested prospects know exactly what happens next.',
+    },
+    {
+      step: '03',
+      phase: 'Build & automation',
+      title: 'Systems connected end-to-end',
+      body: 'We build your landing pages, checkout workflows, booking calendar, automated reminders, DM flows and real-time coach alerts.',
+    },
+    {
+      step: '04',
+      phase: 'Test & handover',
+      title: 'Your next steps',
+      body: 'We test every flow across mobile and desktop, hand the system over cleanly, and leave you with a simple action plan.',
+    },
+  ],
+} as const;
+
 export const FOUNDER = {
-  label: 'Co-founders',
+  eyebrow: 'Founders',
+  heading: 'Built hands-on by the founders.',
   quote:
     'If someone wants to join your coaching today, they shouldn’t guess the next step.',
   people: [
     {
       name: 'Manish Singh Chouhan',
-      role: 'Co-founder',
+      role: 'Co-founder · Strategy & Funnels',
+      bio: 'Leads funnel audits, offer positioning and conversion architecture for online coaches and digital businesses looking to turn organic attention into paying clients.',
       avatar: '/media/founder-manish.webp',
       alt: 'Manish Singh Chouhan, co-founder of SignToScale',
     },
     {
       name: 'Yash Gupta',
-      role: 'Co-founder',
+      role: 'Co-founder · Systems & Automation',
+      bio: 'Leads implementation of booking workflows, checkouts, CRM connections and automated follow-up systems built around the tools clients already rely on.',
       avatar: '/media/founder-yash.webp',
       alt: 'Yash Gupta, co-founder of SignToScale',
     },
@@ -358,8 +449,18 @@ export const STUCK_OPTIONS = [
 
 export type StuckReasonValue = (typeof STUCK_OPTIONS)[number]['value'] | '';
 
+export const BOOKING = {
+  eyebrow: 'Free Funnel Audit',
+  heading: 'Start with a focused review of your current setup.',
+  sub: 'Book a free 1:1 consultation directly on Calendly, or share your link by email and we will reply with what to fix first.',
+  calendlyTitle: 'Pick a time on Calendly',
+  calendlyNote: 'Free 1:1 call to review your funnel and identify where leads drop off.',
+  formTitle: 'Prefer email? Send your link',
+  formSub: 'No call needed first. We will review your link and reply with your first fix.',
+} as const;
+
 export const REVIEW_FORM = {
-  eyebrow: 'Step 2',
+  eyebrow: 'Free Funnel Audit',
   headingStart: 'Book Your ',
   headingAccent: 'Free Funnel Audit',
   heading: 'Book Your Free Funnel Audit',
@@ -379,7 +480,7 @@ export const REVIEW_FORM = {
     },
   },
   honeypotLabel: 'Leave this field blank',
-  submitLabel: 'Book your free funnel audit',
+  submitLabel: 'Book Your Free Funnel Audit',
   savingLabel: 'Saving…',
   privacyNote: 'Used only to reply to your request.',
   privacyLinkLabel: 'Privacy',
@@ -406,15 +507,35 @@ export const REVIEW_FORM = {
   },
 } as const;
 
-export const CLOSING_CTA = {
-  heading: 'Ready to scale with our system?',
-  sub: 'Book a quick call to see if we’re a fit.',
-  buttonLabel: 'Book your call',
-} as const;
-
 export const FAQ = {
-  heading: 'Quick answers',
+  eyebrow: 'FAQ',
+  heading: 'Common questions',
   items: [
+    {
+      question: 'Who is this service for?',
+      answer:
+        'Online coaches, consultants and digital businesses—especially fitness and strength coaches—who already have an audience or incoming interest and want a clearer path from enquiry to paying client.',
+    },
+    {
+      question: 'What services are included?',
+      answer:
+        'We build across three areas: Acquire (lead generation, audience acquisition, Instagram DM automation), Convert (sales funnels, landing pages, checkout systems, booking workflows), and Scale (CRM integrations, automated follow-ups, business process automation).',
+    },
+    {
+      question: 'How does the 100-day program work?',
+      answer:
+        'We begin with a focused audit of your current funnel to find where leads drop off, agree on the exact plan, build and connect your pages, checkouts, booking and follow-up systems, then test and hand everything over cleanly.',
+    },
+    {
+      question: 'What is the onboarding process?',
+      answer:
+        'Start by booking a free funnel audit or sending your Instagram handle or website through the form. We review your current setup, share the main bottleneck we see, and only proceed to implementation once scope and agreement are clear.',
+    },
+    {
+      question: 'How can I book a call?',
+      answer:
+        'Pick an open slot directly inside the Calendly scheduler on this page (or on the /book page). If you prefer email first, submit your link in the audit form and we will follow up by email.',
+    },
     {
       question: 'Will I need to change my tools?',
       answer: 'No. We look at what you already use and keep everything that works.',
@@ -434,10 +555,17 @@ export const FAQ = {
   ],
 } as const;
 
+export const CLOSING_CTA = {
+  heading: 'Ready to build a business that scales?',
+  sub: 'Let’s identify what’s holding back your growth and build a system that moves your business forward.',
+  buttonLabel: 'Book Your Free Funnel Audit',
+  secondaryLabel: 'Open full calendar',
+} as const;
+
 export const FOOTER = {
-  founderCredit: 'Built by Manish Singh Chouhan',
+  tagline: 'Acquire. Convert. Grow.',
+  founderCredit: 'Co-founded by Manish Singh Chouhan & Yash Gupta',
   copyrightLine: '©\u00a02026 SignToScale. All rights reserved.',
-  founderLine: 'Built by Manish Singh Chouhan · © 2026 SignToScale. All rights reserved.',
   privacyLabel: 'Privacy',
   termsLabel: 'Terms',
   disclaimer:

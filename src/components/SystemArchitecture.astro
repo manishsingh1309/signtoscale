@@ -1,0 +1,75 @@
+---
+import { SYSTEM_ARCHITECTURE, type ArchitectureNode } from '../content/site';
+
+function iconPath(icon: ArchitectureNode['icon']): string {
+  switch (icon) {
+    case 'content':
+      return 'M3 4.5h12a1 1 0 0 1 1 1v6.2a1 1 0 0 1-1 1H8.4L4.5 15.5v-2.8H3a1 1 0 0 1-1-1V5.5a1 1 0 0 1 1-1Z';
+    case 'page':
+      return 'M3.5 3h11a1 1 0 0 1 1 1v10a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM2.5 6.5h13M6 10h6';
+    case 'checkout':
+      return 'M3 5h12a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1ZM2 8h14';
+    case 'crm':
+      return 'M3 4.5h5v4H3v-4ZM10 4.5h5v4h-5v-4ZM6.5 11.5h5v3.5h-5v-3.5ZM5.5 8.5v1.5h7V8.5M9 10v1.5';
+    case 'alerts':
+      return 'M9 3a3.5 3.5 0 0 1 3.5 3.5v2.4l1.2 2.1H4.3l1.2-2.1V6.5A3.5 3.5 0 0 1 9 3ZM7.3 13a1.8 1.8 0 0 0 3.4 0';
+  }
+}
+---
+
+<div class="arch-module" aria-labelledby="arch-heading">
+  <div class="arch-module__head">
+    <div>
+      <p class="section-eyebrow">{SYSTEM_ARCHITECTURE.eyebrow}</p>
+      <h3 id="arch-heading" class="arch-module__heading">{SYSTEM_ARCHITECTURE.heading}</h3>
+    </div>
+    <p class="arch-module__sub">{SYSTEM_ARCHITECTURE.sub}</p>
+  </div>
+
+  <ol class="arch-flow" aria-label="SignToScale client acquisition system pipeline">
+    {SYSTEM_ARCHITECTURE.nodes.map((node, idx) => (
+      <li class={`arch-node${node.highlight ? ' arch-node--highlight' : ''}`}>
+        <div class="arch-node__meta">
+          <span class="arch-node__stage">{node.stage}</span>
+          <span class="arch-node__pillar">{node.pillar}</span>
+        </div>
+
+        <div class="arch-node__icon" aria-hidden="true">
+          <svg viewBox="0 0 18 18" fill="none">
+            <path
+              d={iconPath(node.icon)}
+              stroke="currentColor"
+              stroke-width="1.45"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+
+        <h4 class="arch-node__title">{node.title}</h4>
+        <p class="arch-node__detail">{node.detail}</p>
+        <p class="arch-node__tools">{node.tools}</p>
+
+        {idx < SYSTEM_ARCHITECTURE.nodes.length - 1 && (
+          <span class="arch-connector" aria-hidden="true">
+            <svg viewBox="0 0 20 12" fill="none">
+              <path
+                d="M1 6h16M13 2l4 4-4 4"
+                stroke="currentColor"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </span>
+        )}
+      </li>
+    ))}
+  </ol>
+
+  <div class="arch-rail" aria-hidden="true">
+    <span class="arch-rail__line"></span>
+    <span class="arch-rail__label">{SYSTEM_ARCHITECTURE.loopLabel}</span>
+    <span class="arch-rail__line"></span>
+  </div>
+</div>

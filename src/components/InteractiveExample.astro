@@ -2,63 +2,59 @@
 import { EXAMPLE } from '../content/site';
 ---
 
-<section id="example" class="section section--tight" aria-labelledby="example-heading">
-  <div class="col col--centered">
-    <div class="glow-flow" data-example>
-      <div class="glow-flow__ambient" aria-hidden="true"></div>
+<div class="flow-module" data-example>
+  <div class="flow-module__head">
+    <div>
+      <p class="section-eyebrow">{EXAMPLE.label}</p>
+      <h3 class="flow-module__heading">{EXAMPLE.heading}</h3>
+      <p class="flow-module__caption">{EXAMPLE.caption}</p>
+    </div>
 
-      <div class="glow-flow__top">
-        <div>
-          <h2 id="example-heading" class="glow-flow__heading">{EXAMPLE.heading}</h2>
-          <p class="glow-flow__caption">Hover or tap a path to trace the journey.</p>
-        </div>
-
-        <div
-          class="example__toggle"
-          role="group"
-          aria-label={EXAMPLE.switchGroupLabel}
-          data-example-toggle
-          hidden
+    <div
+      class="flow-toggle"
+      role="group"
+      aria-label={EXAMPLE.switchGroupLabel}
+      data-example-toggle
+      hidden
+    >
+      {EXAMPLE.paths.map((path, index) => (
+        <button
+          type="button"
+          class="flow-toggle__btn"
+          data-example-path={path.id}
+          aria-pressed={index === 0 ? 'true' : 'false'}
+          aria-controls={`panel-${path.id}`}
         >
-          <span class="example__toggle-thumb" data-toggle-thumb aria-hidden="true"></span>
-          {EXAMPLE.paths.map((path, index) => (
-            <button
-              type="button"
-              class="example__toggle-btn"
-              data-example-path={path.id}
-              aria-pressed={index === 0 ? 'true' : 'false'}
-              aria-controls={`panel-${path.id}`}
-            >
-              {path.buttonLabel}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-example-live></div>
-
-      {EXAMPLE.paths.map((path) => (
-        <div
-          id={`panel-${path.id}`}
-          class="example__panel"
-          data-example-panel={path.id}
-          data-announcement={path.announcement}
-        >
-          <h3 class="example__panel-heading">{path.staticHeading}</h3>
-
-          <ol class="glow-steps" data-glow-steps>
-            {path.steps.map((step, i) => (
-              <li class={`glow-step${i === 0 ? ' is-lit' : ''}`} data-glow-step>
-                <span class="glow-step__dot" aria-hidden="true">{step.number}</span>
-                <p class="glow-step__title">{step.title}</p>
-                <p class="glow-step__detail">{step.detail}</p>
-              </li>
-            ))}
-          </ol>
-
-          <p class="glow-flow__closing">{path.closing}</p>
-        </div>
+          {path.buttonLabel}
+        </button>
       ))}
     </div>
   </div>
-</section>
+
+  <div class="visually-hidden" aria-live="polite" aria-atomic="true" data-example-live></div>
+
+  {EXAMPLE.paths.map((path) => (
+    <div
+      id={`panel-${path.id}`}
+      class="flow-panel"
+      data-example-panel={path.id}
+      data-announcement={path.announcement}
+    >
+      <p class="flow-panel__title">{path.staticHeading}</p>
+
+      <ol class="flow-steps">
+        {path.steps.map((step) => (
+          <li class="flow-step">
+            <span class="flow-step__num" aria-hidden="true">{step.number}</span>
+            <div>
+              <p class="flow-step__title">{step.title}</p>
+              <p class="flow-step__detail">{step.detail}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <p class="flow-panel__closing">{path.closing}</p>
+    </div>
+  ))}
+</div>

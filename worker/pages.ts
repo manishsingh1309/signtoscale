@@ -1,4 +1,4 @@
-/**
+﻿/**
  * Accessible minimal dark-editorial HTML pages rendered by the Worker for:
  * - No-JS form POST error/retry responses (values escaped & preserved)
  * - /review/submitted (303 redirect target after durable save, or direct-visit notice)

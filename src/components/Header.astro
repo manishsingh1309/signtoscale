@@ -1,25 +1,95 @@
 ---
-import { SITE_META } from '../content/site';
+import { NAV, SITE_META } from '../content/site';
 
 interface Props {
   showNav?: boolean;
 }
 
 const { showNav = true } = Astro.props;
-const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 ---
 
-<header class={`site-header${isHome ? '' : ' site-header--sub'}${showNav ? '' : ' site-header--minimal'}`}>
-  <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
-    <img
-      class="wordmark__logo"
-      src="/media/logo-mark.webp"
-      alt=""
-      width="22"
-      height="22"
-      loading="eager"
-      decoding="async"
-    />
-    <span>{SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span></span>
-  </a>
+<header class="site-header" data-site-header>
+  <div class="site-header__inner">
+    <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
+      <img
+        class="wordmark__logo"
+        src="/media/logo-mark.webp"
+        alt=""
+        width="26"
+        height="26"
+        loading="eager"
+        decoding="async"
+      />
+      <span class="wordmark__text">
+        {SITE_META.brandPrefix}<span class="wordmark__accent">{SITE_META.brandAccent}</span>
+      </span>
+    </a>
+
+    {showNav && (
+      <>
+        <nav class="site-nav" aria-label="Primary">
+          <ul class="site-nav__list">
+            {NAV.links.map((link) => (
+              <li>
+                <a class="site-nav__link" href={link.href}>{link.label}</a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+
+        <div class="site-header__actions">
+          <a
+            class="btn btn--primary btn--sm site-header__cta"
+            href={NAV.ctaHref}
+          >
+            {NAV.ctaLabel}
+          </a>
+
+          <button
+            type="button"
+            class="menu-toggle"
+            aria-label="Toggle navigation menu"
+            aria-expanded="false"
+            aria-controls="mobile-nav"
+            data-menu-toggle
+          >
+            <svg class="menu-toggle__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path
+                class="menu-toggle__open"
+                d="M4 7h16M4 12h16M4 17h16"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+              <path
+                class="menu-toggle__close"
+                d="M6 6l12 12M18 6L6 18"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+              />
+            </svg>
+          </button>
+        </div>
+      </>
+    )}
+  </div>
+
+  {showNav && (
+    <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile" hidden data-mobile-nav>
+      <ul class="mobile-nav__list">
+        {NAV.links.map((link) => (
+          <li>
+            <a class="mobile-nav__link" href={link.href}>{link.label}</a>
+          </li>
+        ))}
+      </ul>
+      <a
+        class="btn btn--primary btn--lg btn--block mobile-nav__cta"
+        href={NAV.ctaHref}
+      >
+        {NAV.ctaLabel}
+      </a>
+    </nav>
+  )}
 </header>

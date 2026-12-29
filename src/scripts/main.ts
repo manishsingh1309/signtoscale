@@ -3,9 +3,6 @@
  * Zero framework runtime, zero inline script dependency (CSP script-src 'self').
  */
 
-import gsap from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Lenis from 'lenis';
 import { REVIEW_FORM } from '../content/site';
 import { trackEvent } from '../lib/analytics';
 import {
@@ -679,192 +676,36 @@ function initHeroVideo(): void {
   updateProgress();
 }
 
-function initParallaxAndMotion(): void {
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
+function initMobileMenu(): void {
+  const toggle = document.querySelector<HTMLButtonElement>('[data-menu-toggle]');
+  const menu = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  if (!toggle || !menu) return;
 
-  gsap.registerPlugin(ScrollTrigger);
-
-  // Smooth scroll (Osmo-style feel) synced cleanly to ScrollTrigger.
-  const lenis = new Lenis({
-    duration: 1.05,
-    smoothWheel: true,
-  });
-  lenis.on('scroll', ScrollTrigger.update);
-  const raf = (time: number): void => {
-    lenis.raf(time * 1000);
+  const setOpen = (open: boolean): void => {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    menu.hidden = !open;
   };
-  gsap.ticker.add(raf);
-  gsap.ticker.lagSmoothing(0);
 
-  // Top hairline scroll progress bar.
-  const progressBar = document.querySelector<HTMLElement>('[data-scroll-progress]');
-  if (progressBar) {
-    gsap.to(progressBar, {
-      scaleX: 1,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: document.documentElement,
-        start: 'top top',
-        end: 'bottom bottom',
-        scrub: 0.15,
-      },
-    });
-  }
-
-  // Hero video subtle scale settle on scroll (no downward drift onto caption below).
-  const videoStage = document.querySelector<HTMLElement>('[data-parallax-video]');
-  if (videoStage) {
-    gsap.to(videoStage, {
-      scale: 0.975,
-      ease: 'none',
-      scrollTrigger: {
-        trigger: videoStage,
-        start: 'top 18%',
-        end: 'bottom top',
-        scrub: 0.5,
-      },
-    });
-  }
-
-  // Subtle opposing depth parallax on desktop only (keeps mobile row aligned).
-  const founderLayer1 = document.querySelector<HTMLElement>('[data-parallax-depth="1"]');
-  const founderLayer2 = document.querySelector<HTMLElement>('[data-parallax-depth="2"]');
-  const isDesktop = window.matchMedia('(min-width: 741px)').matches;
-  if (isDesktop && founderLayer1 && founderLayer2) {
-    const founderSection = founderLayer1.closest('section');
-    if (founderSection) {
-      gsap.fromTo(
-        founderLayer1,
-        { y: 6 },
-        {
-          y: -6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: founderSection,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
-        },
-      );
-      gsap.fromTo(
-        founderLayer2,
-        { y: -6 },
-        {
-          y: 6,
-          ease: 'none',
-          scrollTrigger: {
-            trigger: founderSection,
-            start: 'top bottom',
-            end: 'bottom top',
-            scrub: 0.6,
-          },
-        },
-      );
-    }
-  }
-
-  // Gentle Family-style parallax settle on sections — NEVER hides content at opacity 0.
-  const revealItems = Array.from(document.querySelectorAll<HTMLElement>('[data-reveal]'));
-  for (const el of revealItems) {
-    gsap.fromTo(
-      el,
-      { y: 24 },
-      {
-        y: 0,
-        ease: 'none',
-        scrollTrigger: {
-          trigger: el,
-          start: 'top bottom',
-          end: 'top 62%',
-          scrub: 0.45,
-        },
-      },
-    );
-  }
-
-  // Hook anchor smooth scrolls to Lenis when active.
-  window.addEventListener('beforeunload', () => {
-    gsap.ticker.remove(raf);
-    lenis.destroy();
+  toggle.addEventListener('click', () => {
+    const isExpanded = toggle.getAttribute('aria-expanded') === 'true';
+    setOpen(!isExpanded);
   });
-}
 
-function initReceiptScrollFocus(): void {
-  const cards = Array.from(document.querySelectorAll<HTMLElement>('[data-scroll-focus]'));
-  if (!cards.length) return;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced || typeof IntersectionObserver === 'undefined') {
-    cards[0]?.classList.add('is-focused');
-    return;
-  }
-  const observer = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        entry.target.classList.toggle('is-focused', entry.isIntersecting);
-      }
-    },
-    {
-      rootMargin: '-20% 0px -20% 0px',
-      threshold: 0.25,
-    },
-  );
-  for (const card of cards) {
-    observer.observe(card);
-  }
-}
+  menu.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
 
-function initGlowStepCycle(): void {
-  const groups = Array.from(document.querySelectorAll<HTMLElement>('[data-glow-steps]'));
-  if (!groups.length) return;
-  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  for (const group of groups) {
-    const steps = Array.from(group.querySelectorAll<HTMLElement>('[data-glow-step]'));
-    if (steps.length < 2) continue;
-
-    let active = 0;
-    let paused = false;
-
-    const setLit = (index: number): void => {
-      active = index;
-      steps.forEach((el, i) => {
-        el.classList.toggle('is-lit', i === index);
-      });
-    };
-
-    steps.forEach((step, idx) => {
-      step.addEventListener('mouseenter', () => {
-        paused = true;
-        setLit(idx);
-      });
-      step.addEventListener('mouseleave', () => {
-        paused = false;
-      });
-      step.addEventListener('click', () => {
-        paused = true;
-        setLit(idx);
-      });
-    });
-
-    if (!prefersReduced) {
-      const timer = window.setInterval(() => {
-        if (paused) return;
-        const panel = group.closest<HTMLElement>('[data-example-panel]');
-        if (panel?.hidden) return;
-        setLit((active + 1) % steps.length);
-      }, 2400);
-      window.addEventListener('beforeunload', () => window.clearInterval(timer));
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+      setOpen(false);
+      toggle.focus();
     }
-  }
+  });
 }
 
 function init(): void {
+  initMobileMenu();
   initHeroVideo();
-  initGlowStepCycle();
-  initReceiptScrollFocus();
-  initParallaxAndMotion();
   initCtaFocusHandoff();
   initInteractiveExample();
   initOptionalWalkthrough();

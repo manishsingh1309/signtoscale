@@ -1,0 +1,33 @@
+---
+import { FAQ } from '../content/site';
+---
+
+<section id="faq" class="section" aria-labelledby="faq-heading">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-layout__head">
+        <p class="section-eyebrow">{FAQ.eyebrow}</p>
+        <h2 id="faq-heading" class="section-title">{FAQ.heading}</h2>
+      </div>
+
+      <div class="faq-list">
+        {FAQ.items.map((item) => (
+          <details class="faq-item">
+            <summary class="faq-item__summary">
+              <span>{item.question}</span>
+              <svg class="faq-item__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path
+                  d="M8 3v10M3 8h10"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
+              </svg>
+            </summary>
+            <p class="faq-item__answer">{item.answer}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

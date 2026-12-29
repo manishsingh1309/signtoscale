@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { REVIEW_FORM } from '../content/site';
+import { BOOKING, REVIEW_FORM } from '../content/site';
 import { getPublicConfig } from '../lib/config';
 
 const config = getPublicConfig();
@@ -13,31 +13,28 @@ const calendlyEmbedUrl = `${config.calendarUrl}?hide_landing_page_details=1&hide
   canonicalPath="/book"
 >
   <section class="section" aria-labelledby="book-heading">
-    <div class="col col--deck">
-      <div class="sec-head">
-        <p class="eyebrow">{REVIEW_FORM.eyebrow}</p>
-        <h1 id="book-heading" class="book-page__title">
-          {REVIEW_FORM.headingStart}<span class="accent-green">{REVIEW_FORM.headingAccent}</span>
-        </h1>
-        <p class="sec-head__sub">Pick a time that works for you. We’ll walk through your setup live.</p>
+    <div class="container container--book">
+      <div class="section-head section-head--center">
+        <p class="section-eyebrow">{REVIEW_FORM.eyebrow}</p>
+        <h1 id="book-heading" class="page-title">{REVIEW_FORM.heading}</h1>
+        <p class="section-sub">{BOOKING.calendlyNote}</p>
       </div>
 
-      <div class="calendly-frame">
+      <div class="calendly-frame calendly-frame--page">
         <iframe
           src={calendlyEmbedUrl}
           title="Book a Free Funnel Audit on Calendly"
           loading="lazy"
-          allowtransparency="true"
         ></iframe>
       </div>
 
-      <p class="calendly-fallback">
+      <p class="booking-panel__foot booking-panel__foot--center">
         Trouble loading the calendar?{' '}
         <a href={config.calendarUrl} target="_blank" rel="noopener noreferrer">
           Open Calendly directly ↗
         </a>
         {' · '}
-        <a href="/#review">Or send your link instead</a>
+        <a href="/#review">Or send your link by email</a>
       </p>
     </div>
   </section>

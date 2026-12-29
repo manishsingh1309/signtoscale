@@ -3,30 +3,22 @@ import { HERO } from '../content/site';
 ---
 
 <section class="hero" aria-labelledby="hero-heading">
-  <div class="col col--narrow hero__inner">
+  <div class="container hero__inner">
+    <p class="hero__tagline">
+      <span class="hero__tagline-dot" aria-hidden="true"></span>
+      <span>{HERO.tagline}</span>
+    </p>
+
     <h1 id="hero-heading" class="hero__title">
-      {HERO.headlineStart}<span class="accent-green">{HERO.headlineAccent}</span>{HERO.headlineEnd}
+      {HERO.headline}
     </h1>
 
     <p class="hero__support">
-      {HERO.supportPrefix}<mark class="hl">{HERO.supportBold}</mark>{HERO.supportSuffix}
+      {HERO.support}
     </p>
 
-    <div class="step-cue" aria-label="How to get started">
-      <span class="step-cue__item step-cue__item--active">
-        <span class="step-cue__num" aria-hidden="true">1</span>
-        <span>{HERO.step1}</span>
-      </span>
-      <span class="step-cue__sep" aria-hidden="true">→</span>
-      <a class="step-cue__item step-cue__link" href="#review" data-review-cta="hero">
-        <span class="step-cue__num" aria-hidden="true">2</span>
-        <span>{HERO.step2}</span>
-      </a>
-    </div>
-
-    <div class="video-stage" data-parallax-video>
+    <div class="hero__media">
       <div class="video-frame" data-hero-video-wrap>
-        <!-- Top-edge green live progress bar (OneSense-style, zero timestamps) -->
         <div
           class="video-progress"
           role="progressbar"
@@ -63,14 +55,34 @@ import { HERO } from '../content/site';
           >
             <span data-icon-muted aria-hidden="true">
               <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
-                <path d="M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5v-3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-                <path d="M10.75 6.25 14 9.75M14 6.25l-3.25 3.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                <path
+                  d="M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5v-3.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M10.75 6.25 14 9.75M14 6.25l-3.25 3.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
               </svg>
             </span>
             <span data-icon-unmuted aria-hidden="true" hidden>
               <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
-                <path d="M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5v-3.5Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
-                <path d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.25 3.75a6 6 0 0 1 0 8.5" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+                <path
+                  d="M2.5 6.25h2.25L8 3.5v9L4.75 9.75H2.5v-3.5Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
+                <path
+                  d="M10.5 5.5a3.5 3.5 0 0 1 0 5M12.25 3.75a6 6 0 0 1 0 8.5"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linecap="round"
+                />
               </svg>
             </span>
             <span data-sound-label>{HERO.unmuteLabel}</span>
@@ -78,27 +90,58 @@ import { HERO } from '../content/site';
 
           <button
             type="button"
-            class="video-btn video-btn--subtle"
+            class="video-btn video-btn--play"
             data-video-play
             aria-pressed="true"
             aria-label={HERO.pauseLabel}
           >
             <span data-icon-pause aria-hidden="true">
               <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
-                <path d="M5.5 3.75v8.5M10.5 3.75v8.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+                <path
+                  d="M5.5 3.75v8.5M10.5 3.75v8.5"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                />
               </svg>
             </span>
             <span data-icon-play aria-hidden="true" hidden>
               <svg class="inline-icon" viewBox="0 0 16 16" fill="none">
-                <path d="M5 3.5 12.5 8 5 12.5v-9Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+                <path
+                  d="M5 3.5 12.5 8 5 12.5v-9Z"
+                  stroke="currentColor"
+                  stroke-width="1.4"
+                  stroke-linejoin="round"
+                />
               </svg>
             </span>
             <span data-play-label>{HERO.pauseLabel}</span>
           </button>
         </div>
       </div>
+
+      <p class="hero__caption">{HERO.videoCaption}</p>
     </div>
 
-    <p class="hero__vsl-note">{HERO.videoCaption}</p>
+    <div class="hero__actions">
+      <a class="btn btn--primary btn--lg" href="#review" data-review-cta="hero">
+        <span>{HERO.primaryCta}</span>
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M3.25 8h9.5M8.75 4l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+
+      <a class="btn btn--secondary btn--lg" href={HERO.secondaryHref}>
+        {HERO.secondaryCta}
+      </a>
+    </div>
+
+    <p class="hero__microcopy">{HERO.microcopy}</p>
   </div>
 </section>

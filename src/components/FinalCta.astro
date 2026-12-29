@@ -1,0 +1,25 @@
+---
+import { CLOSING_CTA } from '../content/site';
+---
+
+<section class="closing-band" aria-labelledby="closing-heading">
+  <div class="container closing-band__inner">
+    <h2 id="closing-heading" class="closing-band__title">{CLOSING_CTA.heading}</h2>
+    <p class="closing-band__sub">{CLOSING_CTA.sub}</p>
+    <div class="closing-band__actions">
+      <a class="btn btn--on-dark btn--lg" href="#review" data-review-cta="closing">
+        <span>{CLOSING_CTA.buttonLabel}</span>
+        <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path
+            d="M3.25 8h9.5M8.75 4l4 4-4 4"
+            stroke="currentColor"
+            stroke-width="1.7"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      </a>
+      <a class="closing-band__link" href="/book">{CLOSING_CTA.secondaryLabel} →</a>
+    </div>
+  </div>
+</section>
