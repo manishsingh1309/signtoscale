@@ -1236,122 +1236,119 @@ function initFoundersHorizontalScroll(): void {
   if (!section || !spacer || !sticky || !viewport || !track) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (prefersReduced) return;
-
-  let maxShift = 0;
+  const desktopMQ = window.matchMedia('(min-width: 861px)');
   let rafId = 0;
+  let lastDesktopWidth = window.innerWidth;
+  let maxShift = 0;
   let currentProgress = 0;
 
-  const getBounds = (): { top: number; scrollable: number } => {
-    const stickyH = sticky.offsetHeight || window.innerHeight;
+  const updateIndicator = (progress: number): void => {
+    const p = Math.min(1, Math.max(0, progress));
+    currentProgress = p;
+    if (fill) fill.style.transform = `scaleX(${(0.5 + p * 0.5).toFixed(4)})`;
+    if (counter) counter.textContent = p >= 0.45 ? '02 / 02' : '01 / 02';
+    if (prevBtn) prevBtn.disabled = p <= 0.12;
+    if (nextBtn) nextBtn.disabled = p >= 0.88;
+  };
+
+  // --- Mode A: Mobile / Tablet (<= 860px) uses bulletproof native scroll-snap carousel ---
+  const syncMobileCarousel = (): void => {
+    const maxScroll = Math.max(1, viewport.scrollWidth - viewport.clientWidth);
+    updateIndicator(viewport.scrollLeft / maxScroll);
+  };
+
+  // --- Mode B: Desktop (>= 861px) uses Arkyniq-style sticky scroll-to-horizontal ---
+  const getDesktopBounds = (): { top: number; scrollable: number; shift: number } => {
+    const cards = track.querySelectorAll<HTMLElement>('.founder-card');
+    const lastCard = cards[cards.length - 1];
+    const paddingRight = parseFloat(window.getComputedStyle(track).paddingRight) || 0;
+    const rawShift = lastCard
+      ? lastCard.offsetLeft + lastCard.offsetWidth + paddingRight - viewport.clientWidth
+      : track.scrollWidth - viewport.clientWidth;
+    const shift = Math.max(0, rawShift);
+    const stickyH = sticky.offsetHeight || 520;
     const top = spacer.getBoundingClientRect().top + window.scrollY;
     const scrollable = Math.max(1, spacer.offsetHeight - stickyH);
-    return { top, scrollable };
+    return { top, scrollable, shift };
   };
 
-  const scrollToFounder = (targetFraction: 0 | 1): void => {
-    if (maxShift <= 4) return;
-    const { top, scrollable } = getBounds();
-    const targetY = top + scrollable * targetFraction;
-    if (activeLenis) {
-      activeLenis.scrollTo(targetY, { duration: 0.65 });
-    } else {
-      window.scrollTo({ top: targetY, behavior: 'smooth' });
-    }
-  };
-
-  const syncButtons = (progress: number): void => {
-    if (prevBtn) prevBtn.disabled = progress <= 0.12;
-    if (nextBtn) nextBtn.disabled = progress >= 0.88;
-  };
-
-  const measure = (): void => {
-    const extraScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
-    maxShift = extraScroll;
-    if (maxShift > 4) {
-      section.classList.add('is-pinned');
-      const stickyH = sticky.offsetHeight || window.innerHeight;
-      const travel = Math.max(extraScroll, Math.round(Math.min(window.innerHeight * 0.55, 520)));
-      spacer.style.height = `${stickyH + travel}px`;
-    } else {
+  const applyMode = (forceHeight = false): void => {
+    if (prefersReduced || !desktopMQ.matches) {
       section.classList.remove('is-pinned');
-      spacer.style.height = 'auto';
-    }
-  };
-
-  const render = (): void => {
-    rafId = 0;
-    if (maxShift <= 4) {
+      spacer.style.height = '';
       track.style.transform = '';
-      if (fill) fill.style.transform = 'scaleX(1)';
-      syncButtons(0);
+      maxShift = 0;
+      syncMobileCarousel();
       return;
     }
 
-    const { scrollable } = getBounds();
+    // Only recompute spacer height when entering desktop mode or horizontal width actually changed.
+    const widthChanged = Math.abs(window.innerWidth - lastDesktopWidth) > 2;
+    if (!forceHeight && !widthChanged && section.classList.contains('is-pinned')) {
+      renderDesktop();
+      return;
+    }
+    lastDesktopWidth = window.innerWidth;
+    viewport.scrollLeft = 0;
+
+    const { shift } = getDesktopBounds();
+    maxShift = shift;
+    if (maxShift > 8) {
+      section.classList.add('is-pinned');
+      const stickyH = sticky.offsetHeight || 520;
+      const travel = Math.max(maxShift, 420);
+      spacer.style.height = `${stickyH + travel}px`;
+    } else {
+      section.classList.remove('is-pinned');
+      spacer.style.height = '';
+    }
+    renderDesktop();
+  };
+
+  const renderDesktop = (): void => {
+    rafId = 0;
+    if (prefersReduced || !desktopMQ.matches || maxShift <= 8) return;
+    const { scrollable, shift } = getDesktopBounds();
+    maxShift = shift;
     const rect = spacer.getBoundingClientRect();
     const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
-    currentProgress = progress;
-    const offsetX = progress * maxShift;
-
-    track.style.transform = `translate3d(-${offsetX.toFixed(2)}px, 0, 0)`;
-    if (fill) {
-      fill.style.transform = `scaleX(${(0.5 + progress * 0.5).toFixed(4)})`;
-    }
-    if (counter) {
-      counter.textContent = progress >= 0.45 ? '02 / 02' : '01 / 02';
-    }
-    syncButtons(progress);
+    track.style.transform = `translate3d(-${(progress * maxShift).toFixed(2)}px, 0, 0)`;
+    updateIndicator(progress);
   };
 
-  const onScroll = (): void => {
-    if (!rafId) rafId = window.requestAnimationFrame(render);
+  const goToFounder = (index: 0 | 1): void => {
+    if (prefersReduced || !desktopMQ.matches) {
+      const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+      viewport.scrollTo({
+        left: index === 0 ? 0 : maxScroll,
+        behavior: prefersReduced ? 'auto' : 'smooth',
+      });
+      return;
+    }
+    if (maxShift <= 8) return;
+    const { top, scrollable } = getDesktopBounds();
+    const targetY = top + scrollable * index;
+    if (activeLenis) activeLenis.scrollTo(targetY, { duration: 0.6 });
+    else window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
-  prevBtn?.addEventListener('click', () => scrollToFounder(0));
-  nextBtn?.addEventListener('click', () => scrollToFounder(1));
-
-  // Direct horizontal touch swipe on phones/tablets mapped seamlessly to vertical scroll position.
-  let touchStartX = 0;
-  let touchStartY = 0;
-  let trackingTouch = false;
+  prevBtn?.addEventListener('click', () => goToFounder(0));
+  nextBtn?.addEventListener('click', () => goToFounder(1));
 
   viewport.addEventListener(
-    'touchstart',
-    (event) => {
-      if (event.touches.length !== 1) return;
-      const t = event.touches[0];
-      if (!t) return;
-      touchStartX = t.clientX;
-      touchStartY = t.clientY;
-      trackingTouch = true;
+    'scroll',
+    () => {
+      if (prefersReduced || !desktopMQ.matches) syncMobileCarousel();
     },
     { passive: true },
   );
 
-  viewport.addEventListener(
-    'touchend',
-    (event) => {
-      if (!trackingTouch || maxShift <= 4) return;
-      trackingTouch = false;
-      const t = event.changedTouches[0];
-      if (!t) return;
-      const dx = t.clientX - touchStartX;
-      const dy = t.clientY - touchStartY;
-      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-        if (dx < 0) scrollToFounder(1);
-        else scrollToFounder(0);
-      }
-    },
-    { passive: true },
-  );
-
-  // Horizontal trackpad / mouse-wheel swipe support.
+  // Desktop horizontal trackpad swipe support.
   let wheelLock = false;
   viewport.addEventListener(
     'wheel',
     (event) => {
-      if (maxShift <= 4) return;
+      if (prefersReduced || !desktopMQ.matches || maxShift <= 8) return;
       if (Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.25 && Math.abs(event.deltaX) > 12) {
         event.preventDefault();
         if (wheelLock) return;
@@ -1359,28 +1356,27 @@ function initFoundersHorizontalScroll(): void {
         window.setTimeout(() => {
           wheelLock = false;
         }, 420);
-        if (event.deltaX > 0 && currentProgress < 0.85) scrollToFounder(1);
-        else if (event.deltaX < 0 && currentProgress > 0.15) scrollToFounder(0);
+        if (event.deltaX > 0 && currentProgress < 0.85) goToFounder(1);
+        else if (event.deltaX < 0 && currentProgress > 0.15) goToFounder(0);
       }
     },
     { passive: false },
   );
 
-  measure();
-  render();
-  window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener(
-    'resize',
+    'scroll',
     () => {
-      measure();
-      render();
+      if (!prefersReduced && desktopMQ.matches && !rafId) {
+        rafId = window.requestAnimationFrame(renderDesktop);
+      }
     },
     { passive: true },
   );
-  window.addEventListener('load', () => {
-    measure();
-    render();
-  });
+
+  window.addEventListener('resize', () => applyMode(false), { passive: true });
+  desktopMQ.addEventListener('change', () => applyMode(true));
+  window.addEventListener('load', () => applyMode(true));
+  applyMode(true);
 }
 
 function init(): void {
