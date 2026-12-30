@@ -9,17 +9,35 @@ const { showNav = true } = Astro.props;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 ---
 
-<header class={`site-header${isHome ? '' : ' site-header--sub'}${showNav ? '' : ' site-header--minimal'}`}>
-  <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
-    <img
-      class="wordmark__logo"
-      src="/media/logo-mark.webp"
-      alt=""
-      width="22"
-      height="22"
-      loading="eager"
-      decoding="async"
-    />
-    <span>{SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span></span>
-  </a>
+<header class={`site-header${isHome ? '' : ' site-header--sub'}${showNav ? '' : ' site-header--minimal'}`} data-site-header>
+  <div class="site-header__pill">
+    <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
+      <img
+        class="wordmark__logo"
+        src="/media/logo-mark.webp"
+        alt=""
+        width="22"
+        height="22"
+        loading="eager"
+        decoding="async"
+      />
+      <span>{SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span></span>
+    </a>
+
+    {showNav && (
+      <nav class="site-nav" aria-label="Primary">
+        <a class="site-nav__link" href={isHome ? '#work' : '/#work'}>Results</a>
+        <a class="site-nav__link" href={isHome ? '#receipts' : '/receipts'}>Payouts</a>
+        <a class="site-nav__link" href={isHome ? '#process' : '/#process'}>Process</a>
+        <a class="site-nav__link" href={isHome ? '#faq' : '/#faq'}>FAQ</a>
+      </nav>
+    )}
+
+    <a class="btn btn--primary btn--nav btn--glow" href={isHome ? '#book-call' : '/book'}>
+      <span>Book a call</span>
+      <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+        <path d="M3.25 8h9.5M8.75 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+      </svg>
+    </a>
+  </div>
 </header>

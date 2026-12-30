@@ -1,5 +1,5 @@
 ---
-import { MARQUEE_ITEMS, type MarqueeItem } from '../content/site';
+import { FOUNDER, MARQUEE_ITEMS, type MarqueeItem } from '../content/site';
 
 function iconPath(icon: NonNullable<MarqueeItem['icon']>): string {
   switch (icon) {
@@ -17,26 +17,75 @@ function iconPath(icon: NonNullable<MarqueeItem['icon']>): string {
       return 'M4 3.5l8.5 4.5L4 12.5v-9Z';
   }
 }
+
+const founderChips: readonly MarqueeItem[] = FOUNDER.people.map((person) => ({
+  avatar: person.avatar,
+  avatarAlt: person.alt,
+  title: person.name,
+  subtitle: 'Co-founder · SignToScale',
+}));
+
+const avatarItems = MARQUEE_ITEMS.filter((item) => Boolean(item.avatar));
+const iconItems = MARQUEE_ITEMS.filter((item) => !item.avatar);
+
+const row1: readonly MarqueeItem[] = [
+  ...avatarItems,
+  ...founderChips,
+  ...iconItems.slice(0, 1),
+];
+
+const row2: readonly MarqueeItem[] = iconItems.slice(1);
 ---
 
-<section class="marquee" aria-label="Results and systems">
+<section class="marquee marquee--dual" aria-label="Results and systems">
+  <div class="marquee__dots" aria-hidden="true"></div>
   <div class="col col--marquee">
     <div class="marquee__viewport">
-      <div class="marquee__track">
-        <div class="marquee__group">
-          {MARQUEE_ITEMS.map((item) => (
-            <div class="marquee-chip">
-              {item.avatar ? (
-                <img
-                  class="marquee-chip__avatar"
-                  src={item.avatar}
-                  alt={item.avatarAlt ?? item.title}
-                  width="28"
-                  height="28"
-                  loading="eager"
-                  decoding="async"
-                />
-              ) : (
+      <div class="marquee__track marquee__track--left">
+        {[0, 1].map((dup) => (
+          <div class="marquee__group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {row1.map((item) => (
+              <div class="marquee-chip">
+                {item.avatar ? (
+                  <img
+                    class="marquee-chip__avatar"
+                    src={item.avatar}
+                    alt={dup === 1 ? '' : (item.avatarAlt ?? item.title)}
+                    width="34"
+                    height="34"
+                    loading="eager"
+                    decoding="async"
+                  />
+                ) : (
+                  <span class="marquee-chip__icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d={iconPath(item.icon ?? 'page')}
+                        stroke="currentColor"
+                        stroke-width="1.35"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                )}
+                <span class="marquee-chip__text">
+                  <strong class="marquee-chip__title">{item.title}</strong>
+                  <span class="marquee-chip__sub">{item.subtitle}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+
+    <div class="marquee__viewport marquee__viewport--second">
+      <div class="marquee__track marquee__track--right">
+        {[0, 1].map((dup) => (
+          <div class="marquee__group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {row2.map((item) => (
+              <div class="marquee-chip marquee-chip--quiet">
                 <span class="marquee-chip__icon" aria-hidden="true">
                   <svg viewBox="0 0 16 16" fill="none">
                     <path
@@ -48,48 +97,14 @@ function iconPath(icon: NonNullable<MarqueeItem['icon']>): string {
                     />
                   </svg>
                 </span>
-              )}
-              <span class="marquee-chip__text">
-                <strong class="marquee-chip__title">{item.title}</strong>
-                <span class="marquee-chip__sub">{item.subtitle}</span>
-              </span>
-            </div>
-          ))}
-        </div>
-
-        <div class="marquee__group" aria-hidden="true">
-          {MARQUEE_ITEMS.map((item) => (
-            <div class="marquee-chip">
-              {item.avatar ? (
-                <img
-                  class="marquee-chip__avatar"
-                  src={item.avatar}
-                  alt=""
-                  width="28"
-                  height="28"
-                  loading="eager"
-                  decoding="async"
-                />
-              ) : (
-                <span class="marquee-chip__icon">
-                  <svg viewBox="0 0 16 16" fill="none">
-                    <path
-                      d={iconPath(item.icon ?? 'page')}
-                      stroke="currentColor"
-                      stroke-width="1.35"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
+                <span class="marquee-chip__text">
+                  <strong class="marquee-chip__title">{item.title}</strong>
+                  <span class="marquee-chip__sub">{item.subtitle}</span>
                 </span>
-              )}
-              <span class="marquee-chip__text">
-                <strong class="marquee-chip__title">{item.title}</strong>
-                <span class="marquee-chip__sub">{item.subtitle}</span>
-              </span>
-            </div>
-          ))}
-        </div>
+              </div>
+            ))}
+          </div>
+        ))}
       </div>
     </div>
   </div>
