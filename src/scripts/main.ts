@@ -1332,8 +1332,58 @@ function initFoundersHorizontalScroll(): void {
     else window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
-  prevBtn?.addEventListener('click', () => goToFounder(0));
-  nextBtn?.addEventListener('click', () => goToFounder(1));
+  // Subtle one-time mobile reveal: when scrolling down to Manish without swiping,
+  // smoothly slide to Yash once so visitors naturally see both co-founders (zero sticky/black-screen risk).
+  let mobileInteracted = false;
+  let mobileAutoSlid = false;
+  let mobileAutoTimer: number | null = null;
+
+  const cancelMobileAuto = (): void => {
+    mobileInteracted = true;
+    if (mobileAutoTimer !== null) {
+      window.clearTimeout(mobileAutoTimer);
+      mobileAutoTimer = null;
+    }
+  };
+
+  prevBtn?.addEventListener('click', () => {
+    cancelMobileAuto();
+    goToFounder(0);
+  });
+  nextBtn?.addEventListener('click', () => {
+    cancelMobileAuto();
+    goToFounder(1);
+  });
+  viewport.addEventListener('touchstart', cancelMobileAuto, { passive: true });
+  viewport.addEventListener('pointerdown', cancelMobileAuto, { passive: true });
+
+  if (!prefersReduced && typeof IntersectionObserver !== 'undefined') {
+    const mobileRevealObserver = new IntersectionObserver(
+      (entries) => {
+        if (desktopMQ.matches || mobileInteracted || mobileAutoSlid) return;
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting) {
+          if (mobileAutoTimer === null) {
+            mobileAutoTimer = window.setTimeout(() => {
+              mobileAutoTimer = null;
+              if (desktopMQ.matches || mobileInteracted || mobileAutoSlid) return;
+              const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+              if (maxScroll > 16 && viewport.scrollLeft < maxScroll * 0.2) {
+                mobileAutoSlid = true;
+                viewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
+              }
+            }, 1800);
+          }
+        } else if (mobileAutoTimer !== null) {
+          window.clearTimeout(mobileAutoTimer);
+          mobileAutoTimer = null;
+        }
+      },
+      { threshold: 0.65 },
+    );
+    mobileRevealObserver.observe(section);
+  }
 
   viewport.addEventListener(
     'scroll',
