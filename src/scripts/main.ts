@@ -1079,9 +1079,44 @@ function initResultsReveal(): void {
   nodes.forEach((el) => observer.observe(el));
 }
 
+function initMobileStickyVisibility(): void {
+  const bar = document.querySelector<HTMLElement>('[data-mobile-sticky-cta]');
+  if (!bar || typeof IntersectionObserver === 'undefined') return;
+  const targets = ['#book-call', '#review']
+    .map((sel) => document.querySelector<HTMLElement>(sel))
+    .filter((el): el is HTMLElement => Boolean(el));
+  if (!targets.length) return;
+
+  const visible = new Set<Element>();
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) visible.add(entry.target);
+        else visible.delete(entry.target);
+      }
+      bar.classList.toggle('is-hidden-near-booking', visible.size > 0);
+    },
+    { threshold: 0.18 },
+  );
+  targets.forEach((el) => observer.observe(el));
+}
+
+function initCalendlyEmbedPlaceholder(): void {
+  const wraps = document.querySelectorAll<HTMLElement>('.book-ed__embed-wrap');
+  wraps.forEach((wrap) => {
+    const iframe = wrap.querySelector('iframe');
+    if (!iframe) return;
+    iframe.addEventListener('load', () => {
+      wrap.classList.add('is-loaded');
+    });
+  });
+}
+
 function init(): void {
   initMobileNav();
   initHeaderScrollState();
+  initMobileStickyVisibility();
+  initCalendlyEmbedPlaceholder();
   initProofShowcase();
   initReceiptLightbox();
   initResultsReveal();

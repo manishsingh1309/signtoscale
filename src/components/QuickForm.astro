@@ -5,15 +5,32 @@ import { getPublicConfig } from '../lib/config';
 const config = getPublicConfig();
 ---
 
-<section id="review" class="section section--tight" aria-labelledby="review-heading">
-  <div class="col col--form-centered">
-    <div class="quick-form-card">
-      <div class="quick-form-card__head">
-        <h2 id="review-heading" class="quick-form-card__title" tabindex="-1">
-          Prefer email? <mark class="hl">Send your link</mark>
+<section id="review" class="audit-form-ed sts-section--sm" aria-labelledby="review-heading">
+  <div class="sts-container">
+    <div class="audit-form-card">
+      <div class="audit-form-card__intro">
+        <span class="audit-form-card__badge">NO CALL NEEDED FIRST</span>
+        <h2 id="review-heading" class="audit-form-card__title" tabindex="-1">
+          Send your link.<br />
+          <em class="font-accent-italic audit-form-card__serif">Get your first fix.</em>
         </h2>
-        <p class="quick-form-card__sub">No call needed first. We’ll reply with your first fix.</p>
+        <p class="audit-form-card__sub">
+          Prefer email? Drop your Instagram handle or offer page below and we’ll reply with the first change we’d make to sign more clients.
+        </p>
+
+        <ul class="audit-form-card__trust" aria-label="What to expect">
+          <li>
+            <span class="audit-form-card__dot" aria-hidden="true"></span>
+            <span>Reviewed personally by Manish &amp; Yash</span>
+          </li>
+          <li>
+            <span class="audit-form-card__dot" aria-hidden="true"></span>
+            <span>Free audit, zero spam or sales pressure</span>
+          </li>
+        </ul>
       </div>
+
+      <div class="audit-form-card__form-wrap">
 
       <form
         class="review-form"
@@ -163,7 +180,7 @@ const config = getPublicConfig();
           <p>{REVIEW_FORM.success.savedWithCalendar}</p>
           <a
             id="review-calendar-link"
-            class="btn btn--primary btn--glow btn--sm"
+            class="btn btn--primary btn--block"
             href={config.calendarUrl || '#'}
             target="_blank"
             rel="noopener noreferrer"
@@ -171,6 +188,7 @@ const config = getPublicConfig();
             {REVIEW_FORM.success.calendarLinkLabel}
           </a>
         </div>
+      </div>
       </div>
     </div>
   </div>

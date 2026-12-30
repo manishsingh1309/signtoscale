@@ -1,35 +1,88 @@
 ---
-import { REVIEW_FORM } from '../content/site';
+import { FOUNDER } from '../content/site';
 import { getPublicConfig } from '../lib/config';
 
 const config = getPublicConfig();
-const calendlyEmbedUrl = `${config.calendarUrl}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111513&text_color=f5f8f5&primary_color=96ff1a`;
+const calendlyEmbedUrl = `${config.calendarUrl}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111512&text_color=f5f7f5&primary_color=96ff1a`;
+
+const callPoints = [
+  'Pinpoint where Instagram leads drop off',
+  'Simple fix for your offer, booking and checkout',
+  'Clear action plan using your current tools',
+] as const;
 ---
 
-<section id="book-call" class="section section--tight" aria-labelledby="book-embed-heading">
-  <div class="col col--calendly">
-    <div class="sec-head sec-head--tight">
-      <p class="eyebrow">{REVIEW_FORM.eyebrow}</p>
-      <h2 id="book-embed-heading">
-        {REVIEW_FORM.headingStart}<mark class="hl">{REVIEW_FORM.headingAccent}</mark>
-      </h2>
-      <p class="sec-head__sub">Pick a time below for a free 1:1 call with us.</p>
-    </div>
+<section id="book-call" class="book-ed sts-section" aria-labelledby="book-embed-heading">
+  <div class="sts-container">
+    <hr class="sts-divider book-ed__top-rule" />
 
-    <div class="calendly-frame calendly-frame--centered">
-      <iframe
-        src={calendlyEmbedUrl}
-        title="Book Your Free Funnel Audit on Calendly"
-        loading="lazy"
-      ></iframe>
-    </div>
+    <div class="book-ed__card">
+      <div class="book-ed__info">
+        <p class="book-ed__eyebrow">FREE 1:1 FUNNEL AUDIT</p>
+        <h2 id="book-embed-heading" class="book-ed__title">
+          Book your call.<br />
+          <em class="font-accent-italic book-ed__serif">Fix the leak.</em>
+        </h2>
+        <p class="book-ed__sub">
+          Pick a time that works for you. We’ll walk through your current client sign-up path live and point out the first change to make.
+        </p>
 
-    <p class="calendly-fallback">
-      <a href="/book">Open full page</a>
-      {' · '}
-      <a href={config.calendarUrl} target="_blank" rel="noopener noreferrer">
-        Open Calendly ↗
-      </a>
-    </p>
+        <ul class="book-ed__points">
+          {callPoints.map((point) => (
+            <li>
+              <svg class="book-ed__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{point}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="book-ed__hosts">
+          <div class="book-ed__avatars">
+            {FOUNDER.people.map((person) => (
+              <img
+                src={person.avatar}
+                alt={person.alt}
+                width="38"
+                height="38"
+                loading="eager"
+                decoding="sync"
+              />
+            ))}
+          </div>
+          <div class="book-ed__hosts-meta">
+            <strong>
+              <span class="book-ed__host-name">Manish Singh Chouhan</span>
+              {' & '}
+              <span class="book-ed__host-name">Yash Gupta</span>
+            </strong>
+            <span>Free · 1:1 video call · No pressure</span>
+          </div>
+        </div>
+
+        <p class="book-ed__fallback">
+          <a class="sts-link" href="/book">Open full booking page</a>
+          <span aria-hidden="true"> · </span>
+          <a class="sts-link" href={config.calendarUrl} target="_blank" rel="noopener noreferrer">
+            Open Calendly ↗
+          </a>
+        </p>
+      </div>
+
+      <div class="book-ed__embed-wrap">
+        <div class="book-ed__embed-placeholder" aria-hidden="true">
+          <span>Loading live calendar…</span>
+          <a class="sts-link" href={config.calendarUrl} target="_blank" rel="noopener noreferrer" tabindex="-1">
+            Open Calendly ↗
+          </a>
+        </div>
+        <iframe
+          src={calendlyEmbedUrl}
+          title="Book Your Free Funnel Audit on Calendly"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </div>
   </div>
 </section>

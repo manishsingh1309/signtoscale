@@ -4678,7 +4678,7 @@ html {
 .proof-marquee__track {
   display: flex;
   inline-size: max-content;
-  animation: proofMarqueeGlide 19s linear infinite;
+  animation: proofMarqueeGlide 13s linear infinite;
   will-change: transform;
 }
 
@@ -4705,7 +4705,7 @@ html {
   }
 
   .proof-marquee__track {
-    animation-duration: 15s;
+    animation-duration: 10.5s;
   }
 
   .proof-marquee__group {
@@ -4911,5 +4911,343 @@ html {
 
   .hero-ed__results-arrow {
     animation: none !important;
+  }
+}
+
+/* ==========================================================================
+   Enhanced Calendly 1:1 Booking Card & Catchy Email Funnel Audit Card
+   ========================================================================== */
+.book-ed {
+  background-color: var(--bg);
+  padding-block: clamp(2.5rem, 5vw, 4rem) clamp(1.5rem, 3vw, 2.5rem);
+}
+
+.book-ed__top-rule {
+  margin-block-end: clamp(2rem, 4vw, 3rem);
+}
+
+.book-ed__card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+  padding: clamp(1.35rem, 3vw, 2.25rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--rule-strong);
+}
+
+.book-ed__info {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.book-ed__eyebrow {
+  margin: 0;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
+.book-ed__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.85rem, 1.35rem + 2vw, 2.75rem);
+  font-weight: 700;
+  line-height: 1.06;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.book-ed__serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  color: var(--green);
+}
+
+.book-ed__sub {
+  margin: 0;
+  font-size: 0.96rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-inline-size: 44ch;
+}
+
+.book-ed__points {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.book-ed__points li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--text);
+}
+
+.book-ed__check {
+  inline-size: 16px;
+  block-size: 16px;
+  color: var(--green);
+  flex-shrink: 0;
+}
+
+.book-ed__hosts {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding-block-start: 0.85rem;
+  border-block-start: 1px solid var(--rule);
+}
+
+.book-ed__avatars {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.book-ed__avatars img {
+  inline-size: 38px;
+  block-size: 38px;
+  border-radius: 999px;
+  object-fit: cover;
+  object-position: center 20%;
+  border: 2px solid var(--bg-secondary);
+}
+
+.book-ed__avatars img + img {
+  margin-inline-start: -10px;
+}
+
+.book-ed__hosts-meta {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.3;
+}
+
+.book-ed__hosts-meta strong {
+  font-size: 0.84rem;
+  font-weight: 650;
+  color: var(--text);
+}
+
+.book-ed__host-name {
+  white-space: nowrap;
+}
+
+.book-ed__hosts-meta span {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.book-ed__fallback {
+  margin: 0;
+  font-size: 0.8rem;
+  color: var(--text-tertiary);
+}
+
+.book-ed__embed-wrap {
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background-color: var(--bg-secondary);
+  border: 1px solid var(--rule);
+  block-size: 540px;
+}
+
+.book-ed__embed-placeholder {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--text-secondary);
+  z-index: 0;
+  transition: opacity 220ms var(--ease-editorial);
+}
+
+.book-ed__embed-wrap.is-loaded .book-ed__embed-placeholder {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.book-ed__embed-wrap.is-loaded iframe {
+  background-color: var(--bg-secondary);
+}
+
+.book-ed__embed-wrap iframe {
+  position: relative;
+  z-index: 1;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  border: 0;
+  background: transparent;
+}
+
+/* Catchy Highlighted Email Funnel Audit Card */
+.audit-form-ed {
+  background-color: var(--bg);
+  padding-block: clamp(1rem, 2.5vw, 1.75rem) clamp(2.5rem, 5vw, 4rem);
+}
+
+.audit-form-card {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(1.5rem, 3.5vw, 2.75rem);
+  align-items: center;
+  padding: clamp(1.5rem, 3.2vw, 2.5rem);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-secondary);
+  border: 1px solid rgba(150, 255, 26, 0.34);
+  box-shadow: var(--shadow-elevated);
+}
+
+.audit-form-card__intro {
+  display: flex;
+  flex-direction: column;
+  gap: 0.95rem;
+}
+
+.audit-form-card__badge {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.28rem 0.65rem;
+  border-radius: var(--radius-sm);
+  background-color: rgba(150, 255, 26, 0.1);
+  border: 1px solid rgba(150, 255, 26, 0.35);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.11em;
+  color: var(--green);
+}
+
+.audit-form-card__title {
+  margin: 0;
+  font-family: var(--font-sans);
+  font-size: clamp(1.75rem, 1.3rem + 1.8vw, 2.5rem);
+  font-weight: 700;
+  line-height: 1.08;
+  letter-spacing: var(--tracking-display);
+  color: var(--text);
+  text-wrap: balance;
+}
+
+.audit-form-card__serif {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 1.08em;
+  color: var(--green);
+}
+
+.audit-form-card__sub {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  max-inline-size: 42ch;
+}
+
+.audit-form-card__trust {
+  list-style: none;
+  margin: 0.2rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.audit-form-card__trust li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.audit-form-card__dot {
+  inline-size: 7px;
+  block-size: 7px;
+  border-radius: 999px;
+  background-color: var(--green);
+  flex-shrink: 0;
+}
+
+.audit-form-card__form-wrap {
+  padding: clamp(1.1rem, 2.4vw, 1.5rem);
+  border-radius: var(--radius-md);
+  background-color: var(--bg);
+  border: 1px solid var(--rule);
+}
+
+.audit-form-card__form-wrap .field__label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.audit-form-card__form-wrap .field__control {
+  background-color: var(--bg-secondary);
+  border-color: var(--input-border);
+  border-radius: var(--radius-sm);
+  min-block-size: 46px;
+}
+
+.audit-form-card__form-wrap .field__control:focus {
+  border-color: var(--green);
+}
+
+/* Smooth hide of mobile sticky CTA when user is already inside #book-call or #review */
+.mobile-sticky-cta {
+  transition: transform 240ms var(--ease-editorial), opacity 200ms var(--ease-editorial);
+}
+
+.mobile-sticky-cta.is-hidden-near-booking {
+  transform: translateY(115%);
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Align closing CTA card cleanly with the design system */
+.founder-cta-strip--glow {
+  border-radius: var(--radius-lg);
+}
+
+.founder-cta-strip--glow .btn--hero {
+  border-radius: var(--radius-sm);
+}
+
+@media (max-width: 860px) {
+  .book-ed__card,
+  .audit-form-card {
+    grid-template-columns: 1fr;
+    padding: 1.2rem;
+    gap: 1.35rem;
+  }
+
+  .book-ed__embed-wrap {
+    block-size: 560px;
+  }
+
+  .audit-form-card__form-wrap {
+    padding: 1rem;
   }
 }
