@@ -2,9 +2,10 @@
 interface TickerItem {
   avatar?: string;
   avatarAlt?: string;
-  icon?: 'program' | 'funnel' | 'booking' | 'checkout';
+  icon?: 'logo';
   highlight: string;
   label: string;
+  href: string;
   accent?: boolean;
 }
 
@@ -12,8 +13,9 @@ const items: readonly TickerItem[] = [
   {
     avatar: '/media/ron-curl-avatar.webp',
     avatarAlt: 'Big Ron Jones training',
-    highlight: '20M+ views',
+    highlight: '10M+ views',
     label: 'Big Ron Jones · Organic reach',
+    href: '#proof',
     accent: true,
   },
   {
@@ -21,53 +23,40 @@ const items: readonly TickerItem[] = [
     avatarAlt: 'Big Ron Jones portrait',
     highlight: '$30k in 90 days',
     label: 'Coaching funnel system',
+    href: '#proof',
     accent: true,
-  },
-  {
-    icon: 'program',
-    highlight: '100 Day Consulting',
-    label: 'Done-for-you coaching growth',
   },
   {
     avatar: '/media/client-ron-jones.webp',
     avatarAlt: 'Big Ron Jones',
     highlight: '559k+ audience',
-    label: 'Big Ron Jones · @bigronjones',
+    label: 'Online Strength Coaching',
+    href: '#proof',
   },
   {
-    icon: 'funnel',
-    highlight: 'High + low ticket',
-    label: 'Connected sales systems',
-  },
-  {
-    icon: 'booking',
-    highlight: 'Automated booking',
-    label: 'Calendar + reminders + alerts',
+    icon: 'logo',
+    highlight: '100 Day Consulting',
+    label: 'Done-for-you growth system',
+    href: '#book-call',
   },
 ];
 
-function iconPath(icon: NonNullable<TickerItem['icon']>): string {
-  switch (icon) {
-    case 'program':
-      return 'M8 2.25 13 5v6l-5 2.75L3 11V5l5-2.75ZM8 8v5.75M3 5l5 3 5-3';
-    case 'funnel':
-      return 'M2.5 3.5h11L9.5 8.25v4l-3-1.5v-2.5L2.5 3.5Z';
-    case 'booking':
-      return 'M3 3.5h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM2 6.5h12M5.5 2v2.5M10.5 2v2.5';
-    case 'checkout':
-      return 'M2.5 4.5h11a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM1.5 7.5h13';
-  }
-}
+// Repeat inside each track half so wide screens (1440px–1920px) stay seamless with zero blank gap.
+const groupItems = [...items, ...items];
 ---
 
-<section class="hero-ticker" aria-label="Program highlights and client proof">
+<section class="hero-ticker" aria-label="Featured results and program highlights">
   <div class="sts-container">
     <div class="hero-ticker__viewport">
       <div class="hero-ticker__track">
         {[0, 1].map((dup) => (
           <div class="hero-ticker__group" aria-hidden={dup === 1 ? 'true' : undefined}>
-            {items.map((item) => (
-              <div class={`hero-ticker__pill${item.accent ? ' hero-ticker__pill--accent' : ''}`}>
+            {groupItems.map((item) => (
+              <a
+                class={`hero-ticker__pill${item.accent ? ' hero-ticker__pill--accent' : ''}`}
+                href={item.href}
+                tabindex={dup === 1 ? -1 : undefined}
+              >
                 {item.avatar ? (
                   <img
                     class="hero-ticker__avatar"
@@ -80,22 +69,21 @@ function iconPath(icon: NonNullable<TickerItem['icon']>): string {
                   />
                 ) : (
                   <span class="hero-ticker__icon" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none">
-                      <path
-                        d={iconPath(item.icon ?? 'program')}
-                        stroke="currentColor"
-                        stroke-width="1.35"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
+                    <img
+                      src="/media/logo-mark.webp"
+                      alt=""
+                      width="18"
+                      height="18"
+                      loading="eager"
+                      decoding="sync"
+                    />
                   </span>
                 )}
                 <span class="hero-ticker__text">
                   <strong class="hero-ticker__highlight">{item.highlight}</strong>
                   <span class="hero-ticker__label">{item.label}</span>
                 </span>
-              </div>
+              </a>
             ))}
           </div>
         ))}

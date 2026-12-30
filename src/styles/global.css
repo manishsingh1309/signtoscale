@@ -4731,13 +4731,13 @@ html {
 .hero-ticker__track {
   display: flex;
   inline-size: max-content;
-  animation: heroTickerScroll 19s linear infinite;
+  animation: heroTickerScroll 24s linear infinite;
   will-change: transform;
 }
 
 @media (max-width: 680px) {
   .hero-ticker__track {
-    animation-duration: 15s;
+    animation-duration: 20s;
   }
 }
 
@@ -4757,12 +4757,22 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.58rem 0.95rem 0.58rem 0.58rem;
+  padding: 0.58rem 0.98rem 0.58rem 0.58rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-secondary);
   border: 1px solid var(--rule-strong);
+  text-decoration: none;
+  color: inherit;
   white-space: nowrap;
   flex-shrink: 0;
+  transition:
+    border-color var(--duration-fast) var(--ease-editorial),
+    background-color var(--duration-fast) var(--ease-editorial);
+}
+
+.hero-ticker__pill:hover {
+  border-color: var(--green);
+  background-color: var(--bg-elevated);
 }
 
 .hero-ticker__pill--accent {
