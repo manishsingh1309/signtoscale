@@ -82,14 +82,12 @@ test('interactive example toggle, disclosures, CTA focus handoff, and keyboard s
   await expect(oneToOneBtn).toHaveAttribute('aria-pressed', 'true');
   await expect(page.getByText('See the offer', { exact: true })).toBeVisible();
 
-  // Case study disclosure opens cleanly
-  const caseSummary = page.locator('[data-case-disclosure] summary');
-  await caseSummary.click();
-  await expect(page.getByText('checkout for a paid trial')).toBeVisible();
+  // Featured client proof section is visible
+  await expect(page.locator('#proof')).toBeVisible();
 
-  // Primary hero CTA links cleanly to #book-call, and secondary text link targets #work
+  // Primary hero CTA links cleanly to #book-call, and secondary text link targets #proof
   await expect(page.locator('.hero-ed__cta')).toHaveAttribute('href', '#book-call');
-  await expect(page.locator('.hero-ed__secondary-link')).toHaveAttribute('href', '#work');
+  await expect(page.locator('.hero-ed__secondary-link')).toHaveAttribute('href', '#proof');
 });
 
 test('form validation, double-tap safety, and successful submission via browser', async ({
