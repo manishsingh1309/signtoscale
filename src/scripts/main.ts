@@ -861,22 +861,56 @@ function initGlowStepCycle(): void {
 }
 
 function initMobileNav(): void {
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
   const btn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-btn]');
   const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
   if (!btn || !panel) return;
 
+  let closeTimer: number | null = null;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
   const setOpen = (open: boolean): void => {
+    if (closeTimer !== null) {
+      window.clearTimeout(closeTimer);
+      closeTimer = null;
+    }
+
     btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
-    panel.hidden = !open;
+    header?.classList.toggle('is-menu-open', open);
+    document.body.classList.toggle('is-mobile-nav-open', open);
+
+    if (open) {
+      panel.hidden = false;
+      // Trigger transition on next frame after removing [hidden].
+      requestAnimationFrame(() => {
+        panel.classList.add('is-open');
+      });
+    } else {
+      panel.classList.remove('is-open');
+      if (prefersReduced) {
+        panel.hidden = true;
+      } else {
+        closeTimer = window.setTimeout(() => {
+          panel.hidden = true;
+          closeTimer = null;
+        }, 220);
+      }
+    }
   };
 
   btn.addEventListener('click', () => {
-    setOpen(panel.hidden);
+    setOpen(panel.hidden || !panel.classList.contains('is-open'));
   });
 
   panel.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((link) => {
     link.addEventListener('click', () => setOpen(false));
+  });
+
+  panel.addEventListener('click', (event) => {
+    if (event.target === panel || event.target === panel.querySelector('.sts-mobile-nav__panel')) {
+      setOpen(false);
+    }
   });
 
   document.addEventListener('keydown', (event) => {
@@ -884,6 +918,10 @@ function initMobileNav(): void {
       setOpen(false);
       btn.focus();
     }
+  });
+
+  window.matchMedia('(min-width: 821px)').addEventListener('change', (mq) => {
+    if (mq.matches && !panel.hidden) setOpen(false);
   });
 }
 

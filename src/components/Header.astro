@@ -1,5 +1,9 @@
 ---
 import { SITE_META } from '../content/site';
+import { getPublicConfig } from '../lib/config';
+
+const config = getPublicConfig();
+const contactEmail = config.contactEmail || 'signtoscale@gmail.com';
 
 interface Props {
   showNav?: boolean;
@@ -70,11 +74,34 @@ const ctaHref = isHome ? '#book-call' : '/book';
 
   {showNav && (
     <div id="mobile-nav" class="sts-mobile-nav" data-mobile-nav hidden>
-      <nav class="sts-container sts-mobile-nav__inner" aria-label="Mobile">
-        {navItems.map((item) => (
-          <a class="sts-mobile-nav__link" href={item.href} data-mobile-nav-link>{item.label}</a>
-        ))}
-      </nav>
+      <div class="sts-mobile-nav__panel">
+        <nav class="sts-container sts-mobile-nav__inner" aria-label="Mobile">
+          {navItems.map((item, idx) => (
+            <a
+              class="sts-mobile-nav__link"
+              href={item.href}
+              data-mobile-nav-link
+              style={`--nav-idx: ${idx};`}
+            >
+              <span class="sts-mobile-nav__left">
+                <span class="sts-mobile-nav__num" aria-hidden="true">0{idx + 1}</span>
+                <span class="sts-mobile-nav__label">{item.label}</span>
+              </span>
+              <span class="sts-mobile-nav__arrow" aria-hidden="true">↗</span>
+            </a>
+          ))}
+        </nav>
+
+        <div class="sts-container sts-mobile-nav__foot">
+          <p class="sts-mobile-nav__tagline">
+            100 Day Consulting ·{' '}
+            <em class="font-accent-italic">Scale with clarity.</em>
+          </p>
+          <a class="sts-mobile-nav__email" href={`mailto:${contactEmail}`}>
+            {contactEmail}
+          </a>
+        </div>
+      </div>
     </div>
   )}
 </header>
