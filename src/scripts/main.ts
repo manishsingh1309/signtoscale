@@ -963,10 +963,128 @@ function initProofShowcase(): void {
   syncButtons();
 }
 
+function initReceiptLightbox(): void {
+  const dialog = document.querySelector<HTMLDialogElement>('[data-lightbox-dialog]');
+  const triggers = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open]'));
+  if (!dialog || !triggers.length || typeof dialog.showModal !== 'function') return;
+
+  const imgEl = dialog.querySelector<HTMLImageElement>('[data-lightbox-img]');
+  const titleEl = dialog.querySelector<HTMLElement>('[data-lightbox-title]');
+  const counterEl = dialog.querySelector<HTMLElement>('[data-lightbox-counter]');
+  const captionEl = dialog.querySelector<HTMLElement>('[data-lightbox-caption]');
+  const zoomBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-zoom]');
+  const prevBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-prev]');
+  const nextBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-next]');
+  const closeBtn = dialog.querySelector<HTMLButtonElement>('[data-lightbox-close]');
+  const stageEl = dialog.querySelector<HTMLElement>('[data-lightbox-stage]');
+  if (!imgEl || !titleEl || !counterEl || !captionEl || !zoomBtn || !prevBtn || !nextBtn || !closeBtn) {
+    return;
+  }
+
+  let currentIndex = 0;
+  let zoomed = false;
+  let lastTrigger: HTMLButtonElement | null = null;
+
+  const setZoom = (next: boolean): void => {
+    zoomed = next;
+    imgEl.classList.toggle('is-zoomed', zoomed);
+    stageEl?.classList.toggle('is-zoomed', zoomed);
+    zoomBtn.setAttribute('aria-pressed', zoomed ? 'true' : 'false');
+    zoomBtn.textContent = zoomed ? 'Reset zoom' : 'Zoom in';
+  };
+
+  const renderSlide = (index: number): void => {
+    const total = triggers.length;
+    currentIndex = ((index % total) + total) % total;
+    const item = triggers[currentIndex];
+    if (!item) return;
+    imgEl.src = item.dataset.src ?? '';
+    imgEl.alt = item.dataset.alt ?? '';
+    titleEl.textContent = item.dataset.title ?? '';
+    captionEl.textContent = item.dataset.caption ?? '';
+    counterEl.textContent = `${currentIndex + 1} / ${total}`;
+    setZoom(false);
+  };
+
+  triggers.forEach((btn, idx) => {
+    btn.addEventListener('click', () => {
+      lastTrigger = btn;
+      renderSlide(idx);
+      dialog.showModal();
+      closeBtn.focus();
+    });
+  });
+
+  document.querySelectorAll<HTMLButtonElement>('[data-lightbox-open-alias]').forEach((alias) => {
+    alias.addEventListener('click', () => {
+      const idx = Number(alias.dataset.lightboxOpenAlias ?? '0');
+      const target = triggers[idx];
+      if (!target) return;
+      lastTrigger = alias;
+      renderSlide(idx);
+      dialog.showModal();
+      closeBtn.focus();
+    });
+  });
+
+  prevBtn.addEventListener('click', () => renderSlide(currentIndex - 1));
+  nextBtn.addEventListener('click', () => renderSlide(currentIndex + 1));
+  zoomBtn.addEventListener('click', () => setZoom(!zoomed));
+  imgEl.addEventListener('click', () => setZoom(!zoomed));
+  closeBtn.addEventListener('click', () => dialog.close());
+
+  dialog.addEventListener('click', (event) => {
+    if (event.target === dialog) {
+      dialog.close();
+    }
+  });
+
+  dialog.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      renderSlide(currentIndex - 1);
+    } else if (event.key === 'ArrowRight') {
+      event.preventDefault();
+      renderSlide(currentIndex + 1);
+    } else if (event.key === 'z' || event.key === 'Z') {
+      event.preventDefault();
+      setZoom(!zoomed);
+    }
+  });
+
+  dialog.addEventListener('close', () => {
+    setZoom(false);
+    lastTrigger?.focus();
+  });
+}
+
+function initResultsReveal(): void {
+  const nodes = Array.from(document.querySelectorAll<HTMLElement>('[data-case-reveal]'));
+  if (!nodes.length) return;
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced || typeof IntersectionObserver === 'undefined') return;
+
+  nodes.forEach((el) => el.classList.add('is-reveal-ready'));
+  const observer = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+          observer.unobserve(entry.target);
+        }
+      }
+    },
+    { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
+  );
+  nodes.forEach((el) => observer.observe(el));
+}
+
 function init(): void {
   initMobileNav();
   initHeaderScrollState();
   initProofShowcase();
+  initReceiptLightbox();
+  initResultsReveal();
   initHeroVideo();
   initGlowStepCycle();
   initReceiptScrollFocus();
