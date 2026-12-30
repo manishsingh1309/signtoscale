@@ -1,7 +1,6 @@
 ---
-import '@fontsource-variable/space-grotesk';
-import '@fontsource-variable/plus-jakarta-sans';
 import '../styles/tokens.css';
+import '../styles/system.css';
 import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
@@ -102,7 +101,9 @@ const structuredData =
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <meta name="color-scheme" content="dark" />
-    <meta name="theme-color" content="#090C0B" />
+    <meta name="theme-color" content="#080A09" />
+    <link rel="preload" href="/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/instrument-serif-400-italic-latin.woff2" as="font" type="font/woff2" crossorigin />
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />

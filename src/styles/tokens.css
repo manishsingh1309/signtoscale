@@ -1,33 +1,91 @@
-/* SignToScale design tokens — Centered dark funnel, VEED.io #96FF1A + #083300 */
+/* ==========================================================================
+   SignToScale — Shared Design System Tokens
+   Editorial dark-first identity with light editorial contrast band support.
+   Brand green (#96FF1A) is reserved for meaningful emphasis & primary actions.
+   ========================================================================== */
+
 :root {
   color-scheme: dark;
 
-  /* Matte dark foundation */
-  --canvas: #090C0B;
-  --surface: #111513;
-  --surface-2: #171D19;
-  --text: #F5F8F5;
-  --text-secondary: #A6B2A6;
-  --text-tertiary: #7B877B;
-  --rule: #222B24;
-  --input-border: #556658;
+  /* ------------------------------------------------------------------------
+     1. Brand & Neutral Surfaces
+     ------------------------------------------------------------------------ */
+  --bg: #080A09;
+  --bg-secondary: #111512;
+  --bg-elevated: #171C18;
+  --bg-light: #F5F6F2;
+  --bg-light-secondary: #ECEEE7;
 
-  /* Approved VEED.io green palette */
+  /* Text on dark (#080A09 / #111512) */
+  --text: #F5F7F5;             /* ~18.6:1 on #080A09 */
+  --text-secondary: #ADB5AF;   /* ~9.4:1 on #080A09 */
+  --text-tertiary: #7E8780;    /* ~5.3:1 on #080A09 (WCAG AA) */
+
+  /* Text on light (#F5F6F2) */
+  --text-on-light: #101411;          /* ~16.8:1 on #F5F6F2 */
+  --text-on-light-secondary: #4B544D;/* ~7.1:1 on #F5F6F2 */
+  --text-on-light-tertiary: #606962; /* ~5.0:1 on #F5F6F2 */
+
+  /* Brand accent — meaningful emphasis & primary actions only */
   --green: #96FF1A;
-  --green-hover: #A7FF3E;
-  --green-soft: rgba(150, 255, 26, 0.06);
-  --green-border: rgba(150, 255, 26, 0.22);
-  --on-green: #083300;
+  --green-hover: #A8FF42;
+  --green-active: #84EA12;
+  --green-soft: rgba(150, 255, 26, 0.1);
+  --green-border: rgba(150, 255, 26, 0.28);
+  --on-green: #081203;         /* ~14.7:1 on #96FF1A */
 
-  /* Errors only (paired with icon & text) */
+  /* Borders & Hairlines */
+  --rule: #212823;
+  --rule-strong: #323C35;
+  --rule-light: #D9DDD3;
+  --input-border: #556358;     /* >= 3:1 non-text contrast on #111512 */
+
+  /* Semantic errors only (always paired with icon + text) */
   --error: #FFA597;
   --error-surface: #211513;
 
-  /* Human-coded, non-cursive, clearly distinct pairing */
-  --font-display: "Space Grotesk Variable", "Space Grotesk", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-sans: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* ------------------------------------------------------------------------
+     2. Typography — Inter Variable + Instrument Serif Italic
+     ------------------------------------------------------------------------ */
+  --font-sans: "Inter Variable", "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: var(--font-sans);
+  --font-accent: "Instrument Serif", Georgia, "Times New Roman", serif;
 
-  /* Spacing scale */
+  /* Responsive clamp() type scale */
+  --text-display: clamp(2.5rem, 1.5rem + 4vw, 4.75rem);
+  --text-h1: clamp(2.15rem, 1.4rem + 3vw, 3.75rem);
+  --text-h2: clamp(1.65rem, 1.25rem + 1.7vw, 2.75rem);
+  --text-h3: clamp(1.2rem, 1.05rem + 0.65vw, 1.625rem);
+  --text-lead: clamp(1.05rem, 0.98rem + 0.35vw, 1.25rem);
+  --text-body: clamp(0.95rem, 0.92rem + 0.14vw, 1.0625rem);
+  --text-small: clamp(0.84rem, 0.82rem + 0.08vw, 0.9rem);
+  --text-caption: 0.75rem;
+
+  /* Editorial tracking & leading */
+  --tracking-display: -0.038em;
+  --tracking-tight: -0.03em;
+  --tracking-snug: -0.02em;
+  --tracking-normal: -0.005em;
+  --tracking-wide: 0.06em;
+
+  --leading-display: 1.03;
+  --leading-tight: 1.1;
+  --leading-snug: 1.28;
+  --leading-body: 1.62;
+
+  /* Readable line measures */
+  --measure-heading: 18ch;
+  --measure-lead: 52ch;
+  --measure-body: 66ch;
+
+  /* ------------------------------------------------------------------------
+     3. Layout & Spacing Rhythm (~1200px desktop max content width)
+     ------------------------------------------------------------------------ */
+  --container-max: 75rem;      /* 1200px */
+  --container-wide: 64rem;     /* 1024px */
+  --container-reading: 46rem;  /* 736px */
+  --gutter: clamp(1.125rem, 4vw, 2.5rem);
+
   --space-1: 0.25rem;
   --space-2: 0.5rem;
   --space-3: 0.75rem;
@@ -37,35 +95,64 @@
   --space-8: 2rem;
   --space-10: 2.5rem;
   --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
 
-  /* Centered narrow column tiers (OneSense-style open dark sides) */
-  --col-narrow: 44rem;
-  --col-marquee: 52rem;
-  --col-wide: 48rem;
-  --col-form: 27rem;
-  --col-prose: 40rem;
+  --section-space-sm: clamp(2.5rem, 4.5vw, 4rem);
+  --section-space: clamp(3.75rem, 7vw, 6.5rem);
+  --section-space-lg: clamp(4.75rem, 9vw, 8.5rem);
 
-  /* Clean flat radii */
+  /* ------------------------------------------------------------------------
+     4. Restrained Radii & Grounded Offset Shadows (no neon halos)
+     ------------------------------------------------------------------------ */
   --radius-sm: 6px;
   --radius-md: 10px;
-  --radius-lg: 12px;
+  --radius-lg: 14px;
   --radius-pill: 999px;
 
-  /* Motion */
+  --shadow-subtle: 0 12px 30px -20px rgba(0, 0, 0, 0.7);
+  --shadow-elevated: 0 24px 56px -28px rgba(0, 0, 0, 0.85);
+  --shadow-light: 0 16px 40px -24px rgba(16, 20, 17, 0.16);
+
+  /* ------------------------------------------------------------------------
+     5. Purposeful Editorial Motion
+     ------------------------------------------------------------------------ */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --duration-fast: 150ms;
-  --duration-base: 220ms;
+  --duration-fast: 140ms;
+  --duration-base: 240ms;
+  --duration-layout: 420ms;
+  --duration-focal: 640ms;
+
+  /* ------------------------------------------------------------------------
+     6. Legacy Token Aliases (keeps existing sections working seamlessly)
+     ------------------------------------------------------------------------ */
+  --canvas: var(--bg);
+  --surface: var(--bg-secondary);
+  --surface-2: var(--bg-elevated);
+
+  --col-narrow: var(--container-reading);
+  --col-marquee: var(--container-wide);
+  --col-wide: var(--container-max);
+  --col-form: 28rem;
+  --col-prose: 42rem;
 }
 
 @media (forced-colors: active) {
   :root {
+    --bg: Canvas;
+    --bg-secondary: Canvas;
+    --bg-light: Canvas;
     --canvas: Canvas;
     --surface: Canvas;
     --surface-2: Canvas;
     --text: CanvasText;
     --text-secondary: CanvasText;
     --text-tertiary: CanvasText;
+    --text-on-light: CanvasText;
     --rule: CanvasText;
+    --rule-light: CanvasText;
     --input-border: CanvasText;
     --green: Highlight;
     --green-hover: Highlight;

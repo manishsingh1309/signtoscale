@@ -1,0 +1,312 @@
+/* ==========================================================================
+   SignToScale — Shared Design System Primitives & Typography
+   Loaded immediately after tokens.css across all routes.
+   Self-hosted fonts in /public/fonts (zero external requests, zero layout shift).
+   ========================================================================== */
+
+/* Inter Variable (serves weights 100..900 from a single file per subset) */
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Inter Variable";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/fonts/inter-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Instrument Serif Italic (selective editorial accent words in headings) */
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-400-italic-latin-ext.woff2") format("woff2");
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/instrument-serif-400-italic-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* --------------------------------------------------------------------------
+   Browser surfaces & global defaults
+   -------------------------------------------------------------------------- */
+html {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+  caret-color: var(--green);
+  scrollbar-color: var(--rule-strong) var(--bg);
+  scrollbar-width: thin;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background-color: var(--green);
+  color: var(--on-green);
+}
+
+/* --------------------------------------------------------------------------
+   Editorial typography system
+   Tight bold Inter headings with selective Instrument Serif Italic accents.
+   -------------------------------------------------------------------------- */
+.type-display {
+  font-family: var(--font-sans);
+  font-size: var(--text-display);
+  font-weight: 700;
+  line-height: var(--leading-display);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.type-h1 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h1);
+  font-weight: 700;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-display);
+  text-wrap: balance;
+}
+
+.type-h2 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h2);
+  font-weight: 680;
+  line-height: var(--leading-tight);
+  letter-spacing: var(--tracking-tight);
+  text-wrap: balance;
+}
+
+.type-h3 {
+  font-family: var(--font-sans);
+  font-size: var(--text-h3);
+  font-weight: 620;
+  line-height: var(--leading-snug);
+  letter-spacing: var(--tracking-snug);
+  text-wrap: balance;
+}
+
+.type-lead {
+  font-family: var(--font-sans);
+  font-size: var(--text-lead);
+  font-weight: 420;
+  line-height: 1.55;
+  letter-spacing: var(--tracking-normal);
+  max-inline-size: var(--measure-lead);
+}
+
+.type-body {
+  font-family: var(--font-sans);
+  font-size: var(--text-body);
+  font-weight: 420;
+  line-height: var(--leading-body);
+  max-inline-size: var(--measure-body);
+}
+
+.type-small {
+  font-family: var(--font-sans);
+  font-size: var(--text-small);
+  line-height: 1.5;
+}
+
+.type-caption {
+  font-family: var(--font-sans);
+  font-size: var(--text-caption);
+  line-height: 1.4;
+}
+
+/* Selective elegant italic serif accent words inside bold Inter headings */
+.font-accent-italic,
+.editorial-italic {
+  font-family: var(--font-accent);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  line-height: 0.98;
+}
+
+/* Meaningful emphasis — reserved green only */
+.text-accent {
+  color: var(--green);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* --------------------------------------------------------------------------
+   Layout & Surface primitives (~1200px desktop container)
+   -------------------------------------------------------------------------- */
+.sts-container {
+  inline-size: 100%;
+  max-inline-size: calc(var(--container-max) + var(--gutter) * 2);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.sts-container--wide {
+  max-inline-size: calc(var(--container-wide) + var(--gutter) * 2);
+}
+
+.sts-container--reading {
+  max-inline-size: calc(var(--container-reading) + var(--gutter) * 2);
+}
+
+.sts-section {
+  padding-block: var(--section-space);
+}
+
+.sts-section--sm {
+  padding-block: var(--section-space-sm);
+}
+
+.sts-section--lg {
+  padding-block: var(--section-space-lg);
+}
+
+.surface-dark {
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+.surface-secondary {
+  background-color: var(--bg-secondary);
+  color: var(--text);
+}
+
+.surface-light {
+  background-color: var(--bg-light);
+  color: var(--text-on-light);
+}
+
+.surface-light .text-muted {
+  color: var(--text-on-light-secondary);
+}
+
+.surface-light .sts-divider {
+  border-color: var(--rule-light);
+}
+
+.sts-divider {
+  border: 0;
+  border-block-start: 1px solid var(--rule);
+  margin: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Restrained editorial button & link primitives (no neon halos)
+   -------------------------------------------------------------------------- */
+.sts-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-block-size: 46px;
+  padding: 0.72rem 1.4rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: 0.92rem;
+  font-weight: 620;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color var(--duration-fast) var(--ease-editorial),
+    border-color var(--duration-fast) var(--ease-editorial),
+    color var(--duration-fast) var(--ease-editorial),
+    transform var(--duration-fast) var(--ease-editorial);
+}
+
+.sts-btn:active {
+  transform: translateY(1px);
+}
+
+.sts-btn--primary {
+  background-color: var(--green);
+  color: var(--on-green);
+}
+
+.sts-btn--primary:hover {
+  background-color: var(--green-hover);
+}
+
+.sts-btn--secondary {
+  background-color: transparent;
+  border-color: var(--rule-strong);
+  color: var(--text);
+}
+
+.sts-btn--secondary:hover {
+  border-color: var(--text);
+  background-color: var(--bg-secondary);
+}
+
+.surface-light .sts-btn--secondary {
+  border-color: var(--rule-light);
+  color: var(--text-on-light);
+}
+
+.surface-light .sts-btn--secondary:hover {
+  border-color: var(--text-on-light);
+  background-color: var(--bg-light-secondary);
+}
+
+.sts-btn--ghost {
+  background-color: transparent;
+  padding-inline: 0.25rem;
+  color: var(--text-secondary);
+  border-radius: 0;
+  border-block-end: 1px solid var(--rule-strong);
+}
+
+.sts-btn--ghost:hover {
+  color: var(--text);
+  border-color: var(--green);
+}
+
+.sts-link {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: var(--rule-strong);
+  text-underline-offset: 0.22em;
+  text-decoration-thickness: 1px;
+  transition:
+    color var(--duration-fast) var(--ease-editorial),
+    text-decoration-color var(--duration-fast) var(--ease-editorial);
+}
+
+.sts-link:hover {
+  color: var(--green);
+  text-decoration-color: var(--green);
+}
+
+/* --------------------------------------------------------------------------
+   Motion defaults (always visible without JS, gentle under reduced motion)
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .sts-btn,
+  .sts-link {
+    transition-duration: 0.01ms !important;
+  }
+}
