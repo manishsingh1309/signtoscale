@@ -1,87 +1,6 @@
 ---
 import { WORK } from '../content/site';
 
-interface EvidenceItem {
-  id: string;
-  amount: string;
-  client: string;
-  meta: string;
-  status: string;
-  image: string;
-  alt: string;
-  width: number;
-  height: number;
-}
-
-const evidenceItems: readonly EvidenceItem[] = [
-  {
-    id: 'ron-skydo-600',
-    amount: '$600.00 USD',
-    client: 'Ronald S Jones',
-    meta: 'Skydo Paid Total · 2026',
-    status: 'Paid in full',
-    image: '/media/receipt-skydo-600.webp',
-    alt: 'Redacted Skydo dashboard showing USD 600.00 total paid by Ronald S Jones for implementation services',
-    width: 760,
-    height: 300,
-  },
-  {
-    id: 'diego-20',
-    amount: '$20.00 USD',
-    client: 'Diego Espinoza',
-    meta: 'PayPal Receipt · Nov 2026',
-    status: 'ID redacted',
-    image: '/media/receipt-diego-20.webp',
-    alt: 'Redacted PayPal receipt for $20.00 USD from Diego Espinoza for services',
-    width: 720,
-    height: 484,
-  },
-  {
-    id: 'ron-paypal-300',
-    amount: '$300.00 USD',
-    client: 'Big Ron Jones LLC',
-    meta: 'PayPal Receipt · Oct 2026',
-    status: 'ID redacted',
-    image: '/media/receipt-ron-300.webp',
-    alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC for implementation services',
-    width: 720,
-    height: 484,
-  },
-  {
-    id: 'ron-paypal-610',
-    amount: '$610.00 USD',
-    client: 'Big Ron Jones LLC',
-    meta: 'PayPal Activity · 01 Aug 2026',
-    status: 'Completed',
-    image: '/media/receipt-ron-610.webp',
-    alt: 'Completed PayPal USD payment from Big Ron Jones LLC ($610.00 gross, $577.97 net) for services',
-    width: 720,
-    height: 480,
-  },
-  {
-    id: 'dave-15',
-    amount: '$15.00 USD',
-    client: 'Dave Lamer',
-    meta: 'PayPal Receipt · Oct 2026',
-    status: 'ID redacted',
-    image: '/media/receipt-dave-15.webp',
-    alt: 'Redacted PayPal receipt for $15.00 USD from Dave Lamer for services',
-    width: 720,
-    height: 484,
-  },
-  {
-    id: 'ron-paypal-rows',
-    amount: 'Repeat USD Payments',
-    client: 'Big Ron Jones LLC',
-    meta: 'PayPal Activity Log · Multiple dates',
-    status: 'Verified history',
-    image: '/media/receipt-ron-usd-rows.webp',
-    alt: 'Redacted PayPal activity log showing multiple completed USD service payments from Big Ron Jones LLC',
-    width: 960,
-    height: 270,
-  },
-];
-
 const storySteps = [
   {
     title: 'The challenge',
@@ -109,7 +28,6 @@ const storySteps = [
       </h2>
     </div>
 
-    <!-- Editorial Case Study: Big Ron Jones -->
     <article class="case-ed" data-case-reveal>
       <figure class="case-ed__hero-figure">
         <div class="case-ed__hero-frame">
@@ -130,7 +48,7 @@ const storySteps = [
               width="36"
               height="36"
               loading="eager"
-              decoding="async"
+              decoding="sync"
             />
             <span>
               <strong>{WORK.clientName}</strong> · Online Strength Coach ·{' '}
@@ -157,7 +75,7 @@ const storySteps = [
         ))}
       </div>
 
-      <div class="case-ed__deliverables">
+      <div class="case-ed__deliverables case-ed__deliverables--split">
         <details class="case-disclosure case-ed__disclosure" data-case-disclosure>
           <summary>
             <span>{WORK.disclosureLabel}</span>
@@ -173,131 +91,11 @@ const storySteps = [
             ))}
           </ul>
         </details>
-      </div>
-    </article>
 
-    <!-- Dedicated Payment Evidence Subsection -->
-    <div id="receipts" class="evidence-ed" aria-labelledby="receipts-heading">
-      <div class="evidence-ed__head">
-        <div>
-          <h3 id="receipts-heading" class="evidence-ed__title">
-            Payment <em class="font-accent-italic evidence-ed__serif">evidence.</em>
-          </h3>
-          <p class="evidence-ed__note">
-            Redacted records of service payments received by SignToScale for implementation work. These reflect fees paid to us and do not represent a client’s coaching business revenue.
-          </p>
-        </div>
-        <a class="sts-link evidence-ed__all-link" href="/receipts">
-          View All Receipts →
+        <a class="sts-link case-ed__receipts-link" href="/receipts">
+          View all redacted receipts →
         </a>
       </div>
-
-      <div class="evidence-grid" data-lightbox-gallery>
-        {evidenceItems.map((item, idx) => (
-          <article class="evidence-card" data-case-reveal>
-            <button
-              type="button"
-              class="evidence-card__trigger"
-              data-lightbox-open
-              data-index={idx}
-              data-src={item.image}
-              data-alt={item.alt}
-              data-title={`${item.amount} · ${item.client}`}
-              data-caption={`${item.meta} (${item.status}). Service payment received by SignToScale.`}
-              aria-label={`Inspect ${item.amount} payment record from ${item.client} fullscreen`}
-            >
-              <div class="evidence-card__frame">
-                <img
-                  src={item.image}
-                  alt={item.alt}
-                  width={item.width}
-                  height={item.height}
-                  loading="eager"
-                  decoding="sync"
-                />
-              </div>
-            </button>
-
-            <div class="evidence-card__meta">
-              <div>
-                <p class="evidence-card__amount tabular-nums">{item.amount}</p>
-                <p class="evidence-card__sub">{item.client} · {item.meta}</p>
-              </div>
-              <div class="evidence-card__tags">
-                <span class="evidence-card__badge">{item.status}</span>
-                <button
-                  type="button"
-                  class="evidence-card__inspect-btn"
-                  data-lightbox-open-alias={idx}
-                  aria-label={`Zoom ${item.amount} payment record from ${item.client}`}
-                >
-                  Inspect ↗
-                </button>
-              </div>
-            </div>
-          </article>
-        ))}
-      </div>
-    </div>
+    </article>
   </div>
-
-  <!-- Accessible Fullscreen Lightbox Viewer (native <dialog>) -->
-  <dialog
-    id="evidence-lightbox"
-    class="lightbox-dialog"
-    aria-labelledby="lightbox-title"
-    data-lightbox-dialog
-  >
-    <div class="lightbox-dialog__bar">
-      <div class="lightbox-dialog__heading">
-        <p id="lightbox-title" class="lightbox-dialog__title" data-lightbox-title></p>
-        <p class="lightbox-dialog__counter tabular-nums" data-lightbox-counter></p>
-      </div>
-      <div class="lightbox-dialog__actions">
-        <button
-          type="button"
-          class="lightbox-dialog__btn"
-          data-lightbox-zoom
-          aria-pressed="false"
-        >
-          Zoom in
-        </button>
-        <button
-          type="button"
-          class="lightbox-dialog__btn"
-          data-lightbox-prev
-          aria-label="Previous image"
-        >
-          ←
-        </button>
-        <button
-          type="button"
-          class="lightbox-dialog__btn"
-          data-lightbox-next
-          aria-label="Next image"
-        >
-          →
-        </button>
-        <button
-          type="button"
-          class="lightbox-dialog__btn lightbox-dialog__btn--close"
-          data-lightbox-close
-          aria-label="Close viewer"
-        >
-          Close ×
-        </button>
-      </div>
-    </div>
-
-    <div class="lightbox-dialog__stage" data-lightbox-stage>
-      <img
-        class="lightbox-dialog__img"
-        data-lightbox-img
-        src=""
-        alt=""
-      />
-    </div>
-
-    <p class="lightbox-dialog__caption" data-lightbox-caption></p>
-  </dialog>
 </section>

@@ -1,0 +1,103 @@
+---
+interface TickerItem {
+  avatar?: string;
+  avatarAlt?: string;
+  icon?: 'program' | 'funnel' | 'booking' | 'checkout' | 'alert';
+  highlight: string;
+  label: string;
+}
+
+const items: readonly TickerItem[] = [
+  {
+    icon: 'program',
+    highlight: '100 Day Consulting',
+    label: 'Complete client sign-up system',
+  },
+  {
+    avatar: '/media/client-ron-jones.webp',
+    avatarAlt: 'Big Ron Jones',
+    highlight: '559k+ audience',
+    label: 'Big Ron Jones · @bigronjones',
+  },
+  {
+    icon: 'funnel',
+    highlight: 'High + low ticket',
+    label: 'Connected coaching funnels',
+  },
+  {
+    avatar: '/media/client-ron-strength.webp',
+    avatarAlt: 'Online Strength Coach',
+    highlight: 'Online Strength Coach',
+    label: 'Paid trials, bookings & follow ups',
+  },
+  {
+    icon: 'checkout',
+    highlight: 'Trial & checkout',
+    label: 'Frictionless online payments',
+  },
+  {
+    icon: 'booking',
+    highlight: 'Automated booking',
+    label: 'Calendar + reminders + alerts',
+  },
+];
+
+function iconPath(icon: NonNullable<TickerItem['icon']>): string {
+  switch (icon) {
+    case 'program':
+      return 'M8 2.25 13 5v6l-5 2.75L3 11V5l5-2.75ZM8 8v5.75M3 5l5 3 5-3';
+    case 'funnel':
+      return 'M2.5 3.5h11L9.5 8.25v4l-3-1.5v-2.5L2.5 3.5Z';
+    case 'booking':
+      return 'M3 3.5h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM2 6.5h12M5.5 2v2.5M10.5 2v2.5';
+    case 'checkout':
+      return 'M2.5 4.5h11a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM1.5 7.5h13';
+    case 'alert':
+      return 'M8 2.5a4 4 0 0 0-4 4v2.5L2.5 11h11L12 9V6.5a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0';
+  }
+}
+---
+
+<section class="hero-ticker" aria-label="Program highlights and client proof">
+  <div class="sts-container">
+    <div class="hero-ticker__viewport">
+      <div class="hero-ticker__track">
+        {[0, 1].map((dup) => (
+          <div class="hero-ticker__group" aria-hidden={dup === 1 ? 'true' : undefined}>
+            {items.map((item) => (
+              <div class="hero-ticker__pill">
+                {item.avatar ? (
+                  <img
+                    class="hero-ticker__avatar"
+                    src={item.avatar}
+                    alt={dup === 1 ? '' : (item.avatarAlt ?? item.highlight)}
+                    width="32"
+                    height="32"
+                    loading="eager"
+                    decoding="sync"
+                  />
+                ) : (
+                  <span class="hero-ticker__icon" aria-hidden="true">
+                    <svg viewBox="0 0 16 16" fill="none">
+                      <path
+                        d={iconPath(item.icon ?? 'program')}
+                        stroke="currentColor"
+                        stroke-width="1.35"
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                      />
+                    </svg>
+                  </span>
+                )}
+                <span class="hero-ticker__text">
+                  <strong class="hero-ticker__highlight">{item.highlight}</strong>
+                  <span class="hero-ticker__label">{item.label}</span>
+                </span>
+              </div>
+            ))}
+          </div>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>
