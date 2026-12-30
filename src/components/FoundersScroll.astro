@@ -5,23 +5,23 @@ const founders = [
   {
     index: '01',
     name: FOUNDER.people[0].name,
-    role: 'Co-founder · Systems & Implementation',
+    role: 'Co-founder · Growth, Strategy & Funnels',
     avatar: FOUNDER.people[0].avatar,
     alt: FOUNDER.people[0].alt,
     quote:
-      'I build the offer pages, booking flows, checkouts and follow-ups behind SignToScale. If someone wants to join your coaching today, they shouldn’t guess the next step.',
-    tags: ['Funnels & Checkout', 'Booking Automation', 'Direct Build'],
+      'I lead growth, offer clarity, content direction and full end-to-end funnel execution for coaches. From positioning to booked calls and paid programs, I make sure every step turns attention into paying clients.',
+    tags: ['Growth & Strategy', 'Funnel Architecture', 'End-to-End Execution'],
     tone: 'green',
   },
   {
     index: '02',
     name: FOUNDER.people[1].name,
-    role: 'Co-founder · Growth & Strategy',
+    role: 'Co-founder · Systems & Automation',
     avatar: FOUNDER.people[1].avatar,
     alt: FOUNDER.people[1].alt,
     quote:
-      'I work directly with coaches on offer clarity, content direction and conversion flow so the attention you already get turns into consistent booked calls and clients.',
-    tags: ['Offer Positioning', 'Organic Content', 'Conversion Audits'],
+      'I build the technical backbone behind SignToScale. From automated follow-up workflows and booking pipelines to integrations and tracking, I make sure your coaching systems run smoothly behind the scenes.',
+    tags: ['Technical Systems', 'Automation Workflows', 'Integrations'],
     tone: 'dark',
   },
 ] as const;
@@ -74,7 +74,10 @@ const founders = [
                 </div>
 
                 <div class="founder-card__copy">
-                  <h3 class="founder-card__name">{person.name}</h3>
+                  <div class="founder-card__id">
+                    <h3 class="founder-card__name">{person.name}</h3>
+                    <p class="founder-card__role-mobile">{person.role}</p>
+                  </div>
                   <blockquote class="founder-card__quote">“{person.quote}”</blockquote>
 
                   <ul class="founder-card__tags" aria-label="Focus areas">

@@ -5559,12 +5559,14 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   position: sticky;
   inset-block-start: 0;
   block-size: 100svh;
+  min-block-size: 100svh;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: clamp(1.1rem, 2.6vh, 1.85rem);
-  overflow: hidden;
-  padding-block: clamp(4.2rem, 8vh, 5.25rem) clamp(1.25rem, 3vh, 2rem);
+  gap: clamp(0.75rem, 2.2vh, 1.75rem);
+  overflow-x: clip;
+  overflow-y: visible;
+  padding-block: clamp(4rem, 7.5vh, 5.25rem) clamp(1.1rem, 2.6vh, 1.85rem);
 }
 
 .founders-h:not(.is-pinned) .founders-h__sticky {
@@ -5643,6 +5645,7 @@ body.is-mobile-nav-open .mobile-sticky-cta {
 }
 
 .founders-h__viewport {
+  flex: 0 0 auto;
   inline-size: 100%;
   overflow: hidden;
 }
@@ -5750,11 +5753,19 @@ body.is-mobile-nav-open .mobile-sticky-cta {
 .founder-card__name {
   margin: 0;
   font-family: var(--font-sans);
-  font-size: clamp(1.4rem, 1.15rem + 1.2vw, 2rem);
+  font-size: clamp(1.35rem, 1.1rem + 1.1vw, 2rem);
   font-weight: 700;
   line-height: 1.08;
   letter-spacing: -0.03em;
   color: var(--text);
+}
+
+.founder-card__role-mobile {
+  display: none;
+  margin: 0;
+  font-size: 0.76rem;
+  font-weight: 560;
+  color: var(--green);
 }
 
 .founder-card__quote {
@@ -5823,36 +5834,105 @@ body.is-mobile-nav-open .mobile-sticky-cta {
 
 @media (max-width: 819px) {
   .founders-h.is-pinned .founders-h__sticky {
-    padding-block: 4rem calc(5.25rem + env(safe-area-inset-bottom));
+    block-size: auto;
+    min-block-size: 100dvh;
+    padding-block: 3.75rem calc(5.2rem + env(safe-area-inset-bottom));
+    gap: 0.85rem;
   }
 }
 
 @media (max-width: 720px) {
+  .founders-h__head {
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .founders-h__eyebrow {
+    margin-block-end: 0.15rem;
+    font-size: 0.64rem;
+  }
+
+  .founders-h__title {
+    font-size: clamp(1.45rem, 6vw, 1.85rem);
+  }
+
+  .founders-h__rail {
+    inline-size: 4.5rem;
+  }
+
   .founder-card {
-    flex: 0 0 calc(100vw - 3rem);
-    padding: 1.15rem;
-    gap: 1rem;
-  }
-
-  .founder-card__body {
-    grid-template-columns: 1fr;
-    gap: 0.9rem;
-    align-items: start;
-  }
-
-  .founder-card__portrait-wrap {
-    inline-size: 6.25rem;
-    border-radius: 14px;
+    flex: 0 0 calc(100vw - 2.65rem);
+    padding: 1rem;
+    gap: 0.75rem;
   }
 
   .founder-card__top {
-    flex-wrap: wrap;
-    gap: 0.4rem;
+    display: none;
   }
 
-  .founder-card__role {
-    text-align: left;
+  .founder-card__body {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto auto auto;
+    column-gap: 0.8rem;
+    row-gap: 0.35rem;
+    align-items: center;
+  }
+
+  .founder-card__portrait-wrap {
+    grid-column: 1;
+    grid-row: 1;
+    inline-size: 4.1rem;
+    border-radius: 12px;
+  }
+
+  .founder-card__copy {
+    display: contents;
+  }
+
+  .founder-card__id {
+    grid-column: 2;
+    grid-row: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 0.22rem;
+    min-inline-size: 0;
+  }
+
+  .founder-card__name {
+    font-size: 1.15rem;
+    line-height: 1.12;
+  }
+
+  .founder-card__role-mobile {
+    display: block;
     font-size: 0.72rem;
+    line-height: 1.3;
+  }
+
+  .founder-card__quote {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    font-size: 0.84rem;
+    line-height: 1.48;
+    margin-block-start: 0.2rem;
+  }
+
+  .founder-card__tags {
+    grid-column: 1 / -1;
+    grid-row: 3;
+    gap: 0.35rem;
+    margin-block-start: 0.15rem;
+  }
+
+  .founder-card__tags li {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.68rem;
+  }
+
+  .founders-h__foot {
+    font-size: 0.76rem;
+    gap: 0.5rem;
   }
 
   .founder-cta-strip--simple .founder-cta-strip__right--spread {
