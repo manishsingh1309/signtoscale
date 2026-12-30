@@ -574,9 +574,11 @@ p {
   animation: marqueeScroll 34s linear infinite;
 }
 
-.marquee__viewport:hover .marquee__track,
-.marquee__viewport:focus-within .marquee__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .marquee__viewport:hover .marquee__track,
+  .marquee__viewport:focus-within .marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee__group {
@@ -2413,9 +2415,11 @@ mark.hl {
   animation: receiptReelScroll 30s linear infinite;
 }
 
-.receipt-reel:hover .receipt-reel__track,
-.receipt-reel:focus-within .receipt-reel__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .receipt-reel:hover .receipt-reel__track,
+  .receipt-reel:focus-within .receipt-reel__track {
+    animation-play-state: paused;
+  }
 }
 
 .receipt-reel__group {
@@ -3050,8 +3054,10 @@ html {
   animation: stsMarqueeRight 34s linear infinite;
 }
 
-.marquee__viewport:hover .marquee__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .marquee__viewport:hover .marquee__track {
+    animation-play-state: paused;
+  }
 }
 
 .marquee-chip {
@@ -4867,8 +4873,8 @@ body.is-mobile-nav-open .mobile-sticky-cta {
 .proof-marquee {
   overflow: hidden;
   padding-block: 0.25rem 0.5rem;
-  mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 7%, #000 93%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 6%, #000 94%, transparent 100%);
 }
 
 @keyframes proofMarqueeGlide {
@@ -4876,14 +4882,19 @@ body.is-mobile-nav-open .mobile-sticky-cta {
     transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translate3d(-100%, 0, 0);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .proof-marquee__track {
   display: flex;
-  inline-size: 100%;
-  overflow: hidden;
+  inline-size: max-content;
+  overflow: visible;
+  animation: proofMarqueeGlide 26s linear infinite;
+  will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 .proof-marquee__group {
@@ -4892,33 +4903,36 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   align-items: stretch;
   gap: 1.25rem;
   padding-inline-end: 1.25rem;
-  inline-size: max-content;
-  animation: proofMarqueeGlide 26s linear infinite;
-  will-change: transform;
 }
 
 /* Only pause on true pointer hover so touch scrolling on phones never freezes the loop */
 @media (hover: hover) and (pointer: fine) {
-  .proof-marquee:hover .proof-marquee__group,
-  .proof-marquee:focus-within .proof-marquee__group {
+  .proof-marquee:hover .proof-marquee__track,
+  .proof-marquee:focus-within .proof-marquee__track {
     animation-play-state: paused;
   }
 }
 
 .proof-slide--marquee {
   flex: 0 0 clamp(20rem, 34vw, 27.5rem);
+  transform: translateZ(0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 @media (max-width: 680px) {
   .proof-marquee {
-    mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  }
+
+  .proof-marquee__track {
+    animation-duration: 24s;
   }
 
   .proof-marquee__group {
     gap: 0.85rem;
     padding-inline-end: 0.85rem;
-    animation-duration: 24s;
   }
 
   .proof-slide--marquee {
@@ -4934,11 +4948,6 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   }
 
   .proof-marquee__track {
-    overflow: visible;
-    inline-size: max-content;
-  }
-
-  .proof-marquee__group {
     animation: none !important;
   }
 
@@ -4972,18 +4981,22 @@ body.is-mobile-nav-open .mobile-sticky-cta {
 
 @keyframes heroTickerScroll {
   from {
-    transform: translateX(0%);
+    transform: translate3d(0, 0, 0);
   }
   to {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 .hero-ticker__track {
   display: flex;
   inline-size: max-content;
+  overflow: visible;
   animation: heroTickerScroll 24s linear infinite;
   will-change: transform;
+  transform: translate3d(0, 0, 0);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
 }
 
 @media (max-width: 680px) {
@@ -4992,9 +5005,11 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   }
 }
 
-.hero-ticker__viewport:hover .hero-ticker__track,
-.hero-ticker__viewport:focus-within .hero-ticker__track {
-  animation-play-state: paused;
+@media (hover: hover) and (pointer: fine) {
+  .hero-ticker__viewport:hover .hero-ticker__track,
+  .hero-ticker__viewport:focus-within .hero-ticker__track {
+    animation-play-state: paused;
+  }
 }
 
 .hero-ticker__group {
