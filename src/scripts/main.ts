@@ -1226,27 +1226,50 @@ function initCalendlyEmbedPlaceholder(): void {
 function initFoundersHorizontalScroll(): void {
   const section = document.querySelector<HTMLElement>('[data-founders-scroll]');
   const spacer = section?.querySelector<HTMLElement>('[data-founders-spacer]');
+  const sticky = section?.querySelector<HTMLElement>('.founders-h__sticky');
   const viewport = section?.querySelector<HTMLElement>('[data-founders-viewport]');
   const track = section?.querySelector<HTMLElement>('[data-founders-track]');
   const counter = section?.querySelector<HTMLElement>('[data-founders-counter]');
   const fill = section?.querySelector<HTMLElement>('[data-founders-fill]');
-  if (!section || !spacer || !viewport || !track) return;
+  const prevBtn = section?.querySelector<HTMLButtonElement>('[data-founders-prev]');
+  const nextBtn = section?.querySelector<HTMLButtonElement>('[data-founders-next]');
+  if (!section || !spacer || !sticky || !viewport || !track) return;
 
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
 
-  const sticky = section.querySelector<HTMLElement>('.founders-h__sticky');
-  if (!sticky) return;
-
   let maxShift = 0;
   let rafId = 0;
+  let currentProgress = 0;
+
+  const getBounds = (): { top: number; scrollable: number } => {
+    const stickyH = sticky.offsetHeight || window.innerHeight;
+    const top = spacer.getBoundingClientRect().top + window.scrollY;
+    const scrollable = Math.max(1, spacer.offsetHeight - stickyH);
+    return { top, scrollable };
+  };
+
+  const scrollToFounder = (targetFraction: 0 | 1): void => {
+    if (maxShift <= 4) return;
+    const { top, scrollable } = getBounds();
+    const targetY = top + scrollable * targetFraction;
+    if (activeLenis) {
+      activeLenis.scrollTo(targetY, { duration: 0.65 });
+    } else {
+      window.scrollTo({ top: targetY, behavior: 'smooth' });
+    }
+  };
+
+  const syncButtons = (progress: number): void => {
+    if (prevBtn) prevBtn.disabled = progress <= 0.12;
+    if (nextBtn) nextBtn.disabled = progress >= 0.88;
+  };
 
   const measure = (): void => {
     const extraScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
     maxShift = extraScroll;
     if (maxShift > 4) {
       section.classList.add('is-pinned');
-      // Match spacer height to ACTUAL sticky block height so zero dead gap appears on mobile or desktop.
       const stickyH = sticky.offsetHeight || window.innerHeight;
       const travel = Math.max(extraScroll, Math.round(Math.min(window.innerHeight * 0.55, 520)));
       spacer.style.height = `${stickyH + travel}px`;
@@ -1261,14 +1284,14 @@ function initFoundersHorizontalScroll(): void {
     if (maxShift <= 4) {
       track.style.transform = '';
       if (fill) fill.style.transform = 'scaleX(1)';
+      syncButtons(0);
       return;
     }
 
-    const stickyH = sticky.offsetHeight || window.innerHeight;
+    const { scrollable } = getBounds();
     const rect = spacer.getBoundingClientRect();
-    const scrollable = Math.max(1, spacer.offsetHeight - stickyH);
-    const raw = -rect.top / scrollable;
-    const progress = Math.min(1, Math.max(0, raw));
+    const progress = Math.min(1, Math.max(0, -rect.top / scrollable));
+    currentProgress = progress;
     const offsetX = progress * maxShift;
 
     track.style.transform = `translate3d(-${offsetX.toFixed(2)}px, 0, 0)`;
@@ -1278,11 +1301,70 @@ function initFoundersHorizontalScroll(): void {
     if (counter) {
       counter.textContent = progress >= 0.45 ? '02 / 02' : '01 / 02';
     }
+    syncButtons(progress);
   };
 
   const onScroll = (): void => {
     if (!rafId) rafId = window.requestAnimationFrame(render);
   };
+
+  prevBtn?.addEventListener('click', () => scrollToFounder(0));
+  nextBtn?.addEventListener('click', () => scrollToFounder(1));
+
+  // Direct horizontal touch swipe on phones/tablets mapped seamlessly to vertical scroll position.
+  let touchStartX = 0;
+  let touchStartY = 0;
+  let trackingTouch = false;
+
+  viewport.addEventListener(
+    'touchstart',
+    (event) => {
+      if (event.touches.length !== 1) return;
+      const t = event.touches[0];
+      if (!t) return;
+      touchStartX = t.clientX;
+      touchStartY = t.clientY;
+      trackingTouch = true;
+    },
+    { passive: true },
+  );
+
+  viewport.addEventListener(
+    'touchend',
+    (event) => {
+      if (!trackingTouch || maxShift <= 4) return;
+      trackingTouch = false;
+      const t = event.changedTouches[0];
+      if (!t) return;
+      const dx = t.clientX - touchStartX;
+      const dy = t.clientY - touchStartY;
+      if (Math.abs(dx) > 36 && Math.abs(dx) > Math.abs(dy) * 1.25) {
+        if (dx < 0) scrollToFounder(1);
+        else scrollToFounder(0);
+      }
+    },
+    { passive: true },
+  );
+
+  // Horizontal trackpad / mouse-wheel swipe support.
+  let wheelLock = false;
+  viewport.addEventListener(
+    'wheel',
+    (event) => {
+      if (maxShift <= 4) return;
+      if (Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.25 && Math.abs(event.deltaX) > 12) {
+        event.preventDefault();
+        if (wheelLock) return;
+        wheelLock = true;
+        window.setTimeout(() => {
+          wheelLock = false;
+        }, 420);
+        if (event.deltaX > 0 && currentProgress < 0.85) scrollToFounder(1);
+        else if (event.deltaX < 0 && currentProgress > 0.15) scrollToFounder(0);
+      }
+    },
+    { passive: false },
+  );
 
   measure();
   render();

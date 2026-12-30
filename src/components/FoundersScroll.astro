@@ -41,11 +41,37 @@ const founders = [
           </h2>
         </div>
 
-        <div class="founders-h__progress" aria-hidden="true">
-          <span class="founders-h__counter tabular-nums" data-founders-counter>01 / 02</span>
-          <span class="founders-h__rail">
-            <span class="founders-h__fill" data-founders-fill></span>
-          </span>
+        <div class="founders-h__controls">
+          <div class="founders-h__arrows" role="group" aria-label="Switch co-founder">
+            <button
+              type="button"
+              class="founders-h__arrow"
+              data-founders-prev
+              aria-label="Show Manish Singh Chouhan"
+              disabled
+            >
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M10 3.5L5.5 8 10 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+            <button
+              type="button"
+              class="founders-h__arrow"
+              data-founders-next
+              aria-label="Show Yash Gupta"
+            >
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M6 3.5L10.5 8 6 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </button>
+          </div>
+
+          <div class="founders-h__progress" aria-hidden="true">
+            <span class="founders-h__counter tabular-nums" data-founders-counter>01 / 02</span>
+            <span class="founders-h__rail">
+              <span class="founders-h__fill" data-founders-fill></span>
+            </span>
+          </div>
         </div>
       </div>
 
@@ -86,7 +112,7 @@ const founders = [
       </div>
 
       <div class="sts-container founders-h__foot">
-        <span class="founders-h__hint">Scroll down to slide →</span>
+        <span class="founders-h__hint">Scroll or swipe →</span>
         <a class="sts-link founders-h__link" href="#book-call">Book a 1:1 call ↗</a>
       </div>
     </div>
