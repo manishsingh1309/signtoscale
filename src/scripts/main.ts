@@ -1333,53 +1333,33 @@ function initFoundersHorizontalScroll(): void {
   };
 
   // Mobile / Tablet (<= 860px): pure native horizontal carousel (zero sticky / black-screen risk),
-  // PLUS a one-shot downward-scroll handoff: if the user sees Manish and scrolls down without
-  // swiping horizontally first, smoothly glide horizontally to Yash once; the very next downward
-  // scroll continues straight down to "Ready to scale with our system?".
-  let mobileSeenYash = false;
+  // PLUS a clean bidirectional scroll handoff driven purely by actual scrollLeft position:
+  //   Down on Manish -> slide horizontally to Yash -> next down continues to Closing CTA.
+  //   Up on Yash     -> slide horizontally to Manish -> next up continues back to Interactive Example.
   let mobileTouchX = 0;
   let mobileTouchY = 0;
-  let mobileCheckGate = false;
+  let mobileCheckDir: 'down' | 'up' | null = null;
   let mobileGateCooldown = false;
 
-  const markYashSeen = (): void => {
-    mobileSeenYash = true;
-  };
-
   prevBtn?.addEventListener('click', () => goToFounder(0));
-  nextBtn?.addEventListener('click', () => {
-    markYashSeen();
-    goToFounder(1);
-  });
+  nextBtn?.addEventListener('click', () => goToFounder(1));
 
-  viewport.addEventListener(
-    'scroll',
-    () => {
-      if (prefersReduced || !desktopMQ.matches) {
-        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-        if (maxScroll > 16 && viewport.scrollLeft >= maxScroll * 0.55) {
-          mobileSeenYash = true;
-        }
-      }
-    },
-    { passive: true },
-  );
-
-  const isManishFramedInView = (): boolean => {
-    if (desktopMQ.matches || prefersReduced || mobileSeenYash || mobileGateCooldown) return false;
+  const getMobileGateDirection = (dir: 'down' | 'up'): boolean => {
+    if (desktopMQ.matches || prefersReduced || mobileGateCooldown) return false;
     const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    if (maxScroll <= 16 || viewport.scrollLeft > maxScroll * 0.25) return false;
+    if (maxScroll <= 16) return false;
     const r = section.getBoundingClientRect();
     const vh = window.innerHeight;
-    // Trigger once Manish's card is prominently on screen.
-    return r.top <= vh * 0.28 && r.bottom >= vh * 0.52;
+    const framed = r.top <= vh * 0.3 && r.bottom >= vh * 0.5;
+    if (!framed) return false;
+    if (dir === 'down') return viewport.scrollLeft < maxScroll * 0.25;
+    return viewport.scrollLeft > maxScroll * 0.75;
   };
 
-  const triggerSlideToYash = (): void => {
-    mobileSeenYash = true;
+  const slideMobileTo = (index: 0 | 1): void => {
     mobileGateCooldown = true;
     const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-    viewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    viewport.scrollTo({ left: index === 0 ? 0 : maxScroll, behavior: 'smooth' });
     window.setTimeout(() => {
       mobileGateCooldown = false;
     }, 520);
@@ -1393,7 +1373,9 @@ function initFoundersHorizontalScroll(): void {
       if (!t) return;
       mobileTouchX = t.clientX;
       mobileTouchY = t.clientY;
-      mobileCheckGate = isManishFramedInView();
+      if (getMobileGateDirection('down')) mobileCheckDir = 'down';
+      else if (getMobileGateDirection('up')) mobileCheckDir = 'up';
+      else mobileCheckDir = null;
     },
     { passive: true },
   );
@@ -1405,18 +1387,32 @@ function initFoundersHorizontalScroll(): void {
         event.preventDefault();
         return;
       }
-      if (!mobileCheckGate || event.touches.length !== 1) return;
+      if (!mobileCheckDir || event.touches.length !== 1) return;
       const t = event.touches[0];
       if (!t) return;
       const dx = t.clientX - mobileTouchX;
       const dy = t.clientY - mobileTouchY;
-      // Ignore horizontal swipes (native carousel handles them directly) and upward scrolls.
-      if (Math.abs(dx) > Math.abs(dy) || dy > -14) return;
-      mobileCheckGate = false;
-      event.preventDefault();
-      triggerSlideToYash();
+      // Leave horizontal swipes alone so the native scroll-snap carousel handles them directly.
+      if (Math.abs(dx) > Math.abs(dy)) return;
+      if (mobileCheckDir === 'down' && dy < -14) {
+        mobileCheckDir = null;
+        event.preventDefault();
+        slideMobileTo(1);
+      } else if (mobileCheckDir === 'up' && dy > 14) {
+        mobileCheckDir = null;
+        event.preventDefault();
+        slideMobileTo(0);
+      }
     },
     { passive: false },
+  );
+
+  window.addEventListener(
+    'touchend',
+    () => {
+      mobileCheckDir = null;
+    },
+    { passive: true },
   );
 
   window.addEventListener(
@@ -1424,12 +1420,16 @@ function initFoundersHorizontalScroll(): void {
     (event) => {
       if (desktopMQ.matches || prefersReduced) return;
       if (mobileGateCooldown) {
-        if (event.deltaY > 0) event.preventDefault();
+        event.preventDefault();
         return;
       }
-      if (event.deltaY > 12 && Math.abs(event.deltaY) > Math.abs(event.deltaX) && isManishFramedInView()) {
+      if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
+      if (event.deltaY > 12 && getMobileGateDirection('down')) {
         event.preventDefault();
-        triggerSlideToYash();
+        slideMobileTo(1);
+      } else if (event.deltaY < -12 && getMobileGateDirection('up')) {
+        event.preventDefault();
+        slideMobileTo(0);
       }
     },
     { passive: false },
