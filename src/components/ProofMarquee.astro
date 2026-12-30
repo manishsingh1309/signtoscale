@@ -1,109 +1,206 @@
 ---
-import { FOUNDER, MARQUEE_ITEMS, type MarqueeItem } from '../content/site';
+import { WORK } from '../content/site';
 
-function iconPath(icon: NonNullable<MarqueeItem['icon']>): string {
-  switch (icon) {
-    case 'page':
-      return 'M3.5 2.5h9a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-9a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1ZM2.5 6h11M6 9.5h4.5';
-    case 'checkout':
-      return 'M2.5 4.5h11a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM1.5 7.5h13';
-    case 'calendar':
-      return 'M3 3.5h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM2 6.5h12M5.5 2v2.5M10.5 2v2.5';
-    case 'message':
-      return 'M3 3.5h10a1 1 0 0 1 1 1v5.5a1 1 0 0 1-1 1H7l-3.5 2.5V11H3a1 1 0 0 1-1-1V4.5a1 1 0 0 1 1-1Z';
-    case 'funnel':
-      return 'M2.5 3.5h11L9.5 8.25v4l-3-1.5v-2.5L2.5 3.5Z';
-    case 'content':
-      return 'M4 3.5l8.5 4.5L4 12.5v-9Z';
-  }
+interface ProofSlide {
+  id: string;
+  title: string;
+  meta: string;
+  badge: string;
+  image: string;
+  alt: string;
+  width: number;
+  height: number;
 }
 
-const founderChips: readonly MarqueeItem[] = FOUNDER.people.map((person) => ({
-  avatar: person.avatar,
-  avatarAlt: person.alt,
-  title: person.name,
-  subtitle: 'Co-founder · SignToScale',
-}));
-
-const avatarItems = MARQUEE_ITEMS.filter((item) => Boolean(item.avatar));
-const iconItems = MARQUEE_ITEMS.filter((item) => !item.avatar);
-
-const row1: readonly MarqueeItem[] = [
-  ...avatarItems,
-  ...founderChips,
-  ...iconItems.slice(0, 1),
+const authenticSlides: readonly ProofSlide[] = [
+  {
+    id: 'ron-skydo-600',
+    title: '$600.00 USD',
+    meta: 'Ronald S Jones · Skydo Paid Total',
+    badge: 'Paid in full',
+    image: '/media/receipt-skydo-600.webp',
+    alt: 'Redacted Skydo dashboard showing USD 600.00 total paid by Ronald S Jones',
+    width: 760,
+    height: 300,
+  },
+  {
+    id: 'ron-paypal-300',
+    title: '$300.00 USD',
+    meta: 'Big Ron Jones LLC · PayPal · Oct 2026',
+    badge: 'ID redacted',
+    image: '/media/receipt-ron-300.webp',
+    alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
+    width: 720,
+    height: 484,
+  },
+  {
+    id: 'ron-paypal-610',
+    title: '$610.00 USD',
+    meta: 'Big Ron Jones LLC · PayPal · 01 Aug 2026',
+    badge: 'Completed',
+    image: '/media/receipt-ron-610.webp',
+    alt: 'Completed PayPal USD payment from Big Ron Jones LLC ($610.00 gross, $577.97 net)',
+    width: 720,
+    height: 480,
+  },
+  {
+    id: 'ron-paypal-rows',
+    title: 'Repeat USD Payments',
+    meta: 'Big Ron Jones LLC · PayPal Activity Log',
+    badge: 'Verified history',
+    image: '/media/receipt-ron-usd-rows.webp',
+    alt: 'Redacted PayPal activity log showing multiple completed USD payments from Big Ron Jones LLC',
+    width: 960,
+    height: 270,
+  },
 ];
 
-const row2: readonly MarqueeItem[] = iconItems.slice(1);
+const deliveredItems = [
+  'Paid trial & program checkout',
+  'Call booking calendar & reminders',
+  'Automated follow ups & coach alerts',
+] as const;
 ---
 
-<section class="marquee marquee--dual" aria-label="Results and systems">
-  <div class="marquee__dots" aria-hidden="true"></div>
-  <div class="col col--marquee">
-    <div class="marquee__viewport">
-      <div class="marquee__track marquee__track--left">
-        {[0, 1].map((dup) => (
-          <div class="marquee__group" aria-hidden={dup === 1 ? 'true' : undefined}>
-            {row1.map((item) => (
-              <div class="marquee-chip">
-                {item.avatar ? (
-                  <img
-                    class="marquee-chip__avatar"
-                    src={item.avatar}
-                    alt={dup === 1 ? '' : (item.avatarAlt ?? item.title)}
-                    width="34"
-                    height="34"
-                    loading="eager"
-                    decoding="async"
-                  />
-                ) : (
-                  <span class="marquee-chip__icon" aria-hidden="true">
-                    <svg viewBox="0 0 16 16" fill="none">
-                      <path
-                        d={iconPath(item.icon ?? 'page')}
-                        stroke="currentColor"
-                        stroke-width="1.35"
-                        stroke-linecap="round"
-                        stroke-linejoin="round"
-                      />
-                    </svg>
-                  </span>
-                )}
-                <span class="marquee-chip__text">
-                  <strong class="marquee-chip__title">{item.title}</strong>
-                  <span class="marquee-chip__sub">{item.subtitle}</span>
-                </span>
-              </div>
-            ))}
-          </div>
-        ))}
-      </div>
+<section id="proof" class="proof-ed sts-section" aria-labelledby="proof-heading">
+  <div class="sts-container">
+    <hr class="sts-divider proof-ed__top-rule" />
+
+    <div class="proof-ed__head">
+      <h2 id="proof-heading" class="proof-ed__title">
+        Who we’ve <em class="font-accent-italic proof-ed__serif">worked with.</em>
+      </h2>
     </div>
 
-    <div class="marquee__viewport marquee__viewport--second">
-      <div class="marquee__track marquee__track--right">
-        {[0, 1].map((dup) => (
-          <div class="marquee__group" aria-hidden={dup === 1 ? 'true' : undefined}>
-            {row2.map((item) => (
-              <div class="marquee-chip marquee-chip--quiet">
-                <span class="marquee-chip__icon" aria-hidden="true">
-                  <svg viewBox="0 0 16 16" fill="none">
-                    <path
-                      d={iconPath(item.icon ?? 'page')}
-                      stroke="currentColor"
-                      stroke-width="1.35"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                    />
-                  </svg>
-                </span>
-                <span class="marquee-chip__text">
-                  <strong class="marquee-chip__title">{item.title}</strong>
-                  <span class="marquee-chip__sub">{item.subtitle}</span>
-                </span>
-              </div>
-            ))}
+    <article class="proof-feature">
+      <div class="proof-feature__media">
+        <img
+          class="proof-feature__photo"
+          src={WORK.clientPhoto}
+          alt={`${WORK.clientName}, Online Strength Coach`}
+          width="760"
+          height="440"
+          loading="eager"
+          decoding="sync"
+        />
+      </div>
+
+      <div class="proof-feature__body">
+        <div class="proof-feature__identity">
+          <img
+            class="proof-feature__avatar"
+            src={WORK.clientAvatar}
+            alt={WORK.clientName}
+            width="48"
+            height="48"
+            loading="eager"
+            decoding="async"
+          />
+          <div>
+            <p class="proof-feature__name">{WORK.clientName}</p>
+            <p class="proof-feature__niche">
+              Online Strength Coach ·{' '}
+              <a
+                class="sts-link"
+                href={WORK.clientProfileUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {WORK.clientHandle}
+              </a>
+            </p>
           </div>
+        </div>
+
+        <p class="proof-feature__copy">
+          We helped Big Ron Jones connect his coaching offers, paid trials, bookings and automated follow ups into one complete sales system.
+        </p>
+
+        <dl class="proof-feature__stats">
+          <div class="proof-feature__stat">
+            <dt>Verified audience</dt>
+            <dd class="tabular-nums">559k</dd>
+          </div>
+          <div class="proof-feature__stat">
+            <dt>System outcome</dt>
+            <dd class="tabular-nums text-accent">4x revenue</dd>
+          </div>
+        </dl>
+
+        <ul class="proof-feature__delivered" aria-label="System components delivered">
+          {deliveredItems.map((item) => (
+            <li>
+              <svg class="proof-feature__check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <path d="M3.5 8.5 6.5 11.5 12.5 4.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span>{item}</span>
+            </li>
+          ))}
+        </ul>
+
+        <div class="proof-feature__footer">
+          <a class="sts-link proof-feature__link" href="/receipts">
+            View all redacted receipts →
+          </a>
+        </div>
+      </div>
+    </article>
+
+    <div class="proof-showcase" data-proof-showcase>
+      <div class="proof-showcase__bar">
+        <p class="proof-showcase__label">
+          Authentic redacted payment records from this engagement
+        </p>
+        <div class="proof-showcase__controls" aria-label="Scroll client work">
+          <button
+            type="button"
+            class="proof-showcase__btn"
+            data-proof-prev
+            aria-label="Previous record"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M12.5 8h-9M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+          <button
+            type="button"
+            class="proof-showcase__btn"
+            data-proof-next
+            aria-label="Next record"
+          >
+            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M3.5 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div
+        class="proof-showcase__track"
+        data-proof-track
+        tabindex="0"
+        aria-label="Redacted payment records for Big Ron Jones"
+      >
+        {authenticSlides.map((slide) => (
+          <figure class="proof-slide">
+            <div class="proof-slide__frame">
+              <img
+                src={slide.image}
+                alt={slide.alt}
+                width={slide.width}
+                height={slide.height}
+                loading="eager"
+                decoding="async"
+              />
+            </div>
+            <figcaption class="proof-slide__caption">
+              <div>
+                <p class="proof-slide__title tabular-nums">{slide.title}</p>
+                <p class="proof-slide__meta">{slide.meta}</p>
+              </div>
+              <span class="proof-slide__badge">{slide.badge}</span>
+            </figcaption>
+          </figure>
         ))}
       </div>
     </div>

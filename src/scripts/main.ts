@@ -897,9 +897,76 @@ function initHeaderScrollState(): void {
   window.addEventListener('scroll', sync, { passive: true });
 }
 
+function initProofShowcase(): void {
+  const root = document.querySelector<HTMLElement>('[data-proof-showcase]');
+  const track = root?.querySelector<HTMLElement>('[data-proof-track]');
+  const prevBtn = root?.querySelector<HTMLButtonElement>('[data-proof-prev]');
+  const nextBtn = root?.querySelector<HTMLButtonElement>('[data-proof-next]');
+  if (!root || !track || !prevBtn || !nextBtn) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isDesktop = (): boolean => window.matchMedia('(min-width: 900px)').matches;
+
+  const getStep = (): number => {
+    const first = track.querySelector<HTMLElement>('.proof-slide');
+    if (!first) return 380;
+    const style = window.getComputedStyle(track);
+    const gap = parseFloat(style.columnGap || style.gap || '20') || 20;
+    return first.getBoundingClientRect().width + gap;
+  };
+
+  const syncButtons = (): void => {
+    const maxScroll = Math.max(0, track.scrollWidth - track.clientWidth);
+    prevBtn.disabled = track.scrollLeft <= 2;
+    nextBtn.disabled = track.scrollLeft >= maxScroll - 2;
+  };
+
+  prevBtn.addEventListener('click', () => {
+    track.scrollBy({ left: -getStep(), behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  nextBtn.addEventListener('click', () => {
+    track.scrollBy({ left: getStep(), behavior: prefersReduced ? 'auto' : 'smooth' });
+  });
+
+  track.addEventListener('scroll', syncButtons, { passive: true });
+  window.addEventListener('resize', syncButtons, { passive: true });
+
+  let paused = false;
+  root.addEventListener('mouseenter', () => {
+    paused = true;
+  });
+  root.addEventListener('mouseleave', () => {
+    paused = false;
+  });
+  root.addEventListener('focusin', () => {
+    paused = true;
+  });
+  root.addEventListener('focusout', () => {
+    paused = false;
+  });
+
+  if (!prefersReduced) {
+    const timer = window.setInterval(() => {
+      if (paused || !isDesktop()) return;
+      const maxScroll = track.scrollWidth - track.clientWidth;
+      if (maxScroll <= 4) return;
+      if (track.scrollLeft >= maxScroll - 4) {
+        track.scrollTo({ left: 0, behavior: 'smooth' });
+      } else {
+        track.scrollBy({ left: getStep(), behavior: 'smooth' });
+      }
+    }, 4500);
+    window.addEventListener('beforeunload', () => window.clearInterval(timer));
+  }
+
+  syncButtons();
+}
+
 function init(): void {
   initMobileNav();
   initHeaderScrollState();
+  initProofShowcase();
   initHeroVideo();
   initGlowStepCycle();
   initReceiptScrollFocus();
