@@ -7,13 +7,25 @@ interface Props {
 
 const { showNav = true } = Astro.props;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
+
+const navItems = [
+  { label: 'Results', href: isHome ? '#work' : '/#work' },
+  { label: 'Our System', href: isHome ? '#example' : '/#example' },
+  { label: 'About', href: isHome ? '#closing-heading' : '/#closing-heading' },
+  { label: 'FAQ', href: isHome ? '#faq' : '/#faq' },
+] as const;
+
+const ctaHref = isHome ? '#book-call' : '/book';
 ---
 
-<header class={`site-header${isHome ? '' : ' site-header--sub'}${showNav ? '' : ' site-header--minimal'}`} data-site-header>
-  <div class="site-header__pill">
-    <a class="wordmark" href="/" aria-label={SITE_META.brandFull}>
+<header
+  class={`sts-header${isHome ? '' : ' sts-header--sub'}`}
+  data-site-header
+>
+  <div class="sts-container sts-header__inner">
+    <a class="sts-header__brand" href="/" aria-label={SITE_META.brandFull}>
       <img
-        class="wordmark__logo"
+        class="sts-header__logo"
         src="/media/logo-mark.webp"
         alt=""
         width="22"
@@ -21,23 +33,44 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
         loading="eager"
         decoding="async"
       />
-      <span>{SITE_META.brandPrefix}<span class="accent-green">{SITE_META.brandAccent}</span></span>
+      <span>{SITE_META.brandPrefix}<span class="text-accent">{SITE_META.brandAccent}</span></span>
     </a>
 
     {showNav && (
-      <nav class="site-nav" aria-label="Primary">
-        <a class="site-nav__link" href={isHome ? '#work' : '/#work'}>Results</a>
-        <a class="site-nav__link" href={isHome ? '#receipts' : '/receipts'}>Payouts</a>
-        <a class="site-nav__link" href={isHome ? '#process' : '/#process'}>Process</a>
-        <a class="site-nav__link" href={isHome ? '#faq' : '/#faq'}>FAQ</a>
+      <nav class="sts-header__nav" aria-label="Primary">
+        {navItems.map((item) => (
+          <a class="sts-header__link" href={item.href}>{item.label}</a>
+        ))}
       </nav>
     )}
 
-    <a class="btn btn--primary btn--nav btn--glow" href={isHome ? '#book-call' : '/book'}>
-      <span>Book a call</span>
-      <svg class="btn__icon" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-        <path d="M3.25 8h9.5M8.75 4l4 4-4 4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" />
-      </svg>
-    </a>
+    <div class="sts-header__actions">
+      <a class="sts-btn sts-btn--primary sts-header__cta" href={ctaHref}>
+        <span>Book a Call</span>
+      </a>
+
+      {showNav && (
+        <button
+          type="button"
+          class="sts-header__menu-btn"
+          data-mobile-menu-btn
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open menu"
+        >
+          <span class="sts-header__menu-lines" aria-hidden="true"></span>
+        </button>
+      )}
+    </div>
   </div>
+
+  {showNav && (
+    <div id="mobile-nav" class="sts-mobile-nav" data-mobile-nav hidden>
+      <nav class="sts-container sts-mobile-nav__inner" aria-label="Mobile">
+        {navItems.map((item) => (
+          <a class="sts-mobile-nav__link" href={item.href} data-mobile-nav-link>{item.label}</a>
+        ))}
+      </nav>
+    </div>
+  )}
 </header>

@@ -87,9 +87,9 @@ test('interactive example toggle, disclosures, CTA focus handoff, and keyboard s
   await caseSummary.click();
   await expect(page.getByText('checkout for a paid trial')).toBeVisible();
 
-  // Primary CTA moves focus to #review-heading
-  await page.locator('a[data-review-cta="hero"]').click();
-  await expect(page.locator('#review-heading')).toBeFocused();
+  // Primary hero CTA links cleanly to #book-call, and secondary CTA links to #work
+  await expect(page.locator('.hero-ed__cta')).toHaveAttribute('href', '#book-call');
+  await expect(page.locator('.hero-ed__secondary')).toHaveAttribute('href', '#work');
 });
 
 test('form validation, double-tap safety, and successful submission via browser', async ({

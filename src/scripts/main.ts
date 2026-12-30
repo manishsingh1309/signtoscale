@@ -860,6 +860,33 @@ function initGlowStepCycle(): void {
   }
 }
 
+function initMobileNav(): void {
+  const btn = document.querySelector<HTMLButtonElement>('[data-mobile-menu-btn]');
+  const panel = document.querySelector<HTMLElement>('[data-mobile-nav]');
+  if (!btn || !panel) return;
+
+  const setOpen = (open: boolean): void => {
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+    panel.hidden = !open;
+  };
+
+  btn.addEventListener('click', () => {
+    setOpen(panel.hidden);
+  });
+
+  panel.querySelectorAll<HTMLAnchorElement>('[data-mobile-nav-link]').forEach((link) => {
+    link.addEventListener('click', () => setOpen(false));
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && !panel.hidden) {
+      setOpen(false);
+      btn.focus();
+    }
+  });
+}
+
 function initHeaderScrollState(): void {
   const header = document.querySelector<HTMLElement>('[data-site-header]');
   if (!header) return;
@@ -871,6 +898,7 @@ function initHeaderScrollState(): void {
 }
 
 function init(): void {
+  initMobileNav();
   initHeaderScrollState();
   initHeroVideo();
   initGlowStepCycle();
