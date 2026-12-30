@@ -3446,12 +3446,13 @@ html {
 }
 
 .sts-header__menu-btn {
+  position: relative;
   display: none;
-  inline-size: 38px;
-  block-size: 38px;
+  inline-size: 32px;
+  block-size: 32px;
   align-items: center;
   justify-content: center;
-  border-radius: 10px;
+  border-radius: 9px;
   border: 1px solid rgba(245, 247, 245, 0.14);
   background: rgba(17, 21, 18, 0.65);
   color: var(--text);
@@ -3477,42 +3478,60 @@ html {
   color: var(--green);
 }
 
-.sts-header__menu-lines {
-  position: relative;
-  display: block;
-  inline-size: 16px;
-  block-size: 10px;
+.sts-header__menu-dots {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 3px;
+  transition: opacity 180ms var(--ease-editorial), transform 200ms var(--ease-editorial);
 }
 
-.sts-header__menu-lines::before,
-.sts-header__menu-lines::after {
+.sts-header__menu-dots span {
+  display: block;
+  inline-size: 3px;
+  block-size: 3px;
+  border-radius: 999px;
+  background-color: currentColor;
+}
+
+.sts-header__menu-close {
+  position: absolute;
+  inline-size: 13px;
+  block-size: 13px;
+  opacity: 0;
+  transform: scale(0.75) rotate(-25deg);
+  transition: opacity 180ms var(--ease-editorial), transform 220ms var(--ease-editorial);
+}
+
+.sts-header__menu-close::before,
+.sts-header__menu-close::after {
   content: "";
   position: absolute;
   inset-inline: 0;
+  inset-block-start: 50%;
   block-size: 1.5px;
+  margin-block-start: -0.75px;
   background-color: currentColor;
   border-radius: 2px;
-  transition:
-    transform 240ms var(--ease-editorial),
-    inset-block-start 240ms var(--ease-editorial);
 }
 
-.sts-header__menu-lines::before {
-  inset-block-start: 1.5px;
-}
-
-.sts-header__menu-lines::after {
-  inset-block-start: 7.5px;
-}
-
-.sts-header__menu-btn[aria-expanded="true"] .sts-header__menu-lines::before {
-  inset-block-start: 4.25px;
+.sts-header__menu-close::before {
   transform: rotate(45deg);
 }
 
-.sts-header__menu-btn[aria-expanded="true"] .sts-header__menu-lines::after {
-  inset-block-start: 4.25px;
+.sts-header__menu-close::after {
   transform: rotate(-45deg);
+}
+
+.sts-header__menu-btn[aria-expanded="true"] .sts-header__menu-dots {
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.sts-header__menu-btn[aria-expanded="true"] .sts-header__menu-close {
+  opacity: 1;
+  transform: scale(1) rotate(0deg);
 }
 
 body.is-mobile-nav-open {
@@ -3779,8 +3798,8 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   }
 
   .sts-header__menu-btn {
-    inline-size: 36px;
-    block-size: 36px;
+    inline-size: 30px;
+    block-size: 30px;
   }
 }
 
