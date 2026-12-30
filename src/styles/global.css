@@ -3484,19 +3484,20 @@ html {
   color: var(--green);
 }
 
-.sts-header__menu-dots {
+.sts-header__menu-bars {
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 3px;
+  inline-size: 14px;
   transition: opacity 180ms var(--ease-editorial), transform 200ms var(--ease-editorial);
 }
 
-.sts-header__menu-dots span {
+.sts-header__menu-bars span {
   display: block;
-  inline-size: 3px;
-  block-size: 3px;
+  inline-size: 100%;
+  block-size: 1.5px;
   border-radius: 999px;
   background-color: currentColor;
 }
@@ -3530,7 +3531,7 @@ html {
   transform: rotate(-45deg);
 }
 
-.sts-header__menu-btn[aria-expanded="true"] .sts-header__menu-dots {
+.sts-header__menu-btn[aria-expanded="true"] .sts-header__menu-bars {
   opacity: 0;
   transform: scale(0.7);
 }
@@ -4890,7 +4891,7 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   display: flex;
   inline-size: max-content;
   overflow: visible;
-  animation: proofMarqueeGlide 26s linear infinite;
+  animation: proofMarqueeGlide 17s linear infinite;
   will-change: transform;
   transform: translate3d(0, 0, 0);
   backface-visibility: hidden;
@@ -4927,7 +4928,7 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   }
 
   .proof-marquee__track {
-    animation-duration: 24s;
+    animation-duration: 15s;
   }
 
   .proof-marquee__group {
