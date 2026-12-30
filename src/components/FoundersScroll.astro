@@ -8,9 +8,8 @@ const founders = [
     role: 'Co-founder · Growth, Strategy & Funnels',
     avatar: FOUNDER.people[0].avatar,
     alt: FOUNDER.people[0].alt,
-    quote:
-      'I lead growth, offer clarity, content direction and full end-to-end funnel execution for coaches. From positioning to booked calls and paid programs, I make sure every step turns attention into paying clients.',
-    tags: ['Growth & Strategy', 'Funnel Architecture', 'End-to-End Execution'],
+    bio: 'I handle growth, offer clarity and end-to-end funnels so coaches turn attention into booked calls and paid clients.',
+    tags: ['Growth & Strategy', 'Funnels', 'End-to-End'],
     tone: 'green',
   },
   {
@@ -19,9 +18,8 @@ const founders = [
     role: 'Co-founder · Systems & Automation',
     avatar: FOUNDER.people[1].avatar,
     alt: FOUNDER.people[1].alt,
-    quote:
-      'I build the technical backbone behind SignToScale. From automated follow-up workflows and booking pipelines to integrations and tracking, I make sure your coaching systems run smoothly behind the scenes.',
-    tags: ['Technical Systems', 'Automation Workflows', 'Integrations'],
+    bio: 'I build the automated workflows, booking pipelines and integrations that keep every client system running smoothly.',
+    tags: ['Technical Systems', 'Automation', 'Workflows'],
     tone: 'dark',
   },
 ] as const;
@@ -55,37 +53,32 @@ const founders = [
         <div class="founders-h__track" data-founders-track>
           {founders.map((person) => (
             <article class={`founder-card founder-card--${person.tone}`}>
-              <div class="founder-card__top">
+              <div class="founder-card__media">
+                <img
+                  class="founder-card__portrait"
+                  src={person.avatar}
+                  alt={person.alt}
+                  width="320"
+                  height="320"
+                  loading="eager"
+                  decoding="sync"
+                />
                 <span class="founder-card__index tabular-nums">{person.index}</span>
-                <span class="founder-card__role">{person.role}</span>
               </div>
 
               <div class="founder-card__body">
-                <div class="founder-card__portrait-wrap">
-                  <img
-                    class="founder-card__portrait"
-                    src={person.avatar}
-                    alt={person.alt}
-                    width="180"
-                    height="180"
-                    loading="eager"
-                    decoding="sync"
-                  />
+                <div class="founder-card__id">
+                  <p class="founder-card__role">{person.role}</p>
+                  <h3 class="founder-card__name">{person.name}</h3>
                 </div>
 
-                <div class="founder-card__copy">
-                  <div class="founder-card__id">
-                    <h3 class="founder-card__name">{person.name}</h3>
-                    <p class="founder-card__role-mobile">{person.role}</p>
-                  </div>
-                  <blockquote class="founder-card__quote">“{person.quote}”</blockquote>
+                <p class="founder-card__bio">{person.bio}</p>
 
-                  <ul class="founder-card__tags" aria-label="Focus areas">
-                    {person.tags.map((tag) => (
-                      <li>{tag}</li>
-                    ))}
-                  </ul>
-                </div>
+                <ul class="founder-card__tags" aria-label="Focus areas">
+                  {person.tags.map((tag) => (
+                    <li>{tag}</li>
+                  ))}
+                </ul>
               </div>
             </article>
           ))}

@@ -1235,17 +1235,25 @@ function initFoundersHorizontalScroll(): void {
   const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (prefersReduced) return;
 
+  const sticky = section.querySelector<HTMLElement>('.founders-h__sticky');
+  if (!sticky) return;
+
   let maxShift = 0;
   let rafId = 0;
 
   const measure = (): void => {
-    // Compute exact horizontal travel from card 01 centered to card 02 centered.
     const extraScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
     maxShift = extraScroll;
-    // Give comfortable vertical scroll travel (minimum ~380px) so the slide feels deliberate and silky.
-    const travel = Math.max(extraScroll, Math.round(window.innerHeight * 0.65));
-    spacer.style.height = maxShift > 4 ? `calc(100svh + ${travel}px)` : 'auto';
-    section.classList.toggle('is-pinned', maxShift > 4);
+    if (maxShift > 4) {
+      section.classList.add('is-pinned');
+      // Match spacer height to ACTUAL sticky block height so zero dead gap appears on mobile or desktop.
+      const stickyH = sticky.offsetHeight || window.innerHeight;
+      const travel = Math.max(extraScroll, Math.round(Math.min(window.innerHeight * 0.55, 520)));
+      spacer.style.height = `${stickyH + travel}px`;
+    } else {
+      section.classList.remove('is-pinned');
+      spacer.style.height = 'auto';
+    }
   };
 
   const render = (): void => {
@@ -1256,15 +1264,15 @@ function initFoundersHorizontalScroll(): void {
       return;
     }
 
+    const stickyH = sticky.offsetHeight || window.innerHeight;
     const rect = spacer.getBoundingClientRect();
-    const scrollable = Math.max(1, spacer.offsetHeight - window.innerHeight);
+    const scrollable = Math.max(1, spacer.offsetHeight - stickyH);
     const raw = -rect.top / scrollable;
     const progress = Math.min(1, Math.max(0, raw));
     const offsetX = progress * maxShift;
 
     track.style.transform = `translate3d(-${offsetX.toFixed(2)}px, 0, 0)`;
     if (fill) {
-      // Fill starts slightly visible (50% for card 01) and sweeps smoothly to 100% on card 02.
       fill.style.transform = `scaleX(${(0.5 + progress * 0.5).toFixed(4)})`;
     }
     if (counter) {
