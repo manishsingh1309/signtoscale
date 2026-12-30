@@ -5518,6 +5518,31 @@ body.is-mobile-nav-open .mobile-sticky-cta {
   }
 }
 
+/* Clean sticky-header scroll offsets for in-page navigation (including no-JS) */
+#proof,
+#book-call,
+#review,
+#example,
+#faq,
+#closing-heading {
+  scroll-margin-top: 76px;
+}
+
+#founders {
+  scroll-margin-top: 0;
+}
+
+@media (max-width: 820px) {
+  #proof,
+  #book-call,
+  #review,
+  #example,
+  #faq,
+  #closing-heading {
+    scroll-margin-top: 60px;
+  }
+}
+
 /* ==========================================================================
    Arkyniq-style Sticky Vertical-to-Horizontal Co-Founders Showcase
    ========================================================================== */

@@ -18,6 +18,15 @@ export default defineConfig({
   integrations: [
     sitemap({
       filter: (page) => !page.includes('/review/submitted') && !page.includes('/404'),
+      serialize(item) {
+        // Match <link rel="canonical"> (no trailing slash on subpages; keep root '/').
+        const u = new URL(item.url);
+        if (u.pathname.length > 1 && u.pathname.endsWith('/')) {
+          u.pathname = u.pathname.slice(0, -1);
+          item.url = u.toString();
+        }
+        return item;
+      },
     }),
   ],
   vite: {

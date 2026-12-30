@@ -25,6 +25,83 @@ function generateSubmissionKey(): string {
   return `sub_${Array.from(bytes, (b) => b.toString(16).padStart(2, '0')).join('')}`;
 }
 
+let activeLenis: Lenis | null = null;
+
+function getSectionOffset(targetId: string): number {
+  if (targetId === 'founders') return 0;
+  const header = document.querySelector<HTMLElement>('[data-site-header]');
+  const h = header?.getBoundingClientRect().height ?? 68;
+  return -(Math.round(h) + 8);
+}
+
+function scrollToSectionClean(target: HTMLElement, targetId: string, instant = false): void {
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const offset = getSectionOffset(targetId);
+  if (activeLenis && !prefersReduced && !instant) {
+    activeLenis.scrollTo(target, { offset, duration: 0.9 });
+  } else {
+    const top = Math.max(0, target.getBoundingClientRect().top + window.scrollY + offset);
+    window.scrollTo({ top, behavior: prefersReduced || instant ? 'auto' : 'smooth' });
+  }
+}
+
+function stripUrlHash(): void {
+  if (!window.location.hash || !history.replaceState) return;
+  history.replaceState(null, '', window.location.pathname + window.location.search);
+}
+
+function initCleanSectionLinks(): void {
+  const handleHash = (): void => {
+    const incomingHash = window.location.hash.replace(/^#/, '');
+    if (!incomingHash || incomingHash === 'main-content') return;
+    const target = document.getElementById(incomingHash);
+    if (target) {
+      window.requestAnimationFrame(() => {
+        scrollToSectionClean(target, incomingHash, true);
+        stripUrlHash();
+      });
+    } else {
+      stripUrlHash();
+    }
+  };
+
+  // Handle incoming hash on initial load AND same-document hashchange (e.g. Back/Forward or URL edit).
+  handleHash();
+  window.addEventListener('hashchange', handleHash);
+
+  document.addEventListener('click', (event) => {
+    const anchor = (event.target as Element | null)?.closest?.<HTMLAnchorElement>('a[href]');
+    if (!anchor) return;
+    if (anchor.hasAttribute('data-review-cta')) return;
+    if (anchor.target && anchor.target !== '_self') return;
+    if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+    const rawHref = anchor.getAttribute('href') ?? '';
+    let targetId = '';
+
+    if (rawHref.startsWith('#') && rawHref.length > 1) {
+      targetId = rawHref.slice(1);
+    } else if (
+      rawHref.startsWith('/#') &&
+      rawHref.length > 2 &&
+      (window.location.pathname === '/' || window.location.pathname === '')
+    ) {
+      targetId = rawHref.slice(2);
+    } else {
+      return;
+    }
+
+    if (targetId === 'main-content') return;
+
+    const target = document.getElementById(targetId);
+    if (!target) return;
+
+    event.preventDefault();
+    scrollToSectionClean(target, targetId);
+    stripUrlHash();
+  });
+}
+
 function initCtaFocusHandoff(): void {
   const ctas = document.querySelectorAll<HTMLAnchorElement>('a[data-review-cta]');
   const reviewHeading = document.getElementById('review-heading');
@@ -43,14 +120,8 @@ function initCtaFocusHandoff(): void {
       if (!reviewSection) return;
 
       event.preventDefault();
-      const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-      reviewSection.scrollIntoView({
-        behavior: prefersReduced ? 'auto' : 'smooth',
-        block: 'start',
-      });
-      if (history.replaceState) {
-        history.replaceState(null, '', '#review');
-      }
+      scrollToSectionClean(reviewSection, 'review');
+      stripUrlHash();
       // Move focus to heading cleanly after triggering scroll.
       reviewHeading.focus({ preventScroll: true });
     });
@@ -690,6 +761,7 @@ function initParallaxAndMotion(): void {
     duration: 1.05,
     smoothWheel: true,
   });
+  activeLenis = lenis;
   lenis.on('scroll', ScrollTrigger.update);
   const raf = (time: number): void => {
     lenis.raf(time * 1000);
@@ -788,6 +860,7 @@ function initParallaxAndMotion(): void {
   window.addEventListener('beforeunload', () => {
     gsap.ticker.remove(raf);
     lenis.destroy();
+    activeLenis = null;
   });
 }
 
@@ -1233,6 +1306,7 @@ function init(): void {
   initGlowStepCycle();
   initReceiptScrollFocus();
   initParallaxAndMotion();
+  initCleanSectionLinks();
   initCtaFocusHandoff();
   initInteractiveExample();
   initOptionalWalkthrough();
