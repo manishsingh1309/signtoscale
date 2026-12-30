@@ -3,9 +3,10 @@ import { SITE_META } from '../content/site';
 
 interface Props {
   showNav?: boolean;
+  hideMobileCta?: boolean;
 }
 
-const { showNav = true } = Astro.props;
+const { showNav = true, hideMobileCta = false } = Astro.props;
 const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 
 const navItems = [
@@ -45,7 +46,10 @@ const ctaHref = isHome ? '#book-call' : '/book';
     )}
 
     <div class="sts-header__actions">
-      <a class="sts-btn sts-btn--primary sts-header__cta" href={ctaHref}>
+      <a
+        class={`sts-btn sts-btn--primary sts-header__cta${hideMobileCta ? ' sts-header__cta--hide-mobile' : ''}`}
+        href={ctaHref}
+      >
         <span>Book a Call</span>
       </a>
 

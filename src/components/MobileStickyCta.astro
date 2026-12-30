@@ -1,0 +1,12 @@
+---
+const pathname = Astro.url.pathname.replace(/\/+$/, '') || '/';
+const isHome = pathname === '/';
+const href = isHome ? '#book-call' : '/book';
+---
+
+<div class="mobile-sticky-cta" data-mobile-sticky-cta>
+  <a class="sts-btn sts-btn--primary mobile-sticky-cta__btn" href={href}>
+    <span>Book Your Free Funnel Audit</span>
+    <span class="mobile-sticky-cta__arrow" aria-hidden="true">↗</span>
+  </a>
+</div>
