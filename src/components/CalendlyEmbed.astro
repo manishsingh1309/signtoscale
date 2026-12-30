@@ -3,7 +3,7 @@ import { FOUNDER } from '../content/site';
 import { getPublicConfig } from '../lib/config';
 
 const config = getPublicConfig();
-const calendlyEmbedUrl = `${config.calendarUrl}?hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111512&text_color=f5f7f5&primary_color=96ff1a`;
+const calendlyEmbedUrl = `${config.calendarUrl}?hide_event_type_details=1&hide_landing_page_details=1&hide_gdpr_banner=1&background_color=111512&text_color=f5f7f5&primary_color=96ff1a`;
 
 const callPoints = [
   'Pinpoint where Instagram leads drop off',
@@ -83,6 +83,14 @@ const callPoints = [
           loading="lazy"
         ></iframe>
       </div>
+
+      <p class="book-ed__fallback book-ed__fallback--mobile">
+        <a class="sts-link" href="/book">Open full booking page</a>
+        <span aria-hidden="true"> · </span>
+        <a class="sts-link" href={config.calendarUrl} target="_blank" rel="noopener noreferrer">
+          Open Calendly ↗
+        </a>
+      </p>
     </div>
   </div>
 </section>
