@@ -1332,58 +1332,108 @@ function initFoundersHorizontalScroll(): void {
     else window.scrollTo({ top: targetY, behavior: 'smooth' });
   };
 
-  // Subtle one-time mobile reveal: when scrolling down to Manish without swiping,
-  // smoothly slide to Yash once so visitors naturally see both co-founders (zero sticky/black-screen risk).
-  let mobileInteracted = false;
-  let mobileAutoSlid = false;
-  let mobileAutoTimer: number | null = null;
+  // Mobile / Tablet (<= 860px): pure native horizontal carousel (zero sticky / black-screen risk),
+  // PLUS a one-shot downward-scroll handoff: if the user sees Manish and scrolls down without
+  // swiping horizontally first, smoothly glide horizontally to Yash once; the very next downward
+  // scroll continues straight down to "Ready to scale with our system?".
+  let mobileSeenYash = false;
+  let mobileTouchX = 0;
+  let mobileTouchY = 0;
+  let mobileCheckGate = false;
+  let mobileGateCooldown = false;
 
-  const cancelMobileAuto = (): void => {
-    mobileInteracted = true;
-    if (mobileAutoTimer !== null) {
-      window.clearTimeout(mobileAutoTimer);
-      mobileAutoTimer = null;
-    }
+  const markYashSeen = (): void => {
+    mobileSeenYash = true;
   };
 
-  prevBtn?.addEventListener('click', () => {
-    cancelMobileAuto();
-    goToFounder(0);
-  });
+  prevBtn?.addEventListener('click', () => goToFounder(0));
   nextBtn?.addEventListener('click', () => {
-    cancelMobileAuto();
+    markYashSeen();
     goToFounder(1);
   });
-  viewport.addEventListener('touchstart', cancelMobileAuto, { passive: true });
-  viewport.addEventListener('pointerdown', cancelMobileAuto, { passive: true });
 
-  if (!prefersReduced && typeof IntersectionObserver !== 'undefined') {
-    const mobileRevealObserver = new IntersectionObserver(
-      (entries) => {
-        if (desktopMQ.matches || mobileInteracted || mobileAutoSlid) return;
-        const entry = entries[0];
-        if (!entry) return;
-        if (entry.isIntersecting) {
-          if (mobileAutoTimer === null) {
-            mobileAutoTimer = window.setTimeout(() => {
-              mobileAutoTimer = null;
-              if (desktopMQ.matches || mobileInteracted || mobileAutoSlid) return;
-              const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
-              if (maxScroll > 16 && viewport.scrollLeft < maxScroll * 0.2) {
-                mobileAutoSlid = true;
-                viewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
-              }
-            }, 1800);
-          }
-        } else if (mobileAutoTimer !== null) {
-          window.clearTimeout(mobileAutoTimer);
-          mobileAutoTimer = null;
+  viewport.addEventListener(
+    'scroll',
+    () => {
+      if (prefersReduced || !desktopMQ.matches) {
+        const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+        if (maxScroll > 16 && viewport.scrollLeft >= maxScroll * 0.55) {
+          mobileSeenYash = true;
         }
-      },
-      { threshold: 0.65 },
-    );
-    mobileRevealObserver.observe(section);
-  }
+      }
+    },
+    { passive: true },
+  );
+
+  const isManishFramedInView = (): boolean => {
+    if (desktopMQ.matches || prefersReduced || mobileSeenYash || mobileGateCooldown) return false;
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    if (maxScroll <= 16 || viewport.scrollLeft > maxScroll * 0.25) return false;
+    const r = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    // Trigger once Manish's card is prominently on screen.
+    return r.top <= vh * 0.28 && r.bottom >= vh * 0.52;
+  };
+
+  const triggerSlideToYash = (): void => {
+    mobileSeenYash = true;
+    mobileGateCooldown = true;
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    viewport.scrollTo({ left: maxScroll, behavior: 'smooth' });
+    window.setTimeout(() => {
+      mobileGateCooldown = false;
+    }, 520);
+  };
+
+  window.addEventListener(
+    'touchstart',
+    (event) => {
+      if (event.touches.length !== 1) return;
+      const t = event.touches[0];
+      if (!t) return;
+      mobileTouchX = t.clientX;
+      mobileTouchY = t.clientY;
+      mobileCheckGate = isManishFramedInView();
+    },
+    { passive: true },
+  );
+
+  window.addEventListener(
+    'touchmove',
+    (event) => {
+      if (mobileGateCooldown && !desktopMQ.matches) {
+        event.preventDefault();
+        return;
+      }
+      if (!mobileCheckGate || event.touches.length !== 1) return;
+      const t = event.touches[0];
+      if (!t) return;
+      const dx = t.clientX - mobileTouchX;
+      const dy = t.clientY - mobileTouchY;
+      // Ignore horizontal swipes (native carousel handles them directly) and upward scrolls.
+      if (Math.abs(dx) > Math.abs(dy) || dy > -14) return;
+      mobileCheckGate = false;
+      event.preventDefault();
+      triggerSlideToYash();
+    },
+    { passive: false },
+  );
+
+  window.addEventListener(
+    'wheel',
+    (event) => {
+      if (desktopMQ.matches || prefersReduced) return;
+      if (mobileGateCooldown) {
+        if (event.deltaY > 0) event.preventDefault();
+        return;
+      }
+      if (event.deltaY > 12 && Math.abs(event.deltaY) > Math.abs(event.deltaX) && isManishFramedInView()) {
+        event.preventDefault();
+        triggerSlideToYash();
+      }
+    },
+    { passive: false },
+  );
 
   viewport.addEventListener(
     'scroll',
