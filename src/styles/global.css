@@ -4640,7 +4640,7 @@ html {
 .proof-marquee__track {
   display: flex;
   inline-size: max-content;
-  animation: proofMarqueeGlide 34s linear infinite;
+  animation: proofMarqueeGlide 19s linear infinite;
   will-change: transform;
 }
 
@@ -4667,7 +4667,7 @@ html {
   }
 
   .proof-marquee__track {
-    animation-duration: 28s;
+    animation-duration: 15s;
   }
 
   .proof-marquee__group {
