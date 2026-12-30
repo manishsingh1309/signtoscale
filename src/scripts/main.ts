@@ -1150,11 +1150,82 @@ function initCalendlyEmbedPlaceholder(): void {
   });
 }
 
+function initFoundersHorizontalScroll(): void {
+  const section = document.querySelector<HTMLElement>('[data-founders-scroll]');
+  const spacer = section?.querySelector<HTMLElement>('[data-founders-spacer]');
+  const viewport = section?.querySelector<HTMLElement>('[data-founders-viewport]');
+  const track = section?.querySelector<HTMLElement>('[data-founders-track]');
+  const counter = section?.querySelector<HTMLElement>('[data-founders-counter]');
+  const fill = section?.querySelector<HTMLElement>('[data-founders-fill]');
+  if (!section || !spacer || !viewport || !track) return;
+
+  const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (prefersReduced) return;
+
+  let maxShift = 0;
+  let rafId = 0;
+
+  const measure = (): void => {
+    // Compute exact horizontal travel from card 01 centered to card 02 centered.
+    const extraScroll = Math.max(0, track.scrollWidth - viewport.clientWidth);
+    maxShift = extraScroll;
+    // Give comfortable vertical scroll travel (minimum ~380px) so the slide feels deliberate and silky.
+    const travel = Math.max(extraScroll, Math.round(window.innerHeight * 0.65));
+    spacer.style.height = maxShift > 4 ? `calc(100svh + ${travel}px)` : 'auto';
+    section.classList.toggle('is-pinned', maxShift > 4);
+  };
+
+  const render = (): void => {
+    rafId = 0;
+    if (maxShift <= 4) {
+      track.style.transform = '';
+      if (fill) fill.style.transform = 'scaleX(1)';
+      return;
+    }
+
+    const rect = spacer.getBoundingClientRect();
+    const scrollable = Math.max(1, spacer.offsetHeight - window.innerHeight);
+    const raw = -rect.top / scrollable;
+    const progress = Math.min(1, Math.max(0, raw));
+    const offsetX = progress * maxShift;
+
+    track.style.transform = `translate3d(-${offsetX.toFixed(2)}px, 0, 0)`;
+    if (fill) {
+      // Fill starts slightly visible (50% for card 01) and sweeps smoothly to 100% on card 02.
+      fill.style.transform = `scaleX(${(0.5 + progress * 0.5).toFixed(4)})`;
+    }
+    if (counter) {
+      counter.textContent = progress >= 0.45 ? '02 / 02' : '01 / 02';
+    }
+  };
+
+  const onScroll = (): void => {
+    if (!rafId) rafId = window.requestAnimationFrame(render);
+  };
+
+  measure();
+  render();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener(
+    'resize',
+    () => {
+      measure();
+      render();
+    },
+    { passive: true },
+  );
+  window.addEventListener('load', () => {
+    measure();
+    render();
+  });
+}
+
 function init(): void {
   initMobileNav();
   initHeaderScrollState();
   initMobileStickyVisibility();
   initCalendlyEmbedPlaceholder();
+  initFoundersHorizontalScroll();
   initProofShowcase();
   initReceiptLightbox();
   initResultsReveal();

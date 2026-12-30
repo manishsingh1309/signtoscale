@@ -1,0 +1,98 @@
+---
+import { FOUNDER } from '../content/site';
+
+const founders = [
+  {
+    index: '01',
+    name: FOUNDER.people[0].name,
+    role: 'Co-founder · Systems & Implementation',
+    avatar: FOUNDER.people[0].avatar,
+    alt: FOUNDER.people[0].alt,
+    quote:
+      'I build the offer pages, booking flows, checkouts and follow-ups behind SignToScale. If someone wants to join your coaching today, they shouldn’t guess the next step.',
+    tags: ['Funnels & Checkout', 'Booking Automation', 'Direct Build'],
+    tone: 'green',
+  },
+  {
+    index: '02',
+    name: FOUNDER.people[1].name,
+    role: 'Co-founder · Growth & Strategy',
+    avatar: FOUNDER.people[1].avatar,
+    alt: FOUNDER.people[1].alt,
+    quote:
+      'I work directly with coaches on offer clarity, content direction and conversion flow so the attention you already get turns into consistent booked calls and clients.',
+    tags: ['Offer Positioning', 'Organic Content', 'Conversion Audits'],
+    tone: 'dark',
+  },
+] as const;
+---
+
+<section
+  id="founders"
+  class="founders-h"
+  data-founders-scroll
+  aria-labelledby="founders-heading"
+>
+  <div class="founders-h__spacer" data-founders-spacer>
+    <div class="founders-h__sticky">
+      <div class="sts-container founders-h__head">
+        <div>
+          <p class="founders-h__eyebrow">THE CO-FOUNDERS</p>
+          <h2 id="founders-heading" class="founders-h__title">
+            Meet the <em class="font-accent-italic founders-h__serif">builders.</em>
+          </h2>
+        </div>
+
+        <div class="founders-h__progress" aria-hidden="true">
+          <span class="founders-h__counter tabular-nums" data-founders-counter>01 / 02</span>
+          <span class="founders-h__rail">
+            <span class="founders-h__fill" data-founders-fill></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="founders-h__viewport" data-founders-viewport>
+        <div class="founders-h__track" data-founders-track>
+          {founders.map((person) => (
+            <article class={`founder-card founder-card--${person.tone}`}>
+              <div class="founder-card__top">
+                <span class="founder-card__index tabular-nums">{person.index}</span>
+                <span class="founder-card__role">{person.role}</span>
+              </div>
+
+              <div class="founder-card__body">
+                <div class="founder-card__portrait-wrap">
+                  <img
+                    class="founder-card__portrait"
+                    src={person.avatar}
+                    alt={person.alt}
+                    width="180"
+                    height="180"
+                    loading="eager"
+                    decoding="sync"
+                  />
+                </div>
+
+                <div class="founder-card__copy">
+                  <h3 class="founder-card__name">{person.name}</h3>
+                  <blockquote class="founder-card__quote">“{person.quote}”</blockquote>
+
+                  <ul class="founder-card__tags" aria-label="Focus areas">
+                    {person.tags.map((tag) => (
+                      <li>{tag}</li>
+                    ))}
+                  </ul>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <div class="sts-container founders-h__foot">
+        <span class="founders-h__hint">Scroll down to slide →</span>
+        <a class="sts-link founders-h__link" href="#book-call">Book a 1:1 call ↗</a>
+      </div>
+    </div>
+  </div>
+</section>
