@@ -4731,8 +4731,14 @@ html {
 .hero-ticker__track {
   display: flex;
   inline-size: max-content;
-  animation: heroTickerScroll 28s linear infinite;
+  animation: heroTickerScroll 19s linear infinite;
   will-change: transform;
+}
+
+@media (max-width: 680px) {
+  .hero-ticker__track {
+    animation-duration: 15s;
+  }
 }
 
 .hero-ticker__viewport:hover .hero-ticker__track,
@@ -4751,7 +4757,7 @@ html {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.58rem 0.92rem 0.58rem 0.62rem;
+  padding: 0.58rem 0.95rem 0.58rem 0.58rem;
   border-radius: var(--radius-md);
   background-color: var(--bg-secondary);
   border: 1px solid var(--rule-strong);
@@ -4759,9 +4765,17 @@ html {
   flex-shrink: 0;
 }
 
+.hero-ticker__pill--accent {
+  border-color: var(--green-border);
+}
+
+.hero-ticker__pill--accent .hero-ticker__highlight {
+  color: var(--green);
+}
+
 .hero-ticker__avatar {
-  inline-size: 32px;
-  block-size: 32px;
+  inline-size: 36px;
+  block-size: 36px;
   border-radius: 999px;
   object-fit: cover;
   object-position: center 20%;

@@ -2,16 +2,31 @@
 interface TickerItem {
   avatar?: string;
   avatarAlt?: string;
-  icon?: 'program' | 'funnel' | 'booking' | 'checkout' | 'alert';
+  icon?: 'program' | 'funnel' | 'booking' | 'checkout';
   highlight: string;
   label: string;
+  accent?: boolean;
 }
 
 const items: readonly TickerItem[] = [
   {
+    avatar: '/media/ron-curl-avatar.webp',
+    avatarAlt: 'Big Ron Jones training',
+    highlight: '20M+ views',
+    label: 'Big Ron Jones · Organic reach',
+    accent: true,
+  },
+  {
+    avatar: '/media/ron-blue-avatar.webp',
+    avatarAlt: 'Big Ron Jones portrait',
+    highlight: '$30k in 90 days',
+    label: 'Coaching funnel system',
+    accent: true,
+  },
+  {
     icon: 'program',
     highlight: '100 Day Consulting',
-    label: 'Complete client sign-up system',
+    label: 'Done-for-you coaching growth',
   },
   {
     avatar: '/media/client-ron-jones.webp',
@@ -22,18 +37,7 @@ const items: readonly TickerItem[] = [
   {
     icon: 'funnel',
     highlight: 'High + low ticket',
-    label: 'Connected coaching funnels',
-  },
-  {
-    avatar: '/media/client-ron-strength.webp',
-    avatarAlt: 'Online Strength Coach',
-    highlight: 'Online Strength Coach',
-    label: 'Paid trials, bookings & follow ups',
-  },
-  {
-    icon: 'checkout',
-    highlight: 'Trial & checkout',
-    label: 'Frictionless online payments',
+    label: 'Connected sales systems',
   },
   {
     icon: 'booking',
@@ -52,8 +56,6 @@ function iconPath(icon: NonNullable<TickerItem['icon']>): string {
       return 'M3 3.5h10a1 1 0 0 1 1 1v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8a1 1 0 0 1 1-1ZM2 6.5h12M5.5 2v2.5M10.5 2v2.5';
     case 'checkout':
       return 'M2.5 4.5h11a1 1 0 0 1 1 1v5a1 1 0 0 1-1 1h-11a1 1 0 0 1-1-1v-5a1 1 0 0 1 1-1ZM1.5 7.5h13';
-    case 'alert':
-      return 'M8 2.5a4 4 0 0 0-4 4v2.5L2.5 11h11L12 9V6.5a4 4 0 0 0-4-4ZM6.5 13a1.5 1.5 0 0 0 3 0';
   }
 }
 ---
@@ -65,14 +67,14 @@ function iconPath(icon: NonNullable<TickerItem['icon']>): string {
         {[0, 1].map((dup) => (
           <div class="hero-ticker__group" aria-hidden={dup === 1 ? 'true' : undefined}>
             {items.map((item) => (
-              <div class="hero-ticker__pill">
+              <div class={`hero-ticker__pill${item.accent ? ' hero-ticker__pill--accent' : ''}`}>
                 {item.avatar ? (
                   <img
                     class="hero-ticker__avatar"
                     src={item.avatar}
                     alt={dup === 1 ? '' : (item.avatarAlt ?? item.highlight)}
-                    width="32"
-                    height="32"
+                    width="36"
+                    height="36"
                     loading="eager"
                     decoding="sync"
                   />
