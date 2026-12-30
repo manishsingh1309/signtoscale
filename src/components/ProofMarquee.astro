@@ -24,16 +24,6 @@ const authenticSlides: readonly ProofSlide[] = [
     height: 300,
   },
   {
-    id: 'ron-paypal-300',
-    title: '$300.00 USD',
-    meta: 'Big Ron Jones LLC · PayPal · Oct 2026',
-    badge: 'ID redacted',
-    image: '/media/receipt-ron-300.webp',
-    alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
-    width: 720,
-    height: 484,
-  },
-  {
     id: 'ron-paypal-610',
     title: '$610.00 USD',
     meta: 'Big Ron Jones LLC · PayPal · 01 Aug 2026',
@@ -44,12 +34,22 @@ const authenticSlides: readonly ProofSlide[] = [
     height: 480,
   },
   {
+    id: 'ron-paypal-300',
+    title: '$300.00 USD',
+    meta: 'Big Ron Jones LLC · PayPal · Oct 2026',
+    badge: 'ID redacted',
+    image: '/media/receipt-ron-300.webp',
+    alt: 'Redacted PayPal receipt for $300.00 USD from Big Ron Jones LLC',
+    width: 720,
+    height: 484,
+  },
+  {
     id: 'ron-paypal-rows',
-    title: 'Repeat USD Payments',
-    meta: 'Big Ron Jones LLC · PayPal Activity Log',
-    badge: 'Verified history',
+    title: '$1,279.00 USD',
+    meta: 'Big Ron Jones LLC · 5 completed PayPal rows',
+    badge: 'Verified log',
     image: '/media/receipt-ron-usd-rows.webp',
-    alt: 'Redacted PayPal activity log showing multiple completed USD payments from Big Ron Jones LLC',
+    alt: 'Redacted PayPal activity log showing 5 completed USD payments from Big Ron Jones LLC totaling $1,279.00 gross ($610, $310, $310, $25, and $24)',
     width: 960,
     height: 270,
   },
@@ -146,62 +146,41 @@ const deliveredItems = [
       </div>
     </article>
 
-    <div class="proof-showcase" data-proof-showcase>
+    <div class="proof-showcase">
       <div class="proof-showcase__bar">
         <p class="proof-showcase__label">
-          Authentic redacted payment records from this engagement
+          Verified service payment records (redacted for privacy) · hover to pause
         </p>
-        <div class="proof-showcase__controls" aria-label="Scroll client work">
-          <button
-            type="button"
-            class="proof-showcase__btn"
-            data-proof-prev
-            aria-label="Previous record"
-          >
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M12.5 8h-9M7 4 3 8l4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-          <button
-            type="button"
-            class="proof-showcase__btn"
-            data-proof-next
-            aria-label="Next record"
-          >
-            <svg viewBox="0 0 16 16" fill="none" aria-hidden="true">
-              <path d="M3.5 8h9M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" />
-            </svg>
-          </button>
-        </div>
       </div>
 
-      <div
-        class="proof-showcase__track"
-        data-proof-track
-        tabindex="0"
-        aria-label="Redacted payment records for Big Ron Jones"
-      >
-        {authenticSlides.map((slide) => (
-          <figure class="proof-slide">
-            <div class="proof-slide__frame">
-              <img
-                src={slide.image}
-                alt={slide.alt}
-                width={slide.width}
-                height={slide.height}
-                loading="eager"
-                decoding="sync"
-              />
+      <div class="proof-marquee" aria-label="Auto-scrolling redacted payment records">
+        <div class="proof-marquee__track">
+          {[0, 1].map((dup) => (
+            <div class="proof-marquee__group" aria-hidden={dup === 1 ? 'true' : undefined}>
+              {authenticSlides.map((slide) => (
+                <figure class="proof-slide proof-slide--marquee">
+                  <div class="proof-slide__frame">
+                    <img
+                      src={slide.image}
+                      alt={dup === 1 ? '' : slide.alt}
+                      width={slide.width}
+                      height={slide.height}
+                      loading="eager"
+                      decoding="sync"
+                    />
+                  </div>
+                  <figcaption class="proof-slide__caption">
+                    <div>
+                      <p class="proof-slide__title tabular-nums">{slide.title}</p>
+                      <p class="proof-slide__meta">{slide.meta}</p>
+                    </div>
+                    <span class="proof-slide__badge">{slide.badge}</span>
+                  </figcaption>
+                </figure>
+              ))}
             </div>
-            <figcaption class="proof-slide__caption">
-              <div>
-                <p class="proof-slide__title tabular-nums">{slide.title}</p>
-                <p class="proof-slide__meta">{slide.meta}</p>
-              </div>
-              <span class="proof-slide__badge">{slide.badge}</span>
-            </figcaption>
-          </figure>
-        ))}
+          ))}
+        </div>
       </div>
     </div>
   </div>
