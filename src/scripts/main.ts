@@ -1333,16 +1333,37 @@ function initFoundersHorizontalScroll(): void {
   };
 
   // Mobile / Tablet (<= 860px): pure native horizontal carousel (zero sticky / black-screen risk),
-  // PLUS a clean bidirectional scroll handoff driven purely by actual scrollLeft position:
-  //   Down on Manish -> slide horizontally to Yash -> next down continues to Closing CTA.
-  //   Up on Yash     -> slide horizontally to Manish -> next up continues back to Interactive Example.
+  // PLUS a rock-solid bidirectional scroll handoff driven purely by actual scrollLeft position:
+  //   Coming from above -> Manish appears first -> down slides to Yash -> next down goes to CTA.
+  //   Coming from below -> Yash appears first   -> up slides to Manish -> next up goes back up.
   let mobileTouchX = 0;
   let mobileTouchY = 0;
   let mobileCheckDir: 'down' | 'up' | null = null;
   let mobileGateCooldown = false;
+  let cooldownTimer: number | null = null;
 
   prevBtn?.addEventListener('click', () => goToFounder(0));
   nextBtn?.addEventListener('click', () => goToFounder(1));
+
+  // Keep the starting card deterministic whenever #founders is completely off-screen:
+  //   below the viewport (user is above it) -> Manish ready first on scroll down.
+  //   above the viewport (user is below it) -> Yash ready first on scroll up.
+  const syncOffscreenCard = (): void => {
+    if (desktopMQ.matches || prefersReduced || mobileGateCooldown) return;
+    const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
+    if (maxScroll <= 16) return;
+    const r = section.getBoundingClientRect();
+    const vh = window.innerHeight;
+    if (r.top > vh * 0.92 && viewport.scrollLeft !== 0) {
+      viewport.scrollLeft = 0;
+      syncMobileCarousel();
+    } else if (r.bottom < vh * 0.22 && Math.abs(viewport.scrollLeft - maxScroll) > 2) {
+      viewport.scrollLeft = maxScroll;
+      syncMobileCarousel();
+    }
+  };
+
+  window.addEventListener('scroll', syncOffscreenCard, { passive: true });
 
   const getMobileGateDirection = (dir: 'down' | 'up'): boolean => {
     if (desktopMQ.matches || prefersReduced || mobileGateCooldown) return false;
@@ -1350,19 +1371,23 @@ function initFoundersHorizontalScroll(): void {
     if (maxScroll <= 16) return false;
     const r = section.getBoundingClientRect();
     const vh = window.innerHeight;
-    const framed = r.top <= vh * 0.3 && r.bottom >= vh * 0.5;
-    if (!framed) return false;
-    if (dir === 'down') return viewport.scrollLeft < maxScroll * 0.25;
-    return viewport.scrollLeft > maxScroll * 0.75;
+    if (dir === 'down') {
+      const framedDown = r.top <= vh * 0.42 && r.bottom >= vh * 0.45;
+      return framedDown && viewport.scrollLeft < maxScroll * 0.25;
+    }
+    const framedUp = r.top <= vh * 0.34 && r.bottom >= vh * 0.42;
+    return framedUp && viewport.scrollLeft > maxScroll * 0.75;
   };
 
   const slideMobileTo = (index: 0 | 1): void => {
     mobileGateCooldown = true;
+    if (cooldownTimer !== null) window.clearTimeout(cooldownTimer);
     const maxScroll = Math.max(0, viewport.scrollWidth - viewport.clientWidth);
     viewport.scrollTo({ left: index === 0 ? 0 : maxScroll, behavior: 'smooth' });
-    window.setTimeout(() => {
+    cooldownTimer = window.setTimeout(() => {
       mobileGateCooldown = false;
-    }, 520);
+      cooldownTimer = null;
+    }, 680);
   };
 
   window.addEventListener(
@@ -1377,14 +1402,16 @@ function initFoundersHorizontalScroll(): void {
       else if (getMobileGateDirection('up')) mobileCheckDir = 'up';
       else mobileCheckDir = null;
     },
-    { passive: true },
+    { passive: true, capture: true },
   );
 
   window.addEventListener(
     'touchmove',
     (event) => {
-      if (mobileGateCooldown && !desktopMQ.matches) {
+      if (desktopMQ.matches || prefersReduced) return;
+      if (mobileGateCooldown) {
         event.preventDefault();
+        event.stopPropagation();
         return;
       }
       if (!mobileCheckDir || event.touches.length !== 1) return;
@@ -1397,14 +1424,16 @@ function initFoundersHorizontalScroll(): void {
       if (mobileCheckDir === 'down' && dy < -14) {
         mobileCheckDir = null;
         event.preventDefault();
+        event.stopPropagation();
         slideMobileTo(1);
       } else if (mobileCheckDir === 'up' && dy > 14) {
         mobileCheckDir = null;
         event.preventDefault();
+        event.stopPropagation();
         slideMobileTo(0);
       }
     },
-    { passive: false },
+    { passive: false, capture: true },
   );
 
   window.addEventListener(
@@ -1412,27 +1441,31 @@ function initFoundersHorizontalScroll(): void {
     () => {
       mobileCheckDir = null;
     },
-    { passive: true },
+    { passive: true, capture: true },
   );
 
+  // Capture phase ensures our gate intercepts before Lenis smooth-scroll consumes the wheel event.
   window.addEventListener(
     'wheel',
     (event) => {
       if (desktopMQ.matches || prefersReduced) return;
       if (mobileGateCooldown) {
         event.preventDefault();
+        event.stopPropagation();
         return;
       }
       if (Math.abs(event.deltaY) <= Math.abs(event.deltaX)) return;
-      if (event.deltaY > 12 && getMobileGateDirection('down')) {
+      if (event.deltaY > 10 && getMobileGateDirection('down')) {
         event.preventDefault();
+        event.stopPropagation();
         slideMobileTo(1);
-      } else if (event.deltaY < -12 && getMobileGateDirection('up')) {
+      } else if (event.deltaY < -10 && getMobileGateDirection('up')) {
         event.preventDefault();
+        event.stopPropagation();
         slideMobileTo(0);
       }
     },
-    { passive: false },
+    { passive: false, capture: true },
   );
 
   viewport.addEventListener(
